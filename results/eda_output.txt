@@ -1,0 +1,76 @@
+Reference sheet: Davis 5hr-daily '11-'16 (24112 rows)
+
+=== 0. Temporal structure (reference sheet) ===
+Sorted chronologically: True
+Duplicate timestamps:   0
+Time-of-day slots:      [(10, 0), (10, 30), (11, 0), (11, 30), (12, 0), (12, 30), (13, 0), (13, 30), (14, 0), (14, 30), (15, 0)]
+Days by number of rows: {11: 2192} 
+
+=== 1. Output Power distribution by sheet ===
+  -> saved figures/eda_1_power_by_sheet.png
+
+=== 2. Time series (reference sheet) ===
+  -> saved figures/eda_2_timeseries_davis.png
+
+=== 3. Cloud Type frequency (% of rows per sheet) ===
+Cloud Type                    0     1    2     3     4    6     7    8    9    10   12
+Amhst 5hr-daily '18-'20     35.8   2.0  1.6   7.7  23.7  7.4  17.7  3.5  0.5  0.0  0.0
+Davis 5hr-daily '14-'16     58.0   7.8  4.5   4.6   7.9  3.1   6.9  7.1  0.0  0.0  0.0
+Huron 5hr-daily '14-'16     59.2  11.0  5.7   5.2   5.5  2.3   5.4  5.5  0.1  0.0  0.0
+Snt.Barb 5hr-daily '14-'16  54.8  17.8  2.0  10.4   4.7  1.1   5.1  4.2  0.0  0.0  0.0
+LaJolla 5hr-daily '14-'16   59.7   7.8  7.3  10.4   4.5  1.1   5.5  3.7  0.1  0.0  0.0
+Davis 5hr-daily '11-'16     63.8   5.1  4.1   4.6   7.5  2.8   7.4  4.8  0.0  0.0  0.0
+Huron 5hr-daily '11-'16     65.3   6.8  5.3   5.1   5.6  1.9   5.8  4.2  0.0  0.0  0.0
+Snt.Barb 5hr-daily '11-'16  63.0  10.5  1.8  11.0   5.1  0.9   4.8  2.8  0.0  0.0  0.0
+LaJolla 5hr-daily '11-'16   58.5   7.7  7.8  12.2   5.0  0.8   5.4  2.6  0.0  0.0  0.0
+  -> saved figures/eda_3_cloud_types.png
+
+=== 4. Correlation with Output Power (reference sheet, sorted by |r|) ===
+GHI                   0.971
+Clearsky GHI          0.815
+Solar Zenith Angle   -0.786
+DNI                   0.750
+Surface Albedo        0.697
+Temperature           0.675
+Clearsky DNI          0.645
+Cloud Type           -0.576
+Clearsky DHI          0.281
+Pressure             -0.252
+Hour                 -0.117
+Month                -0.086
+Relative Humidity    -0.086
+Wind Speed            0.059
+Precipitable Water   -0.054
+Minute                0.045
+Wind Direction        0.036
+DHI                  -0.033
+Dew Point            -0.017
+Year                  0.012
+Day                   0.005
+  -> saved figures/eda_4_correlations_davis.png
+
+=== 5. Leakage check: GHI vs DHI + DNI*cos(zenith) ===
+Amhst 5hr-daily '18-'20             R^2 = 1.0000   median |error| = 0.2 W/m^2
+Davis 5hr-daily '14-'16             R^2 = 1.0000   median |error| = 0.4 W/m^2
+Huron 5hr-daily '14-'16             R^2 = 1.0000   median |error| = 0.4 W/m^2
+Snt.Barb 5hr-daily '14-'16          R^2 = 1.0000   median |error| = 0.4 W/m^2
+LaJolla 5hr-daily '14-'16           R^2 = 1.0000   median |error| = 0.4 W/m^2
+Davis 5hr-daily '11-'16             R^2 = 1.0000   median |error| = 0.4 W/m^2
+Huron 5hr-daily '11-'16             R^2 = 1.0000   median |error| = 0.4 W/m^2
+Snt.Barb 5hr-daily '11-'16          R^2 = 1.0000   median |error| = 0.4 W/m^2
+LaJolla 5hr-daily '11-'16           R^2 = 1.0000   median |error| = 0.4 W/m^2
+  -> saved figures/eda_5_ghi_leakage.png
+
+=== 6. Clear-sky index k = GHI / Clearsky GHI: class shares ===
+Amhst 5hr-daily '18-'20             overcast  26.2%  partly  31.6%  clear  42.2%   k>1:   0.0%
+Davis 5hr-daily '14-'16             overcast   8.8%  partly  17.9%  clear  73.3%   k>1:   0.0%
+Huron 5hr-daily '14-'16             overcast   5.5%  partly  16.8%  clear  77.7%   k>1:   0.0%
+Snt.Barb 5hr-daily '14-'16          overcast   5.9%  partly  16.3%  clear  77.8%   k>1:   0.0%
+LaJolla 5hr-daily '14-'16           overcast   5.8%  partly  20.8%  clear  73.4%   k>1:   0.0%
+Davis 5hr-daily '11-'16             overcast   8.5%  partly  16.5%  clear  75.0%   k>1:   0.0%
+Huron 5hr-daily '11-'16             overcast   5.9%  partly  15.7%  clear  78.4%   k>1:   0.0%
+Snt.Barb 5hr-daily '11-'16          overcast   7.5%  partly  14.5%  clear  78.0%   k>1:   0.0%
+LaJolla 5hr-daily '11-'16           overcast   6.9%  partly  21.5%  clear  71.5%   k>1:   0.0%
+  -> saved figures/eda_6_clearsky_index_davis.png
+
+Done.
