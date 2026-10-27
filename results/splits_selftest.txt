@@ -1,0 +1,26 @@
+Available sheets: ['amhst_5hr_daily_18_20', 'davis_5hr_daily_14_16', 'huron_5hr_daily_14_16', 'snt_barb_5hr_daily_14_16', 'lajolla_5hr_daily_14_16', 'davis_5hr_daily_11_16', 'huron_5hr_daily_11_16', 'snt_barb_5hr_daily_11_16', 'lajolla_5hr_daily_11_16'] 
+
+=== Split boundaries (saved to data/splits/) ===
+amhst_5hr_daily_18_20        train   8437  val  1199  test  2409   test = 2020-05-27 .. 2020-12-31
+davis_5hr_daily_14_16        train   8437  val  1199  test  2409   test = 2016-05-27 .. 2016-12-31
+huron_5hr_daily_14_16        train   8437  val  1199  test  2409   test = 2016-05-27 .. 2016-12-31
+snt_barb_5hr_daily_14_16     train   8437  val  1199  test  2409   test = 2016-05-27 .. 2016-12-31
+lajolla_5hr_daily_14_16      train   8437  val  1199  test  2409   test = 2016-05-27 .. 2016-12-31
+davis_5hr_daily_11_16        train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
+huron_5hr_daily_11_16        train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
+snt_barb_5hr_daily_11_16     train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
+lajolla_5hr_daily_11_16      train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
+
+=== prepare_same_city('davis_5hr_daily_11_16', 'regression_lags') ===
+capacity (kW): 262.8
+X_train: (16863, 33)   y range 0.000..1.000
+X_val: (2409, 33)   y range 0.077..0.982
+X_test: (4829, 33)   y range 0.018..0.980
+Train feature means ~0: True
+Test feature means (NOT exactly 0, proves scaler never saw test): [-0.255 -0.081 -0.165 -0.161]
+
+=== prepare_cross_city('davis_5hr_daily_11_16', 'huron_5hr_daily_11_16', 'regression') ===
+source capacity: 262.8  target capacity: 77.0
+X_target_test: (4829, 30)
+
+All checks passed.

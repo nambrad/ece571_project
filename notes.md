@@ -144,6 +144,16 @@ Cloud Type is the borderline case. NSRDB derives its irradiance from satellite-r
 
 
 
+\## Block 4: Splits
+
+
+
+* Split sizes: 3-year = 8,437 / 1,199 / 2,409; 6-year = 16,863 / 2,409 / 4,829 (train/val/test).
+* Test periods: 3-year = May 27 – Dec 31, 2016 (Amherst: 2020); 6-year = Oct 20, 2015 – Dec 31, 2016.
+* Capacities: Davis 262.8 kW, Huron 77.0 kW (record the rest as they come up).
+* The 6-year test period is winter-heavy, so expect higher errors than a full-year average.
+* Cross-city: source trained only before the target’s test dates, so there’s no concurrent-weather leakage.
+
 
 
 \## Decisions log
