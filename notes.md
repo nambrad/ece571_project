@@ -32,7 +32,7 @@
 
 
 
-\## Block 3: EDA
+\## Block 2: EDA
 
 
 
@@ -83,6 +83,66 @@
    * No k > 1 values at all, no edge cases to handle in block 6
    * Clear sky makes up 71-78% of the four western/plains cities but only 42% in Amherst
    * Overcast is rare at 5-9%, probably will be hardest class
+
+
+
+\## Block 3:
+
+
+
+1. Missing values. Why interpolate instead of dropping rows? (Hint: what would dropping one row do to power\_lag11 for the next 11 rows?) Why keep a power\_interpolated flag?
+
+   * shift(11) works by position, not by time. If you drop one row, every row after it shifts up by one. For the next 11 rows, “11 rows back” no longer means “same slot yesterday”; it means one slot earlier than that, about 24.5 hours back. power\_lag1, power\_lag2, and the sequence windows break the same way. Interpolating keeps the grid of exactly 11 slots per day intact.
+   * The flag exists because interpolated targets aren’t real measurements. You shouldn’t score a model against a value you invented, so the flag lets you exclude those rows from test evaluation. It’s also an honest record for the report. One caveat to state there: interpolation looks at neighboring rows on both sides, so a gap right at the train/test boundary could borrow a value from the test side. With about 4 rows, the effect is negligible, but say so.
+2. Cyclic encodings. Why do sin and cos of day-of-year beat the raw day number? Why do you need both sin and cos? (Hint: sin alone gives the same value in spring and autumn.) Why is raw Year left out completely?
+
+   * To a model, raw day 365 (Dec 31) and day 1 (Jan 1) look maximally far apart, even though they’re physically adjacent. A linear model would treat day 365 as “more” of something than day 1. Putting the day on a circle makes distances between dates match reality.
+   * You need both sin and cos because either one alone maps two different dates to the same value. Cos, for example, is identical for late March and early October. Those dates have similar sun angles but different weather. The (sin, cos) pair pins down exactly one point on the circle, so it identifies one date.
+   * Year is left out because of the chronological split: the test years never appear in training. A tree model can’t extrapolate, so it treats 2016 as if it were 2015. A linear model extrapolates a trend that doesn’t exist; your EDA showed no trend. For cross-city work it’s worse, since Amherst’s 2018–2020 lies entirely outside the training range.
+
+3\. Clear-sky index. What does a value of 0.3 mean physically? Why is it in the regression set but not the sky set?
+
+* A value of 0.3 means only 30% of the sunlight a cloudless sky would deliver is reaching the ground: thick, overcast cloud.
+
+  * In regression, it’s a legitimate input measured at time t, and a useful one. It describes cloud effects on the same 0–1 scale across seasons and cities, which should help cross-city transfer.
+  * In the sky task, it is the label. The classes are defined by thresholds on k, so a model given k just learns two cutoffs and scores 100%, which tells you nothing.
+
+4\. Cloud one-hot. Why must the column list be fixed rather than built from whatever codes appear in each sheet? (Hint: train on Davis, test on Amherst.)
+
+* If you build columns from the codes present, Davis’s training data might have no code-9 rows while Amherst’s has 0.5%. The two tables then have different numbers of columns, or the same number in a different order. In the best case, the code crashes. In the worst case, it runs silently with columns misaligned, so the model reads “code 9” as something else. The same problem can happen within one city if the training period and test period contain different codes. A fixed list guarantees identical columns everywhere, with any unexpected code landing in cloud\_other.
+
+5\. Lags. Why is power\_lag1 at 10:00 a weaker feature than at 12:00? Why do the first 11 rows get dropped for every feature set, even ones without lags?
+
+* At 12:00, power\_lag1 is the 11:30 value: 30 minutes ago, nearly the same sun angle, and probably the same weather. At 10:00, it’s yesterday’s 15:00 value, 19 hours earlier. The sun angle differs (15:00 output is naturally lower), and the weather may have changed completely. Weather persists over 30 minutes but not over 19 hours. A good model can learn to trust lag1 less early in the day by combining it with the time-of-day features.
+* The first 11 rows are dropped for every feature set so that all methods train and test on exactly the same rows. That’s what keeps split indices identical across methods, which the spec requires. The cost is one day out of 2,192.
+
+6\. Feature sets. Walk through why each excluded column is excluded from sky. Your EDA leakage result is the justification.
+
+Excluded	Why
+
+clearsky\_index	It is the label.
+
+GHI	The label’s numerator.
+
+Clearsky GHI	The label’s denominator; the spec forbids it explicitly.
+
+DHI, DNI	With zenith kept, DHI + DNI·cos(zenith) rebuilds GHI at R² = 1.0000 (your EDA). Even alone, each carries strong cloud information: direct beam collapses under cloud, and diffuse light rises. Excluding both is the defensible choice.
+
+Output Power and its lags	r = 0.97 with GHI, so it’s effectively GHI. The lags are the previous slot’s sky condition. That isn’t strict leakage, but it turns the task into “copy the last label” instead of “infer the sky from weather.”
+
+
+
+What’s kept:
+
+
+
+Zenith and Clearsky DHI/DNI describe sun position and a theoretical cloud-free atmosphere, so they carry no cloud information. Together they can rebuild Clearsky GHI, but a denominator without its numerator reveals nothing about the label.
+
+Humidity, dew point, and precipitable water are genuine physical correlates of cloud, which is the signal the task wants you to use.
+
+Cloud Type is the borderline case. NSRDB derives its irradiance from satellite-retrieved cloud properties, so Cloud Type sits upstream of the data that generates the label. It’s allowed, but it’s close. That’s why the sky\_no\_cloud ablation exists, and the accuracy gap between the two sets makes a good analysis point.
+
+
 
 
 
