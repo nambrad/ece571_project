@@ -167,6 +167,90 @@ Cloud Type is the borderline case. NSRDB derives its irradiance from satellite-r
 
 
 
+\## Block 6: Labels
+
+
+
+1\. Sky labels use fixed thresholds.
+
+The cut points 0.4 and 0.85 come from the spec, so nothing is learned from the data and nothing can leak. A value exactly at a boundary goes to the higher class: 0.4 counts as partly cloudy, and 0.85 as clear. If k ever exceeded 1, it would count as clear, though your EDA showed it never does.
+
+
+
+2\. Regime terciles are fit on the training period only.
+
+This is the same rule as the scaler. If you computed terciles on the whole sheet, the cut points would contain information from the test period. Each city gets its own cut points, as the spec says.
+
+
+
+As a result, the test set won’t split exactly ⅓ / ⅓ / ⅓. Your 6-year test period is winter-heavy, so expect more “low” rows in test than in training. That’s real distribution shift, and worth a sentence in the report.
+
+
+
+3\. A leak guard.
+
+prepare\_classification refuses to build the sky task from any feature set containing GHI, DHI, DNI, Clearsky GHI, the clear-sky index, or power. The self-test proves it by trying regression and checking that it gets rejected. This turns your EDA finding into something the code enforces, not just a note.
+
+
+
+4\. Which features the regime task uses.
+
+It uses the regression set, which includes GHI. That’s legitimate, because the label comes from Output Power, not GHI. But with r = 0.97, expect very high scores. The interesting question becomes where it fails: probably near the cut points, where low and medium blur into each other. You’ll see this in the confusion matrices in Block 9.
+
+
+
+5\. The baseline to beat is 0.333.
+
+A classifier that always predicts the most common class scores balanced accuracy = 1/3. That’s why balanced accuracy is the headline metric: the same useless classifier would get about 75% raw accuracy on the sky task.
+
+
+
+1\. Training and test periods differ, and the difference depends on the sheet.
+
+
+
+6-year sheets: the test period is winter-heavy, as predicted. Davis’s test set is 45% “low,” compared with 33% in training.
+
+3-year sheets: the test period runs late May to December, so it’s summer-heavy. Davis, Huron, and Santa Barbara test sets are 81–86% clear, versus 71–76% in training.
+
+
+
+So the two Davis sheets have very different test sets: 39% “high” on the 3-year sheet versus 27% on the 6-year sheet. Scores from the two aren’t directly comparable. This is more evidence that the 3yr-vs-6yr ablation must score both models on the same test rows, as noted in Block 4.
+
+
+
+2\. “Medium” will probably be the hardest regime class.
+
+Convert the cut points to a fraction of capacity:
+
+
+
+City	Medium band (kW)	Medium band (fraction of capacity)
+
+Huron	47.7–60.8	0.62–0.79
+
+Davis	143–212	0.54–0.81
+
+
+
+Because the data covers only midday, most readings sit near the top of the range. That makes “low” a huge band from 0 up to about 0.6 of capacity, while “medium” is a narrow slice. Small prediction errors near a cut point will flip “medium” into a neighboring class. Write this prediction down now and check it against the Block 9 confusion matrices. A prediction that turns out right is strong analysis material.
+
+
+
+3\. Overcast test samples are scarce in some sheets.
+
+On the 3-year sheets, overcast is only 4–7% of 2,409 test rows. For Huron, that’s about 100 rows. Per-class recall for overcast will be noisy, so mention the sample size wherever you report it.
+
+
+
+Amherst is the exception: its sky classes are nearly balanced (25 / 27 / 48%). Its balanced accuracy may come out higher simply because there are more examples of the rare classes, not because the model is better.
+
+
+
+* medium will be the hardest regime class.
+
+
+
 \## Decisions log
 
 (date: decision, and why)
