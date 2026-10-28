@@ -156,6 +156,17 @@ Cloud Type is the borderline case. NSRDB derives its irradiance from satellite-r
 
 
 
+\## Block 5: Metrics
+
+
+
+* Davis 6-year test baselines: mean 0.273, lag11 0.169, lag1 0.084 nRMSE.
+* Nowcasting baseline: linear regression on GHI (to run in Block 7).
+* Forecasting baseline: persistence lag1 = 0.084.
+* regression\_lags uses GHI at time t, so it’s nowcasting with history, not a forecast.
+
+
+
 \## Decisions log
 
 (date: decision, and why)

@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 data/processed/
 data/raw/
+results/selftest_*
+figures/_selftest*
