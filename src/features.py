@@ -7,7 +7,9 @@ Usage from other scripts (run from the project root):
 
 Self-test over all sheets:  python -m src.features
 """
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -15,6 +17,13 @@ import pandas as pd
 PROC = Path("data/processed")
 TARGET = "Output Power"
 SLOTS_PER_DAY = 11  # 10:00 to 15:00 every 30 min (verified in EDA)
+
+# Corrected copies of a sheet, each with its own slug, so experiments can run on
+# either version. Amherst: the power meter records local clock time (EDT in summer)
+# while the NSRDB weather uses standard time all year (Block 8 diagnosis).
+DERIVED_SHEETS = {"amhst_5hr_daily_18_20_aligned": "amhst_5hr_daily_18_20"}
+DST_ZONE = ZoneInfo("America/New_York")
+DST_SHIFT_SLOTS = 2  # 60 minutes
 
 # Cloud Type: ONE fixed category list for every city, so one-hot columns always match.
 # Codes 9, 10, 12 are near-absent and 5, 11 never occur, so they share "cloud_other".
@@ -43,13 +52,43 @@ FEATURE_SETS = {
 
 
 def available_sheets() -> dict:
-    """{file slug: original sheet name}, from the Block 1 summary."""
+    """{file slug: sheet name}: the 9 original sheets plus the corrected copies."""
     s = pd.read_csv(PROC / "sheet_summary.csv")
-    return dict(zip(s.file, s.sheet))
+    sheets = dict(zip(s.file, s.sheet))
+    for slug, base in DERIVED_SHEETS.items():
+        if base in sheets:
+            sheets[slug] = sheets[base] + " (DST-aligned)"
+    return sheets
 
 
 def load_sheet(slug: str) -> pd.DataFrame:
-    return pd.read_parquet(PROC / f"{slug}.parquet")
+    df = pd.read_parquet(PROC / f"{DERIVED_SHEETS.get(slug, slug)}.parquet")
+    df.attrs["dst_align"] = slug in DERIVED_SHEETS   # tells build_features to realign
+    return df
+
+
+def dst_in_effect(dates) -> np.ndarray:
+    """True for each date on which US Eastern daylight saving time is in effect.
+    Clocks change at 2 am, so checking noon gives the right answer for 10:00-15:00."""
+    flags = {d: bool(datetime(d.year, d.month, d.day, 12, tzinfo=DST_ZONE).dst())
+             for d in set(dates)}
+    return np.array([flags[d] for d in dates])
+
+
+def _align_dst(df: pd.DataFrame) -> pd.DataFrame:
+    """On daylight-saving days the power logged at 12:00 belongs with the weather at
+    11:00, so each weather row is paired with the power reading 60 min LATER that day.
+    The last two slots of such days (14:30, 15:00) would need readings at 15:30 and
+    16:00, which are not in the data, so they are left without a target."""
+    day = df["timestamp"].dt.date
+    dst = dst_in_effect(day.values)
+    for col in [TARGET, "power_interpolated"]:
+        later = df.groupby(day)[col].shift(-DST_SHIFT_SLOTS)
+        df[col] = later.where(dst, df[col])
+    df["power_interpolated"] = df["power_interpolated"].fillna(False).astype(bool)
+    df["dst_shifted"] = dst
+    df["target_valid"] = df[TARGET].notna()
+    return df
 
 
 def build_features(raw: pd.DataFrame) -> pd.DataFrame:
@@ -59,7 +98,10 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     model input) and `power_interpolated` (True where the target was filled in).
     Drops the first SLOTS_PER_DAY rows, which lack a full lag history, so every
     feature set uses exactly the same rows.
+    Also adds `target_valid` (False where a correction left a row without a real
+    target; such rows are never trained or scored on) and `dst_shifted`.
     """
+    align = bool(raw.attrs.get("dst_align", False))  # read before any operation drops attrs
     df = raw.copy()
     df.columns = [str(c).strip() for c in df.columns]
 
@@ -75,6 +117,12 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     leftover = df[num_cols].isna().sum()
     if leftover.any():
         raise ValueError(f"NaNs remain after interpolation:\n{leftover[leftover > 0]}")
+
+    # 1b. Timestamp correction (Amherst only, via its "_aligned" slug)
+    df["dst_shifted"] = False
+    df["target_valid"] = True
+    if align:
+        df = _align_dst(df)
 
     # 2. Cyclic encodings: the model should see Dec 31 as next to Jan 1 and
     #    359 degrees of wind as next to 1 degree. Raw Year is left out entirely:
@@ -99,10 +147,13 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     df["cloud_other"] = (~codes.isin(CLOUD_CODES)).astype(np.int8)
 
     # 5. Lags of Output Power. lag1/lag2 cross the overnight gap at 10:00/10:30;
-    #    lag11 is always the same slot on the previous day.
-    df["power_lag1"] = df[TARGET].shift(1)
-    df["power_lag2"] = df[TARGET].shift(2)
-    df["power_lag11"] = df[TARGET].shift(SLOTS_PER_DAY)
+    #    lag11 is always the same slot on the previous day. Forward-filling first
+    #    means a lag never points at a row without a target: it takes the most
+    #    recent real reading instead (only matters for the aligned Amherst sheet).
+    power = df[TARGET].ffill()
+    df["power_lag1"] = power.shift(1)
+    df["power_lag2"] = power.shift(2)
+    df["power_lag11"] = power.shift(SLOTS_PER_DAY)
 
     return df.iloc[SLOTS_PER_DAY:].reset_index(drop=True)
 
@@ -129,6 +180,7 @@ if __name__ == "__main__":
             "sheet": name,
             "rows": len(df),
             "target_interpolated": int(df["power_interpolated"].sum()),
+            "no_target": int((~df["target_valid"]).sum()),
             "lag11_exactly_1_day": f"{lag11_exact:.2%}",
             "csi_min": round(df["clearsky_index"].min(), 3),
             "csi_max": round(df["clearsky_index"].max(), 3),

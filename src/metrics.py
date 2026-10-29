@@ -149,15 +149,30 @@ def summarize(path=RUNS_PATH, out=SUMMARY_PATH, verbose=True) -> pd.DataFrame:
     summary.to_csv(out, index=False)
 
     if verbose:
-        show = KEY_COLS + ["n_seeds"]
-        for m in ["nrmse", "rmse_kw", "mae_kw", "balanced_acc", "macro_f1"]:
-            if f"{m}_mean" in summary:
-                summary[m] = (summary[f"{m}_mean"].map("{:.4f}".format) + " ± "
-                              + summary[f"{m}_std"].fillna(0).map("{:.4f}".format))
-                show.append(m)
-        with pd.option_context("display.width", 250, "display.max_columns", 20):
-            print(summary[show].to_string(index=False))
+        _print_summary(summary)
     return summary
+
+
+def _print_summary(summary):
+    """Narrow printout grouped by problem and setup. The CSV has every column."""
+    def short(slug):
+        return str(slug).replace("_5hr_daily", "")
+
+    for (problem, setup), grp in summary.groupby(["problem", "setup"]):
+        reg = "nrmse_mean" in grp and grp["nrmse_mean"].notna().any()
+        metrics = (["nrmse", "mae_kw"] if reg else ["balanced_acc", "macro_f1"])
+        best_first = grp.sort_values(f"{metrics[0]}_mean", ascending=reg)
+        print(f"\n[{problem} / {setup}]  best first; all columns in results/results.csv")
+        print(f"{'method':16s} {'features':15s} {'data':19s} n  "
+              + "  ".join(f"{m:>16s}" for m in metrics))
+        for _, r in best_first.iterrows():
+            data = short(r["train_on"]) if r["train_on"] == r["test_on"] \
+                else f"{short(r['train_on'])[:8]}>{short(r['test_on'])[:10]}"
+            vals = "  ".join(
+                f"{r[f'{m}_mean']:7.4f} ± {0 if pd.isna(r[f'{m}_std']) else r[f'{m}_std']:.4f}"
+                for m in metrics)
+            print(f"{r['method'][:16]:16s} {r['feature_set'][:15]:15s} {data[:19]:19s} "
+                  f"{int(r['n_seeds'])}  {vals}")
 
 
 # ── Self-test ───────────────────────────────────────────────────────────

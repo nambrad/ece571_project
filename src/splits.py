@@ -43,13 +43,24 @@ def set_seed(seed: int) -> None:
 
 
 # ── Sheet lookup ────────────────────────────────────────────────────────
-def find_slug(city: str, start_year: int) -> str:
-    """find_slug('davis', 11) -> 'davis_5hr_daily_11_16'. Amherst is 'amhst'."""
+def find_slug(city: str, start_year: int, aligned: bool = False) -> str:
+    """find_slug('davis', 11) -> 'davis_5hr_daily_11_16'. Amherst is 'amhst'.
+    aligned=True picks the timestamp-corrected copy (Amherst only)."""
     key = f"_{start_year:02d}_"
-    matches = [s for s in available_sheets() if s.startswith(city.lower()) and key in s]
+    matches = [s for s in available_sheets()
+               if s.startswith(city.lower()) and key in s and s.endswith("_aligned") == aligned]
     if len(matches) != 1:
-        raise ValueError(f"Expected one sheet for {city!r} {start_year}, found {matches}")
+        raise ValueError(f"Expected one sheet for {city!r} {start_year} "
+                         f"(aligned={aligned}), found {matches}")
     return matches[0]
+
+
+def sheet_from_arg(arg: str) -> str:
+    """Command-line form: 'davis:11', 'amhst:18', or 'amhst:18:aligned'."""
+    parts = arg.split(":")
+    if len(parts) not in (2, 3) or (len(parts) == 3 and parts[2] != "aligned"):
+        raise ValueError(f"Expected city:year or city:year:aligned, got {arg!r}")
+    return find_slug(parts[0], int(parts[1]), aligned=len(parts) == 3)
 
 
 # ── Chronological split, saved to disk ──────────────────────────────────
@@ -104,7 +115,14 @@ def _raw_features(df, idx, cols, capacity):
     return X.values
 
 
+def _valid(df, idx):
+    """Keep only rows with a real target (all rows, except where the Amherst
+    timestamp fix left a row without one)."""
+    return idx[df["target_valid"].values[idx]]
+
+
 def _xy(df, idx, cols, x_scaler, capacity, drop_interpolated=False):
+    idx = _valid(df, idx)  # never train or score on a row without a target
     if drop_interpolated:  # never score a model against a made-up target value
         idx = idx[~df["power_interpolated"].values[idx]]
     X = x_scaler.transform(_raw_features(df, idx, cols, capacity))
@@ -125,8 +143,9 @@ def prepare_same_city(slug: str, feature_set: str) -> dict:
     split = get_split(slug, df)
     cols = FEATURE_SETS[feature_set]
 
-    capacity = float(df[TARGET].values[split["train_full"]].max())
-    x_scaler = StandardScaler().fit(_raw_features(df, split["train_full"], cols, capacity))
+    fit_idx = _valid(df, split["train_full"])
+    capacity = float(df[TARGET].values[fit_idx].max())
+    x_scaler = StandardScaler().fit(_raw_features(df, fit_idx, cols, capacity))
 
     out = {"slug": slug, "features": cols, "capacity": capacity,
            "x_scaler": x_scaler, "df": df, "split": split}
@@ -150,7 +169,7 @@ def prepare_cross_city(source_slug: str, target_slug: str, feature_set: str) -> 
 
     tdf = build_features(load_sheet(target_slug))
     tsplit = get_split(target_slug, tdf)
-    tcap = float(tdf[TARGET].values[tsplit["train_full"]].max())
+    tcap = float(tdf[TARGET].values[_valid(tdf, tsplit["train_full"])].max())
     X, y, idx = _xy(tdf, tsplit["test"], cols, out["x_scaler"], tcap, drop_interpolated=True)
 
     out.update({"target_slug": target_slug, "target_df": tdf, "target_capacity": tcap,

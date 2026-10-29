@@ -3,6 +3,7 @@
 Run from the project root:
     python -m experiments.p2_diagnose --sheet amhst:18
     python -m experiments.p2_diagnose --sheet davis:11      # for comparison
+    python -m experiments.p2_diagnose --sheet amhst:18:aligned   # verify the fix
 
 Checks (terminal output is kept narrow; full tables are saved as CSV)
  1. Per year: GHI-power correlation and power per unit GHI.
@@ -15,19 +16,19 @@ Checks (terminal output is kept narrow; full tables are saved as CSV)
 import argparse
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from src.features import TARGET, build_features, load_sheet
-from src.splits import find_slug, get_split
+from src.splits import get_split, sheet_from_arg
 
 SHIFTS = [-4, -3, -2, -1, 0, 1, 2]   # in 30-min slots; negative = GHI from earlier
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--sheet", default="amhst:18")
-city, year = ap.parse_args().sheet.split(":")
-slug = find_slug(city, int(year))
+slug = sheet_from_arg(ap.parse_args().sheet)
 df = build_features(load_sheet(slug))
-cap = df[TARGET].values[get_split(slug, df)["train_full"]].max()
+cap = np.nanmax(df[TARGET].values[get_split(slug, df)["train_full"]])
 day = df["timestamp"].dt.date
 month = df["timestamp"].dt.to_period("M").astype(str)
 for s in SHIFTS:   # GHI shifted within each day (never borrows from another day)

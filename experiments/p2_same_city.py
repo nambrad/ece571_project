@@ -3,6 +3,7 @@
 Run from the project root:
     python -m experiments.p2_same_city                               # Davis 6-year, all methods
     python -m experiments.p2_same_city --sheets davis:11 amhst:18    # several sheets
+    python -m experiments.p2_same_city --sheets amhst:18:aligned     # timestamp-corrected Amherst
     python -m experiments.p2_same_city --methods ridge random_forest # some methods only
 
 Every run (method x feature set x seed) is appended to results/runs.jsonl, then
@@ -18,7 +19,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression, Ridge
 
 from src.metrics import log_run, regression_metrics, summarize
-from src.splits import SEEDS, find_slug, prepare_same_city, set_seed
+from src.splits import SEEDS, prepare_same_city, set_seed, sheet_from_arg
 
 PROBLEM, SETUP = "P2", "same_city"
 PRED_DIR = Path("results/predictions")
@@ -111,18 +112,20 @@ def run(sheets, methods):
                     if seed == SEEDS[0]:
                         save_predictions(d, name, fs_label, pred)
                     scores.append(m["nrmse"])
-                print(f"{slug:24s} {name:18s} {fs_label:16s} nRMSE {np.mean(scores):.4f} "
-                      f"± {np.std(scores, ddof=1):.4f}   ({secs:.1f}s per fit)")
+                short = slug.replace("_5hr_daily", "")
+                print(f"{short:20s} {name:17s} {fs_label:15s} {np.mean(scores):.4f} "
+                      f"± {np.std(scores, ddof=1):.4f} {secs:5.1f}s")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--sheets", nargs="+", default=["davis:11"],
-                    help="city:start_year, e.g. davis:11 amhst:18")
+                    help="city:start_year[:aligned], e.g. davis:11 amhst:18 amhst:18:aligned")
     ap.add_argument("--methods", nargs="+", default=list(METHODS), choices=list(METHODS))
     args = ap.parse_args()
-    sheets = [find_slug(s.split(":")[0], int(s.split(":")[1])) for s in args.sheets]
+    sheets = [sheet_from_arg(s) for s in args.sheets]
 
+    print(f"{'sheet':20s} {'method':17s} {'features':15s} {'nRMSE mean ± std':16s} {'fit':>5s}")
     run(sheets, args.methods)
     print("\n=== results/results.csv ===")
     summarize()

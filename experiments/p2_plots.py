@@ -19,7 +19,7 @@ from matplotlib.figure import Figure
 
 from src.features import SLOTS_PER_DAY, build_features, load_sheet
 from src.labels import SKY_LABELS, sky_label
-from src.splits import find_slug
+from src.splits import sheet_from_arg
 
 PRED_DIR = Path("results/predictions")
 FIG_DIR = Path("figures")
@@ -135,10 +135,9 @@ def plot_error_by_sky(table, slug):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sheet", default="davis:11", help="city:start_year")
+    ap.add_argument("--sheet", default="davis:11", help="city:start_year or city:start_year:aligned")
     args = ap.parse_args()
-    city, year = args.sheet.split(":")
-    slug = find_slug(city, int(year))
+    slug = sheet_from_arg(args.sheet)
     FIG_DIR.mkdir(exist_ok=True)
 
     df = build_features(load_sheet(slug))
@@ -156,14 +155,20 @@ if __name__ == "__main__":
     plot_error_by_sky(table, slug)
     table.to_csv(Path("results") / f"p2_{slug}_error_breakdown.csv", index=False)
 
-    pd.set_option("display.width", 220)
-    cols = ["model", "overall"] + [f"nrmse_{s}" for s in SKY_LABELS] + \
-           [f"nrmse_{s}" for s in ["winter", "spring", "summer", "autumn"]]
-    print(f"=== {slug}: nRMSE overall, by sky class, by season ===")
-    print(table[cols].round(4).to_string(index=False))
-    print("\n=== Share of test rows vs share of total squared error (best model:"
-          f" {best}) ===")
+    w = max(len(m) for m in table["model"]) + 1
+    print(f"=== {slug} ===\n")
+    print("nRMSE by sky class")
+    print(f"{'model':<{w}} {'overall':>8} {'overcast':>9} {'partly':>8} {'clear':>8}")
+    for _, r in table.iterrows():
+        print(f"{r['model']:<{w}} {r['overall']:8.4f} {r['nrmse_overcast']:9.4f} "
+              f"{r['nrmse_partly']:8.4f} {r['nrmse_clear']:8.4f}")
+    print("\nnRMSE by season")
+    print(f"{'model':<{w}} {'winter':>8} {'spring':>8} {'summer':>8} {'autumn':>8}")
+    for _, r in table.iterrows():
+        print(f"{r['model']:<{w}} " + " ".join(f"{r[f'nrmse_{s}']:8.4f}"
+              for s in ["winter", "spring", "summer", "autumn"]))
+    print(f"\nShare of rows vs share of squared error, best model ({best})")
     r = table.iloc[0]
     for s in SKY_LABELS:
-        print(f"{s:9s} {r[f'rows_{s}']:6.1%} of rows   {r[f'sq_err_share_{s}']:6.1%} of squared error")
+        print(f"  {s:9s} {r[f'rows_{s}']:6.1%} of rows  {r[f'sq_err_share_{s}']:6.1%} of error")
     print(f"\nSaved 3 figures to figures/ and results/p2_{slug}_error_breakdown.csv")
