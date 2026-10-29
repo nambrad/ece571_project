@@ -1,0 +1,114 @@
+"""Problem 2, same-city regression: baselines and classical models.
+
+Run from the project root:
+    python -m experiments.p2_same_city                               # Davis 6-year, all methods
+    python -m experiments.p2_same_city --sheets davis:11 amhst:18    # several sheets
+    python -m experiments.p2_same_city --methods ridge random_forest # some methods only
+
+Every run (method x feature set x seed) is appended to results/runs.jsonl, then
+results/results.csv is rebuilt. Seed-0 test predictions are saved to
+results/predictions/ for plots and error analysis.
+"""
+import argparse
+import time
+from pathlib import Path
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression, Ridge
+
+from src.metrics import log_run, regression_metrics, summarize
+from src.splits import SEEDS, find_slug, prepare_same_city, set_seed
+
+PROBLEM, SETUP = "P2", "same_city"
+PRED_DIR = Path("results/predictions")
+
+
+# ── Methods ─────────────────────────────────────────────────────────────
+# Each returns (normalized test predictions, params to log, feature-set label to log).
+def persistence_lag1(d, seed):
+    """Reference only: 'power 30 min ago'. A FORECAST baseline (no training), included
+    so the nowcasting models can be compared against it in one table."""
+    pred = d["df"]["power_lag1"].values[d["idx_test"]] / d["capacity"]
+    return pred, {}, "none"
+
+
+def linear_ghi(d, seed):
+    """The nowcasting baseline: Output Power ~ a * GHI + b (EDA: r = 0.97)."""
+    j = d["features"].index("GHI")
+    model = LinearRegression().fit(d["X_train_full"][:, [j]], d["y_train_full"])
+    return model.predict(d["X_test"][:, [j]]), {}, "ghi_only"
+
+
+def ridge(d, seed):
+    """Linear regression on every feature. Small L2 penalty because the cloud one-hot
+    columns always sum to 1, which makes plain least squares numerically fragile."""
+    params = {"alpha": 1.0}
+    model = Ridge(**params).fit(d["X_train_full"], d["y_train_full"])
+    return model.predict(d["X_test"]), params, None
+
+
+def random_forest(d, seed):
+    """Untuned defaults for now; tuning on the validation set comes in week 2."""
+    params = {"n_estimators": 300, "min_samples_leaf": 2, "n_jobs": -1}
+    model = RandomForestRegressor(random_state=seed, **params)
+    model.fit(d["X_train_full"], d["y_train_full"])
+    return model.predict(d["X_test"]), params, None
+
+
+# method name -> (function, feature sets to run it on)
+METHODS = {
+    "persistence_lag1": (persistence_lag1, ["regression"]),
+    "linear_ghi": (linear_ghi, ["regression"]),
+    "ridge": (ridge, ["regression", "regression_lags"]),
+    "random_forest": (random_forest, ["regression", "regression_lags"]),
+}
+
+
+# ── Runner ──────────────────────────────────────────────────────────────
+def save_predictions(d, method, fs_label, pred):
+    PRED_DIR.mkdir(parents=True, exist_ok=True)
+    idx = d["idx_test"]
+    np.savez(PRED_DIR / f"{PROBLEM}_{SETUP}_{method}_{fs_label}_{d['slug']}.npz",
+             timestamp=d["df"]["timestamp"].values[idx].astype("datetime64[m]"),
+             y_true=d["y_test"], y_pred=pred, capacity=d["capacity"])
+
+
+def run(sheets, methods):
+    cache = {}  # (slug, feature set) -> prepared arrays, built once and reused
+    for slug in sheets:
+        for name in methods:
+            fn, feature_sets = METHODS[name]
+            for fs in feature_sets:
+                if (slug, fs) not in cache:
+                    cache[slug, fs] = prepare_same_city(slug, fs)
+                d = cache[slug, fs]
+                scores = []
+                for seed in SEEDS:
+                    set_seed(seed)
+                    t0 = time.perf_counter()
+                    pred, params, fs_label = fn(d, seed)
+                    secs = round(time.perf_counter() - t0, 2)
+                    fs_label = fs_label or fs
+                    m = regression_metrics(d["y_test"], pred, d["capacity"])
+                    log_run(PROBLEM, SETUP, name, seed, m, feature_set=fs_label,
+                            train_on=slug, test_on=slug, n_train=len(d["y_train_full"]),
+                            n_test=len(d["y_test"]), fit_seconds=secs, params=params)
+                    if seed == SEEDS[0]:
+                        save_predictions(d, name, fs_label, pred)
+                    scores.append(m["nrmse"])
+                print(f"{slug:24s} {name:18s} {fs_label:16s} nRMSE {np.mean(scores):.4f} "
+                      f"± {np.std(scores, ddof=1):.4f}   ({secs:.1f}s per fit)")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sheets", nargs="+", default=["davis:11"],
+                    help="city:start_year, e.g. davis:11 amhst:18")
+    ap.add_argument("--methods", nargs="+", default=list(METHODS), choices=list(METHODS))
+    args = ap.parse_args()
+    sheets = [find_slug(s.split(":")[0], int(s.split(":")[1])) for s in args.sheets]
+
+    run(sheets, args.methods)
+    print("\n=== results/results.csv ===")
+    summarize()

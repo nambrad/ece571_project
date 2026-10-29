@@ -1,0 +1,15 @@
+davis_5hr_daily_11_16    persistence_lag1   none             nRMSE 0.0836 ± 0.0000   (0.0s per fit)
+davis_5hr_daily_11_16    linear_ghi         ghi_only         nRMSE 0.0654 ± 0.0000   (0.0s per fit)
+davis_5hr_daily_11_16    ridge              regression       nRMSE 0.0642 ± 0.0000   (0.0s per fit)
+davis_5hr_daily_11_16    ridge              regression_lags  nRMSE 0.0519 ± 0.0000   (0.0s per fit)
+davis_5hr_daily_11_16    random_forest      regression       nRMSE 0.0590 ± 0.0002   (6.1s per fit)
+davis_5hr_daily_11_16    random_forest      regression_lags  nRMSE 0.0488 ± 0.0001   (7.4s per fit)
+
+=== results/results.csv ===
+problem     setup           method     feature_set              train_on               test_on  n_seeds           nrmse          rmse_kw           mae_kw
+     P2 same_city       linear_ghi        ghi_only davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0654 ± 0.0000 17.1766 ± 0.0000 10.6360 ± 0.0000
+     P2 same_city persistence_lag1            none davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0836 ± 0.0000 21.9632 ± 0.0000 15.0400 ± 0.0000
+     P2 same_city    random_forest      regression davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0590 ± 0.0002 15.5017 ± 0.0426  7.9753 ± 0.0192
+     P2 same_city    random_forest regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0488 ± 0.0001 12.8242 ± 0.0200  6.2941 ± 0.0101
+     P2 same_city            ridge      regression davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0642 ± 0.0000 16.8641 ± 0.0000  9.9135 ± 0.0000
+     P2 same_city            ridge regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0519 ± 0.0000 13.6458 ± 0.0000  7.7507 ± 0.0000

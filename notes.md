@@ -251,6 +251,21 @@ Amherst is the exception: its sky classes are nearly balanced (25 / 27 / 48%). I
 
 
 
+
+
+
+\## Block 7: first Problem 2 models on Davis
+
+
+* Davis 6-year, same-city nRMSE: persistence 0.0836, linear on GHI 0.0654, ridge 0.0642 (0.0519 with lags), RF 0.0590 (0.0488 with lags).
+* GHI carries nearly all linear information (ridge gains under 2%).
+* RF improves MAE about 20% but RMSE only about 8%: large misses remain. Hypothesis: satellite GHI misses local cloud at the array. Check in the Block 8 plot.
+* Lags give a 17–19% improvement, more than nonlinearity. Past power likely corrects for errors in the satellite weather data.
+* RF seed std ≤ 0.0002, so results are stable.
+* Best so far: random forest with lags, nRMSE 0.0488, which is 12.8 kW RMSE and 6.3 kW MAE on a 263 kW array.
+
+
+
 \## Decisions log
 
 (date: decision, and why)
@@ -273,4 +288,8 @@ decisions:
 * P2 baseline to beat: linear regression on GHI (r = 0.97).
 * Amherst is 2018–2020 and much cloudier: domain shift for P5.
 * Metric for P1 is balanced accuracy; overcast (5–9%) is the minority class.
+
+
+
+Oct 29: Deep learning framework = Keras/TensorFlow, to match the course textbook (Géron). Set up at the start of week 2.
 
