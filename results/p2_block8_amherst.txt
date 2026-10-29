@@ -1,0 +1,27 @@
+amhst_5hr_daily_18_20    persistence_lag1   none             nRMSE 0.1631 ± 0.0000   (0.0s per fit)
+amhst_5hr_daily_18_20    linear_ghi         ghi_only         nRMSE 0.1710 ± 0.0000   (0.0s per fit)
+amhst_5hr_daily_18_20    ridge              regression       nRMSE 0.1615 ± 0.0000   (0.0s per fit)
+amhst_5hr_daily_18_20    ridge              regression_lags  nRMSE 0.1314 ± 0.0000   (0.0s per fit)
+amhst_5hr_daily_18_20    random_forest      regression       nRMSE 0.1536 ± 0.0004   (2.3s per fit)
+amhst_5hr_daily_18_20    random_forest      regression_lags  nRMSE 0.1218 ± 0.0002   (2.7s per fit)
+amhst_5hr_daily_18_20    lightgbm           regression       nRMSE 0.1572 ± 0.0007   (0.5s per fit)
+amhst_5hr_daily_18_20    lightgbm           regression_lags  nRMSE 0.1242 ± 0.0007   (0.6s per fit)
+
+=== results/results.csv ===
+problem     setup           method     feature_set              train_on               test_on  n_seeds           nrmse          rmse_kw           mae_kw
+     P2 same_city         lightgbm      regression amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1572 ± 0.0007 20.7488 ± 0.0859 14.0318 ± 0.0397
+     P2 same_city         lightgbm      regression davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0574 ± 0.0004 15.0789 ± 0.0988  8.2918 ± 0.0746
+     P2 same_city         lightgbm regression_lags amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1242 ± 0.0007 16.3947 ± 0.0969 10.9505 ± 0.0045
+     P2 same_city         lightgbm regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0468 ± 0.0002 12.3102 ± 0.0409  6.4403 ± 0.0235
+     P2 same_city       linear_ghi        ghi_only amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1710 ± 0.0000 22.5676 ± 0.0000 15.8570 ± 0.0000
+     P2 same_city       linear_ghi        ghi_only davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0654 ± 0.0000 17.1766 ± 0.0000 10.6360 ± 0.0000
+     P2 same_city persistence_lag1            none amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1631 ± 0.0000 21.5322 ± 0.0000 13.9436 ± 0.0000
+     P2 same_city persistence_lag1            none davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0836 ± 0.0000 21.9632 ± 0.0000 15.0400 ± 0.0000
+     P2 same_city    random_forest      regression amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1536 ± 0.0004 20.2735 ± 0.0527 13.6142 ± 0.0189
+     P2 same_city    random_forest      regression davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0590 ± 0.0002 15.5017 ± 0.0426  7.9753 ± 0.0192
+     P2 same_city    random_forest regression_lags amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1218 ± 0.0002 16.0736 ± 0.0206 10.5770 ± 0.0384
+     P2 same_city    random_forest regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0488 ± 0.0001 12.8242 ± 0.0200  6.2941 ± 0.0101
+     P2 same_city            ridge      regression amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1615 ± 0.0000 21.3171 ± 0.0000 14.9850 ± 0.0000
+     P2 same_city            ridge      regression davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0642 ± 0.0000 16.8641 ± 0.0000  9.9135 ± 0.0000
+     P2 same_city            ridge regression_lags amhst_5hr_daily_18_20 amhst_5hr_daily_18_20        3 0.1314 ± 0.0000 17.3396 ± 0.0000 11.7553 ± 0.0000
+     P2 same_city            ridge regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0519 ± 0.0000 13.6458 ± 0.0000  7.7507 ± 0.0000

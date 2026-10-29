@@ -1,0 +1,42 @@
+=== davis_5hr_daily_11_16  (capacity 262.8 kW) ===
+
+1. GHI vs power, per year
+      corr_GHI_power  kW_per_kWm2_GHI  power_max_kW
+Year                                               
+2011           0.970          257.613       262.830
+2012           0.967          258.484       259.335
+2013           0.973          262.132       258.914
+2014           0.977          258.566       258.741
+2015           0.974          261.918       258.091
+2016           0.967          258.812       257.510 
+
+2. Outage-like rows: clear sky (k > 0.8) but power < 10% of capacity
+21 rows (0.09%); by year: {2011: 2, 2012: 6, 2014: 3, 2015: 4, 2016: 6}
+spread over 14 days; days with 5+ such rows: 0
+
+3. Timestamp alignment: corr(power at t, GHI at t + shift), within each day
+   shift -2 slot ( -60 min): corr = 0.9080
+   shift -1 slot ( -30 min): corr = 0.9465
+   shift +0 slot (  +0 min): corr = 0.9711
+   shift +1 slot ( +30 min): corr = 0.9422
+   shift +2 slot ( +60 min): corr = 0.9007
+   (the highest value should be at shift 0 if timestamps are aligned)
+
+4. Monthly GHI-power correlation in the TEST period
+timestamp
+2015-10    0.983
+2015-11    0.965
+2015-12    0.889
+2016-01    0.879
+2016-02    0.939
+2016-03    0.956
+2016-04    0.910
+2016-05    0.904
+2016-06    0.900
+2016-07    0.945
+2016-08    0.959
+2016-09    0.972
+2016-10    0.948
+2016-11    0.896
+2016-12    0.926
+Freq: M

@@ -56,12 +56,26 @@ def random_forest(d, seed):
     return model.predict(d["X_test"]), params, None
 
 
+def lightgbm(d, seed):
+    """Gradient-boosted trees (Geron ch. 7, 'Gradient Boosting'). Each tree fits the
+    errors left by the trees before it. Untuned; row/column subsampling makes the
+    seed matter, so the std over seeds is not zero."""
+    from lightgbm import LGBMRegressor
+    params = {"n_estimators": 500, "learning_rate": 0.05, "num_leaves": 31,
+              "subsample": 0.8, "subsample_freq": 1, "colsample_bytree": 0.8,
+              "n_jobs": -1, "verbose": -1}
+    model = LGBMRegressor(random_state=seed, **params)
+    model.fit(d["X_train_full"], d["y_train_full"])
+    return model.predict(d["X_test"]), params, None
+
+
 # method name -> (function, feature sets to run it on)
 METHODS = {
     "persistence_lag1": (persistence_lag1, ["regression"]),
     "linear_ghi": (linear_ghi, ["regression"]),
     "ridge": (ridge, ["regression", "regression_lags"]),
     "random_forest": (random_forest, ["regression", "regression_lags"]),
+    "lightgbm": (lightgbm, ["regression", "regression_lags"]),
 }
 
 

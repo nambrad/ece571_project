@@ -1,0 +1,17 @@
+=== davis_5hr_daily_11_16: nRMSE overall, by sky class, by season ===
+                        model  overall  nrmse_overcast  nrmse_partly  nrmse_clear  nrmse_winter  nrmse_spring  nrmse_summer  nrmse_autumn
+     lightgbm_regression_lags   0.0469          0.0700        0.0747       0.0299        0.0480        0.0655        0.0255        0.0417
+random_forest_regression_lags   0.0488          0.0777        0.0740       0.0315        0.0484        0.0689        0.0286        0.0433
+        ridge_regression_lags   0.0519          0.0714        0.0744       0.0396        0.0523        0.0716        0.0305        0.0469
+          lightgbm_regression   0.0569          0.0829        0.0882       0.0384        0.0608        0.0780        0.0312        0.0493
+     random_forest_regression   0.0589          0.0931        0.0879       0.0392        0.0615        0.0815        0.0335        0.0512
+             ridge_regression   0.0642          0.0916        0.0905       0.0487        0.0648        0.0887        0.0417        0.0556
+          linear_ghi_ghi_only   0.0654          0.0974        0.0946       0.0471        0.0660        0.0889        0.0496        0.0542
+        persistence_lag1_none   0.0836          0.0924        0.1050       0.0754        0.0824        0.1012        0.0599        0.0851
+
+=== Share of test rows vs share of total squared error (best model: lightgbm_regression_lags) ===
+overcast   11.1% of rows    24.6% of squared error
+partly     18.5% of rows    46.9% of squared error
+clear      70.4% of rows    28.5% of squared error
+
+Saved 3 figures to figures/ and results/p2_davis_5hr_daily_11_16_error_breakdown.csv
