@@ -1,0 +1,38 @@
+sheet                method            features        nRMSE mean ± std   fit
+amhst_18_20_aligned  persistence_lag1  none            0.1695 ± 0.0000   0.0s
+amhst_18_20_aligned  linear_ghi        ghi_only        0.1331 ± 0.0000   0.0s
+amhst_18_20_aligned  ridge             regression      0.1255 ± 0.0000   0.0s
+amhst_18_20_aligned  ridge             regression_lags 0.1161 ± 0.0000   0.0s
+amhst_18_20_aligned  random_forest     regression      0.1181 ± 0.0001   2.0s
+amhst_18_20_aligned  random_forest     regression_lags 0.1032 ± 0.0002   2.2s
+amhst_18_20_aligned  lightgbm          regression      0.1204 ± 0.0002   0.5s
+amhst_18_20_aligned  lightgbm          regression_lags 0.1069 ± 0.0003   0.6s
+
+=== results/results.csv ===
+
+[P2 / same_city]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags davis_11_16         3   0.0468 ± 0.0002   6.4403 ± 0.0235
+random_forest    regression_lags davis_11_16         3   0.0488 ± 0.0001   6.2941 ± 0.0101
+ridge            regression_lags davis_11_16         3   0.0519 ± 0.0000   7.7507 ± 0.0000
+lightgbm         regression      davis_11_16         3   0.0574 ± 0.0004   8.2918 ± 0.0746
+random_forest    regression      davis_11_16         3   0.0590 ± 0.0002   7.9753 ± 0.0192
+ridge            regression      davis_11_16         3   0.0642 ± 0.0000   9.9135 ± 0.0000
+linear_ghi       ghi_only        davis_11_16         3   0.0654 ± 0.0000  10.6360 ± 0.0000
+persistence_lag1 none            davis_11_16         3   0.0836 ± 0.0000  15.0400 ± 0.0000
+random_forest    regression_lags amhst_18_20_aligned 3   0.1032 ± 0.0002   8.7679 ± 0.0348
+lightgbm         regression_lags amhst_18_20_aligned 3   0.1069 ± 0.0003   9.1290 ± 0.0108
+ridge            regression_lags amhst_18_20_aligned 3   0.1161 ± 0.0000  10.4363 ± 0.0000
+random_forest    regression      amhst_18_20_aligned 3   0.1181 ± 0.0001   9.8508 ± 0.0350
+lightgbm         regression      amhst_18_20_aligned 3   0.1204 ± 0.0002  10.1341 ± 0.0306
+random_forest    regression_lags amhst_18_20         3   0.1218 ± 0.0002  10.5770 ± 0.0384
+lightgbm         regression_lags amhst_18_20         3   0.1242 ± 0.0007  10.9505 ± 0.0045
+ridge            regression      amhst_18_20_aligned 3   0.1255 ± 0.0000  11.3802 ± 0.0000
+ridge            regression_lags amhst_18_20         3   0.1314 ± 0.0000  11.7553 ± 0.0000
+linear_ghi       ghi_only        amhst_18_20_aligned 3   0.1331 ± 0.0000  11.9513 ± 0.0000
+random_forest    regression      amhst_18_20         3   0.1536 ± 0.0004  13.6142 ± 0.0189
+lightgbm         regression      amhst_18_20         3   0.1572 ± 0.0007  14.0318 ± 0.0397
+ridge            regression      amhst_18_20         3   0.1615 ± 0.0000  14.9850 ± 0.0000
+persistence_lag1 none            amhst_18_20         3   0.1631 ± 0.0000  13.9436 ± 0.0000
+persistence_lag1 none            amhst_18_20_aligned 3   0.1695 ± 0.0000  14.4330 ± 0.0000
+linear_ghi       ghi_only        amhst_18_20         3   0.1710 ± 0.0000  15.8570 ± 0.0000

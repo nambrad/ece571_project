@@ -1,0 +1,30 @@
+=== amhst_5hr_daily_18_20_aligned ===
+
+nRMSE by sky class
+model                           overall  overcast   partly    clear
+random_forest_regression_lags    0.1033    0.0793   0.1327   0.0955
+lightgbm_regression_lags         0.1066    0.0776   0.1366   0.1007
+ridge_regression_lags            0.1161    0.0920   0.1385   0.1141
+random_forest_regression         0.1183    0.0853   0.1355   0.1233
+lightgbm_regression              0.1203    0.0855   0.1399   0.1246
+ridge_regression                 0.1255    0.0902   0.1357   0.1359
+linear_ghi_ghi_only              0.1331    0.0876   0.1414   0.1481
+persistence_lag1_none            0.1695    0.1466   0.1946   0.1658
+
+nRMSE by season
+model                            winter   spring   summer   autumn
+random_forest_regression_lags    0.0717   0.1533   0.1213   0.0914
+lightgbm_regression_lags         0.0726   0.1429   0.1216   0.1001
+ridge_regression_lags            0.0860   0.1422   0.1316   0.1092
+random_forest_regression         0.0760   0.1498   0.1242   0.1240
+lightgbm_regression              0.0816   0.1456   0.1246   0.1272
+ridge_regression                 0.1033   0.1429   0.1267   0.1312
+linear_ghi_ghi_only              0.1256   0.1722   0.1332   0.1335
+persistence_lag1_none            0.1166   0.1858   0.2043   0.1486
+
+Share of rows vs share of squared error, best model (random_forest_regression_lags)
+  overcast   26.0% of rows   15.3% of error
+  partly     26.9% of rows   44.4% of error
+  clear      47.1% of rows   40.3% of error
+
+Saved 3 figures to figures/ and results/p2_amhst_5hr_daily_18_20_aligned_error_breakdown.csv

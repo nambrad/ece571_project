@@ -1,0 +1,13 @@
+Amherst raw vs aligned, same 2089 test rows (seed 0)
+
+model                               raw  aligned  better by
+random_forest_regression_lags    0.1217   0.1033      15.1%
+lightgbm_regression_lags         0.1231   0.1066      13.4%
+ridge_regression_lags            0.1324   0.1162      12.2%
+random_forest_regression         0.1528   0.1183      22.6%
+lightgbm_regression              0.1566   0.1204      23.1%
+ridge_regression                 0.1624   0.1256      22.7%
+linear_ghi_ghi_only              0.1706   0.1331      21.9%
+persistence_lag1_none            0.1635   0.1696      -3.7%
+
+Saved results/p2_amherst_raw_vs_aligned.csv

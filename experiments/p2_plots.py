@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.figure import Figure
 
-from src.features import SLOTS_PER_DAY, build_features, load_sheet
+from src.features import build_features, load_sheet
 from src.labels import SKY_LABELS, sky_label
 from src.splits import sheet_from_arg
 
@@ -87,12 +87,13 @@ def plot_weeks(preds, show, slug, capacity):
         ax.plot(x, base.loc[mask, "y_true"] * capacity, "k-o", ms=3, lw=1.2, label="truth")
         for label in show:
             ax.plot(x, preds[label].loc[mask, "y_pred"] * capacity, lw=1, label=label)
-        for b in range(SLOTS_PER_DAY, len(x), SLOTS_PER_DAY):
-            ax.axvline(b - 0.5, color="grey", lw=0.5, ls=":")
+        dates = base.loc[mask, "timestamp"].dt.date.values   # days can have 9 or 11 rows
+        for b in np.flatnonzero(dates[1:] != dates[:-1]):
+            ax.axvline(b + 0.5, color="grey", lw=0.5, ls=":")
         ax.set_title(f"{title} test week: {days[0]} .. {days[-1]} "
                      f"(mean clear-sky index {week_k[end_day]:.2f})")
         ax.set_ylabel("Output Power (kW)")
-    axes[1].set_xlabel("30-min sample (dotted lines = day boundaries, 11 samples per day)")
+    axes[1].set_xlabel("30-min sample (dotted lines = day boundaries)")
     axes[0].legend(fontsize=8, ncol=len(show) + 1)
     fig.tight_layout()
     fig.savefig(FIG_DIR / f"p2_{slug}_weeks.png", dpi=150)

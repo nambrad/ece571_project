@@ -1,0 +1,39 @@
+# Project notes: index
+
+One file per topic, so each maps onto a section of the report.
+
+| File | Covers | Report section |
+|---|---|---|
+| blocks_1-7.md | Original running notes: setup, data inspection, EDA, features, splits, metrics, labels, first P2 models | Data, Methods |
+| amherst_timestamp_fix.md | Amherst daylight-saving defect: diagnosis, fix, verification | Data, Discussion |
+| p2_regression.md | Problem 2 results and error analysis | Results: P2 |
+| p1_classification.md | (Block 9) | Results: P1 |
+
+Add files as problems start: p3_dimension_reduction.md, p4_semi_supervised.md,
+p5_transfer.md, reproducibility.md.
+
+## Decisions log
+
+One line per decision: date, what, why. Details live in the topic files.
+
+- Oct 26: Python venv on Windows/Git Bash; private GitHub repo; raw data not committed.
+- Oct 26: Day = 11 slots, 10:00-15:00 (not 14:30 as the spec says); data complete, no gaps.
+- Oct 26: Cloud Type one-hot with ONE fixed code list for all cities; 9/10/12 -> cloud_other.
+- Oct 26: P1 sky task excludes GHI, DHI, DNI, Clearsky GHI, clear-sky index, power and
+  its lags (DHI + DNI*cos(zenith) rebuilds GHI at R2 = 1.0000).
+- Oct 27: Missing values interpolated, never dropped (keeps the lag grid intact);
+  interpolated targets excluded from test scoring.
+- Oct 27: Raw Year excluded as a feature; cyclic sin/cos for time of day, day of year, wind.
+- Oct 27: Chronological split at day boundaries: train 70% | val 10% | test 20%.
+  Indices saved in data/splits/ and committed. Tune on val only.
+- Oct 27: Scaler fit on training period only. Target and lags divided by training-period
+  max power ("capacity"), so nRMSE = RMSE / capacity.
+- Oct 28: Results logged per run to results/runs.jsonl; results.csv rebuilt from it;
+  latest run per experiment and seed wins.
+- Oct 28: Nowcasting baseline = linear regression on GHI; forecasting baseline =
+  persistence. regression_lags is nowcasting with history, not a forecast.
+- Oct 28: Regime terciles fit on the training period only, per city.
+- Oct 29: Deep learning framework = Keras/TensorFlow (matches Geron); set up in week 2.
+- Oct 29: Amherst DST defect fixed as a separate sheet (amhst:18:aligned); raw kept;
+  both reported, compared on identical test rows.
+- Oct 29: Notes split into topic files in notes/.

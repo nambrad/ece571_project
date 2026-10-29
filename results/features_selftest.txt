@@ -1,13 +1,14 @@
-                     sheet  rows  target_interpolated lag11_exactly_1_day  csi_min  csi_max  cloud_other_rows
-   Amhst 5hr-daily '18-'20 12045                    4             100.00%    0.015      1.0                63
-   Davis 5hr-daily '14-'16 12045                    0             100.00%    0.013      1.0                 5
-   Huron 5hr-daily '14-'16 12045                    0             100.00%    0.015      1.0                 9
-Snt.Barb 5hr-daily '14-'16 12045                    0             100.00%    0.014      1.0                 0
- LaJolla 5hr-daily '14-'16 12045                    0             100.00%    0.016      1.0                 7
-   Davis 5hr-daily '11-'16 24101                    0             100.00%    0.013      1.0                 8
-   Huron 5hr-daily '11-'16 24101                    0             100.00%    0.015      1.0                 9
-Snt.Barb 5hr-daily '11-'16 24101                    0             100.00%    0.014      1.0                 2
- LaJolla 5hr-daily '11-'16 24101                    0             100.00%    0.016      1.0                 8
+                                sheet  rows  target_interpolated  no_target lag11_exactly_1_day  csi_min  csi_max  cloud_other_rows
+              Amhst 5hr-daily '18-'20 12045                    4          0             100.00%    0.015      1.0                63
+              Davis 5hr-daily '14-'16 12045                    0          0             100.00%    0.013      1.0                 5
+              Huron 5hr-daily '14-'16 12045                    0          0             100.00%    0.015      1.0                 9
+           Snt.Barb 5hr-daily '14-'16 12045                    0          0             100.00%    0.014      1.0                 0
+            LaJolla 5hr-daily '14-'16 12045                    0          0             100.00%    0.016      1.0                 7
+              Davis 5hr-daily '11-'16 24101                    0          0             100.00%    0.013      1.0                 8
+              Huron 5hr-daily '11-'16 24101                    0          0             100.00%    0.015      1.0                 9
+           Snt.Barb 5hr-daily '11-'16 24101                    0          0             100.00%    0.014      1.0                 2
+            LaJolla 5hr-daily '11-'16 24101                    0          0             100.00%    0.016      1.0                 8
+Amhst 5hr-daily '18-'20 (DST-aligned) 12045                    2       1428             100.00%    0.015      1.0                63
 
 Feature set sizes: {'regression': 30, 'regression_lags': 33, 'sky': 25, 'sky_no_cloud': 16}
 All checks passed.
