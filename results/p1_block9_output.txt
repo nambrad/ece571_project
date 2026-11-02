@@ -1,0 +1,85 @@
+sheet               task   method        features     bal.acc ± std  recall per class   fit
+                                                      sky: overcast/partly/clear  regime: low/medium/high
+davis_11_16         sky    majority      sky          0.333 ± 0.000  0.00/0.00/1.00   0.0s
+davis_11_16         sky    logreg        sky          0.764 ± 0.000  0.83/0.56/0.90   0.4s
+davis_11_16         sky    random_forest sky          0.764 ± 0.004  0.65/0.74/0.90   1.4s
+davis_11_16         sky    lightgbm      sky          0.760 ± 0.003  0.69/0.67/0.92   2.9s
+davis_11_16         sky    majority      sky_no_cloud 0.333 ± 0.000  0.00/0.00/1.00   0.0s
+davis_11_16         sky    logreg        sky_no_cloud 0.640 ± 0.000  0.88/0.35/0.69   0.2s
+davis_11_16         sky    random_forest sky_no_cloud 0.651 ± 0.004  0.66/0.48/0.82   1.6s
+davis_11_16         sky    lightgbm      sky_no_cloud 0.657 ± 0.004  0.70/0.46/0.81   6.5s
+amhst_18_20         sky    majority      sky          0.333 ± 0.000  0.00/0.00/1.00   0.0s
+amhst_18_20         sky    logreg        sky          0.812 ± 0.000  0.64/0.83/0.96   0.5s
+amhst_18_20         sky    random_forest sky          0.818 ± 0.002  0.63/0.86/0.96   2.0s
+amhst_18_20         sky    lightgbm      sky          0.791 ± 0.004  0.63/0.77/0.97  18.2s
+amhst_18_20         sky    majority      sky_no_cloud 0.333 ± 0.000  0.00/0.00/1.00   0.0s
+amhst_18_20         sky    logreg        sky_no_cloud 0.570 ± 0.000  0.60/0.33/0.78   0.3s
+amhst_18_20         sky    random_forest sky_no_cloud 0.573 ± 0.004  0.60/0.30/0.82   3.1s
+amhst_18_20         sky    lightgbm      sky_no_cloud 0.596 ± 0.003  0.59/0.40/0.80  14.8s
+davis_11_16         regime majority      regression   0.333 ± 0.000  0.00/0.00/1.00   0.0s
+davis_11_16         regime logreg        regression   0.930 ± 0.000  0.98/0.87/0.94   0.8s
+davis_11_16         regime random_forest regression   0.946 ± 0.001  0.97/0.90/0.97   4.9s
+davis_11_16         regime lightgbm      regression   0.946 ± 0.001  0.97/0.89/0.97  21.5s
+amhst_18_20_aligned regime majority      regression   0.333 ± 0.000  0.00/1.00/0.00   0.0s
+amhst_18_20_aligned regime logreg        regression   0.798 ± 0.000  0.78/0.72/0.90   0.3s
+amhst_18_20_aligned regime random_forest regression   0.826 ± 0.000  0.85/0.73/0.90   2.4s
+amhst_18_20_aligned regime lightgbm      regression   0.820 ± 0.001  0.85/0.71/0.90  17.8s
+
+=== results/results.csv ===
+
+[P1 / regime]  best first; all columns in results/results.csv
+method           features        data                n      balanced_acc          macro_f1
+random_forest    regression      davis_11_16         3   0.9457 ± 0.0010   0.9456 ± 0.0010
+lightgbm         regression      davis_11_16         3   0.9457 ± 0.0006   0.9460 ± 0.0007
+logreg           regression      davis_11_16         3   0.9298 ± 0.0000   0.9322 ± 0.0000
+random_forest    regression      amhst_18_20_aligned 3   0.8259 ± 0.0003   0.8255 ± 0.0003
+lightgbm         regression      amhst_18_20_aligned 3   0.8204 ± 0.0012   0.8201 ± 0.0009
+logreg           regression      amhst_18_20_aligned 3   0.7981 ± 0.0000   0.8016 ± 0.0000
+majority         regression      davis_11_16         3   0.3333 ± 0.0000   0.1399 ± 0.0000
+majority         regression      amhst_18_20_aligned 3   0.3333 ± 0.0000   0.1821 ± 0.0000
+
+[P1 / sky]  best first; all columns in results/results.csv
+method           features        data                n      balanced_acc          macro_f1
+random_forest    sky             amhst_18_20         3   0.8176 ± 0.0022   0.8157 ± 0.0023
+logreg           sky             amhst_18_20         3   0.8120 ± 0.0000   0.8102 ± 0.0000
+lightgbm         sky             amhst_18_20         3   0.7913 ± 0.0037   0.7934 ± 0.0038
+logreg           sky             davis_11_16         3   0.7639 ± 0.0000   0.7128 ± 0.0000
+random_forest    sky             davis_11_16         3   0.7635 ± 0.0044   0.7334 ± 0.0039
+lightgbm         sky             davis_11_16         3   0.7599 ± 0.0029   0.7351 ± 0.0027
+lightgbm         sky_no_cloud    davis_11_16         3   0.6571 ± 0.0039   0.6199 ± 0.0031
+random_forest    sky_no_cloud    davis_11_16         3   0.6514 ± 0.0041   0.6237 ± 0.0031
+logreg           sky_no_cloud    davis_11_16         3   0.6395 ± 0.0000   0.5455 ± 0.0000
+lightgbm         sky_no_cloud    amhst_18_20         3   0.5955 ± 0.0028   0.6039 ± 0.0026
+random_forest    sky_no_cloud    amhst_18_20         3   0.5729 ± 0.0040   0.5774 ± 0.0045
+logreg           sky_no_cloud    amhst_18_20         3   0.5699 ± 0.0000   0.5733 ± 0.0000
+majority         sky_no_cloud    davis_11_16         3   0.3333 ± 0.0000   0.2754 ± 0.0000
+majority         sky_no_cloud    amhst_18_20         3   0.3333 ± 0.0000   0.2158 ± 0.0000
+majority         sky             davis_11_16         3   0.3333 ± 0.0000   0.2754 ± 0.0000
+majority         sky             amhst_18_20         3   0.3333 ± 0.0000   0.2158 ± 0.0000
+
+[P2 / same_city]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags davis_11_16         3   0.0468 ± 0.0002   6.4403 ± 0.0235
+random_forest    regression_lags davis_11_16         3   0.0488 ± 0.0001   6.2941 ± 0.0101
+ridge            regression_lags davis_11_16         3   0.0519 ± 0.0000   7.7507 ± 0.0000
+lightgbm         regression      davis_11_16         3   0.0574 ± 0.0004   8.2918 ± 0.0746
+random_forest    regression      davis_11_16         3   0.0590 ± 0.0002   7.9753 ± 0.0192
+ridge            regression      davis_11_16         3   0.0642 ± 0.0000   9.9135 ± 0.0000
+linear_ghi       ghi_only        davis_11_16         3   0.0654 ± 0.0000  10.6360 ± 0.0000
+persistence_lag1 none            davis_11_16         3   0.0836 ± 0.0000  15.0400 ± 0.0000
+random_forest    regression_lags amhst_18_20_aligned 3   0.1032 ± 0.0002   8.7679 ± 0.0348
+lightgbm         regression_lags amhst_18_20_aligned 3   0.1069 ± 0.0003   9.1290 ± 0.0108
+ridge            regression_lags amhst_18_20_aligned 3   0.1161 ± 0.0000  10.4363 ± 0.0000
+random_forest    regression      amhst_18_20_aligned 3   0.1181 ± 0.0001   9.8508 ± 0.0350
+lightgbm         regression      amhst_18_20_aligned 3   0.1204 ± 0.0002  10.1341 ± 0.0306
+random_forest    regression_lags amhst_18_20         3   0.1218 ± 0.0002  10.5770 ± 0.0384
+lightgbm         regression_lags amhst_18_20         3   0.1242 ± 0.0007  10.9505 ± 0.0045
+ridge            regression      amhst_18_20_aligned 3   0.1255 ± 0.0000  11.3802 ± 0.0000
+ridge            regression_lags amhst_18_20         3   0.1314 ± 0.0000  11.7553 ± 0.0000
+linear_ghi       ghi_only        amhst_18_20_aligned 3   0.1331 ± 0.0000  11.9513 ± 0.0000
+random_forest    regression      amhst_18_20         3   0.1536 ± 0.0004  13.6142 ± 0.0189
+lightgbm         regression      amhst_18_20         3   0.1572 ± 0.0007  14.0318 ± 0.0397
+ridge            regression      amhst_18_20         3   0.1615 ± 0.0000  14.9850 ± 0.0000
+persistence_lag1 none            amhst_18_20         3   0.1631 ± 0.0000  13.9436 ± 0.0000
+persistence_lag1 none            amhst_18_20_aligned 3   0.1695 ± 0.0000  14.4330 ± 0.0000
+linear_ghi       ghi_only        amhst_18_20         3   0.1710 ± 0.0000  15.8570 ± 0.0000
