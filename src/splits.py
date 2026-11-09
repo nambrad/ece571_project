@@ -12,6 +12,7 @@ Self-test:  python -m src.splits
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,18 +29,14 @@ VAL_FRAC = 0.1                    # last 10% of all days, carved from the END of
 
 # ── Seeds ───────────────────────────────────────────────────────────────
 def set_seed(seed: int) -> None:
-    """Seed every source of randomness we use (Python, NumPy, PyTorch if installed)."""
+    """Seed Python and NumPy. Keras is seeded too, but only if a neural-network method
+    has already imported it: importing TensorFlow here would slow every scikit-learn
+    experiment. Networks seed themselves through src.nn.seed_keras."""
     os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
-    try:
-        import torch
-        torch.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
-    except ImportError:
-        pass
+    if "keras" in sys.modules:
+        sys.modules["keras"].utils.set_random_seed(seed)
 
 
 # ── Sheet lookup ────────────────────────────────────────────────────────

@@ -1,9 +1,11 @@
 Metric math checks passed.
 
 Self-test summary (Davis 6-yr test set):
- problem     setup            method     feature_set              train_on               test_on  n_seeds           nrmse          rmse_kw           mae_kw
-selftest same_city  persistence_lag1 regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.0836 ± 0.0000 21.9632 ± 0.0000 15.0400 ± 0.0000
-selftest same_city persistence_lag11 regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.1689 ± 0.0000 44.3801 ± 0.0000 25.3005 ± 0.0000
-selftest same_city        train_mean regression_lags davis_5hr_daily_11_16 davis_5hr_daily_11_16        3 0.2733 ± 0.0000 71.8189 ± 0.0000 60.6633 ± 0.0000
+
+[selftest / same_city]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+persistence_lag1 regression_lags davis_11_16         3   0.0836 Â± 0.0000  15.0400 Â± 0.0000
+persistence_lag1 regression_lags davis_11_16         3   0.1689 Â± 0.0000  25.3005 Â± 0.0000
+train_mean       regression_lags davis_11_16         3   0.2733 Â± 0.0000  60.6633 Â± 0.0000
 
 All checks passed.

@@ -1,4 +1,4 @@
-Available sheets: ['amhst_5hr_daily_18_20', 'davis_5hr_daily_14_16', 'huron_5hr_daily_14_16', 'snt_barb_5hr_daily_14_16', 'lajolla_5hr_daily_14_16', 'davis_5hr_daily_11_16', 'huron_5hr_daily_11_16', 'snt_barb_5hr_daily_11_16', 'lajolla_5hr_daily_11_16'] 
+Available sheets: ['amhst_5hr_daily_18_20', 'davis_5hr_daily_14_16', 'huron_5hr_daily_14_16', 'snt_barb_5hr_daily_14_16', 'lajolla_5hr_daily_14_16', 'davis_5hr_daily_11_16', 'huron_5hr_daily_11_16', 'snt_barb_5hr_daily_11_16', 'lajolla_5hr_daily_11_16', 'amhst_5hr_daily_18_20_aligned'] 
 
 === Split boundaries (saved to data/splits/) ===
 amhst_5hr_daily_18_20        train   8437  val  1199  test  2409   test = 2020-05-27 .. 2020-12-31
@@ -10,6 +10,7 @@ davis_5hr_daily_11_16        train  16863  val  2409  test  4829   test = 2015-1
 huron_5hr_daily_11_16        train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
 snt_barb_5hr_daily_11_16     train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
 lajolla_5hr_daily_11_16      train  16863  val  2409  test  4829   test = 2015-10-20 .. 2016-12-31
+amhst_5hr_daily_18_20_aligned train   8437  val  1199  test  2409   test = 2020-05-27 .. 2020-12-31
 
 === prepare_same_city('davis_5hr_daily_11_16', 'regression_lags') ===
 capacity (kW): 262.8
