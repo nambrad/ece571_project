@@ -70,6 +70,27 @@ def lightgbm(d, seed):
     return model.predict(d["X_test"]), params, None
 
 
+def mlp(d, seed):
+    """Neural network (Geron ch. 10, 'Building a Regression MLP'): 2 hidden layers of
+    128 and 64 ReLU units with 10% dropout, Adam, MSE loss. Early stopping on the
+    validation split picks the epoch count, then it is retrained on train + val
+    (src/nn.py). Seed 0 also saves its learning curve."""
+    from src.nn import mlp as build_mlp, save_learning_curve, train_two_phase
+    n = d["X_train"].shape[1]
+    arch = {"hidden": (128, 64), "dropout": 0.1, "lr": 1e-3}
+    model, info = train_two_phase(
+        lambda: build_mlp(n, **arch), d["X_train"], d["y_train"], d["X_val"], d["y_val"],
+        d["X_train_full"], d["y_train_full"], seed)
+    if seed == SEEDS[0]:
+        fs = "regression_lags" if "power_lag1" in d["features"] else "regression"
+        Path("figures").mkdir(exist_ok=True)
+        save_learning_curve(info["history"], info["best_epoch"],
+                            f"{d['slug']}  MLP  [{fs}]  seed {seed}",
+                            Path("figures") / f"p2_{d['slug']}_mlp_{fs}_learning_curve.png")
+    params = {**arch, **{k: v for k, v in info.items() if k != "history"}}
+    return model.predict(d["X_test"], verbose=0).ravel(), params, None
+
+
 # method name -> (function, feature sets to run it on)
 METHODS = {
     "persistence_lag1": (persistence_lag1, ["regression"]),
@@ -77,6 +98,7 @@ METHODS = {
     "ridge": (ridge, ["regression", "regression_lags"]),
     "random_forest": (random_forest, ["regression", "regression_lags"]),
     "lightgbm": (lightgbm, ["regression", "regression_lags"]),
+    "mlp": (mlp, ["regression", "regression_lags"]),
 }
 
 
