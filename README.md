@@ -28,7 +28,7 @@ bash run_all.sh
 ```
 
 This loads the Excel file, runs all self-tests, every experiment, and every figure, then
-rebuilds `results/results.csv`. Takes roughly 10-15 minutes on a laptop CPU.
+rebuilds `results/results.csv`. Takes roughly 30-40 minutes on a laptop CPU.
 
 To check a rerun reproduces earlier numbers:
 
@@ -50,6 +50,7 @@ with its daylight-saving timestamp defect corrected (see "Data notes" below).
 | P2 regression | `python -m experiments.p2_same_city --sheets davis:11 amhst:18:aligned` | `results/predictions/` |
 | P2 error analysis | `python -m experiments.p2_plots --sheet davis:11` | `figures/p2_*`, error breakdown CSV |
 | P2 Amherst raw vs aligned | `python -m experiments.p2_compare_aligned` | `results/p2_amherst_raw_vs_aligned.csv` |
+| P2 cross-city zero-shot | `python -m experiments.p2_cross_city` | `results/p2_cross_city_vs_same_city.csv` |
 | Data diagnostics | `python -m experiments.p2_diagnose --sheet amhst:18` | alignment-by-month CSV |
 
 Each script's docstring lists its options.
