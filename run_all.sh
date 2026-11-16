@@ -39,6 +39,9 @@ python -m experiments.p2_forecast > results/p2_forecast_output.txt
 echo "== 4/5 Problem 1: classification =="
 python -m experiments.p1_classification > results/p1_output.txt
 
+echo "== Problem 3: dimension reduction =="
+python -m experiments.p3_reduction > results/p3_output.txt
+
 echo "== 5/5 Summary =="
 python -c "from src.metrics import summarize; summarize()"
 echo
