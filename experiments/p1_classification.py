@@ -65,22 +65,67 @@ def lightgbm(seed):
     return LGBMClassifier(random_state=seed, **params), params
 
 
+def mlp(d, seed):
+    """Deep method (Geron ch. 10, 'Building an Image Classifier' / softmax output):
+    same network as the P2 MLP (128 -> 64 ReLU units, 10% dropout, He init, Adam), with
+    a 3-unit softmax output and cross-entropy loss. Balanced class weights, as for the
+    other methods, on both training phases AND on the validation loss, so early stopping
+    tracks the balanced objective. Two-phase training (src/nn.py). Seed 0 saves its
+    learning curve to figures/p1/."""
+    import pandas as pd
+    from sklearn.utils.class_weight import compute_sample_weight
+    from src.nn import mlp as build_mlp, save_learning_curve, train_two_phase
+
+    labels = d["labels"]
+
+    def codes(y):
+        return pd.Categorical(y, categories=labels).codes.astype("int32")
+
+    def weights(y):
+        return compute_sample_weight("balanced", y)
+
+    n = d["X_train"].shape[1]
+    arch = {"hidden": (128, 64), "dropout": 0.1, "lr": 1e-3}
+    model, info = train_two_phase(
+        lambda: build_mlp(n, n_outputs=len(labels), task="classification", **arch),
+        d["X_train"], codes(d["y_train"]), d["X_val"], codes(d["y_val"]),
+        d["X_train_full"], codes(d["y_train_full"]), seed,
+        sample_weight_train=weights(d["y_train"]), sample_weight_val=weights(d["y_val"]),
+        sample_weight_full=weights(d["y_train_full"]))
+    if seed == SEEDS[0]:
+        FIG_DIR.mkdir(parents=True, exist_ok=True)
+        save_learning_curve(info["history"], info["best_epoch"],
+                            f"{d['slug']}  {d['task']}  MLP  [{d['feature_set']}]  seed {seed}",
+                            FIG_DIR / f"learning_curve_{d['task']}_mlp_{d['feature_set']}_{d['slug']}.png",
+                            ylabel="loss (class-weighted cross-entropy)")
+    proba = model.predict(d["X_test"], verbose=0)
+    params = {**arch, **{k: v for k, v in info.items() if k != "history"}}
+    return np.array(labels)[proba.argmax(axis=1)], params
+
+
 METHODS = {"majority": majority, "logreg": logreg,
-           "random_forest": random_forest, "lightgbm": lightgbm}
+           "random_forest": random_forest, "lightgbm": lightgbm, "mlp": mlp}
+# Methods that need the train/validation split themselves: called as fn(d, seed) and
+# return (predictions, params). The others return an unfitted scikit-learn model.
+NEEDS_SPLIT = {"mlp"}
 
 
 # ── Runner ──────────────────────────────────────────────────────────────
 def run_one(slug, task, fs, methods):
     d = prepare_classification(slug, task, fs)
+    d["feature_set"] = fs
     labels, short = d["labels"], slug.replace("_5hr_daily", "")
     for name in methods:
         bal, recalls = [], []
         for seed in SEEDS:
             set_seed(seed)
-            model, params = METHODS[name](seed)
             t0 = time.perf_counter()
-            model.fit(d["X_train_full"], d["y_train_full"])
-            pred = model.predict(d["X_test"])
+            if name in NEEDS_SPLIT:
+                pred, params = METHODS[name](d, seed)
+            else:
+                model, params = METHODS[name](seed)
+                model.fit(d["X_train_full"], d["y_train_full"])
+                pred = model.predict(d["X_test"])
             secs = round(time.perf_counter() - t0, 2)
             m = classification_metrics(d["y_test"], pred, labels)
             log_run(PROBLEM, task, name, seed, m, feature_set=fs, train_on=slug,
