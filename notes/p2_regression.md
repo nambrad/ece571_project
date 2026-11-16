@@ -67,3 +67,111 @@ Same-city results (Blocks 7-8). Amherst data defect and fix: see amherst_timesta
 - Untuned hyperparameters for RF and LightGBM so far; tune on the validation split
   (never test) in week 2.
 - Output formatting: terminal tables kept under ~90 chars; full tables saved as CSV.
+
+## Block 11: MLP (Keras) and all five cities same-city (Nov 9-16)
+
+MLP: 2 hidden layers (128, 64), ReLU, 10% dropout, He init, Adam 1e-3, MSE, batch 512.
+Two-phase training (src/nn.py): early stopping on the validation split (patience 15,
+max 200 epochs) picks the epoch count, then retrain from scratch on train + val for
+that many epochs. Deterministic: rerun with same seed gives identical numbers.
+
+### Same-city nRMSE, all five cities (mean of 3 seeds)
+With lags (regression_lags):
+| city | ridge | random forest | LightGBM | MLP | persistence | linear_ghi |
+|---|---|---|---|---|---|---|
+| Davis 6yr | 0.0519 | 0.0488 | **0.0468** | 0.0502 | 0.0836 | 0.0654 |
+| Huron 6yr | 0.0507 | 0.0436 | **0.0416** | 0.0441 | 0.1027 | 0.0752 |
+| Santa Barbara 6yr | 0.0955 | **0.0665** | 0.0669 | 0.0726 | 0.1513 | 0.1545 |
+| La Jolla 6yr | 0.0663 | 0.0578 | **0.0574** | 0.0621 | 0.0963 | 0.0961 |
+| Amherst aligned | 0.1161 | **0.1032** | 0.1069 | 0.1064 | 0.1695 | 0.1331 |
+
+Without lags (regression):
+| city | ridge | random forest | LightGBM | MLP |
+|---|---|---|---|---|
+| Davis | 0.0642 | 0.0590 | **0.0574** | 0.0593 |
+| Huron | 0.0587 | 0.0515 | **0.0496** | 0.0520 |
+| Santa Barbara | 0.1374 | 0.1234 | **0.1190** | 0.1313 |
+| La Jolla | 0.0869 | **0.0755** | 0.0760 | 0.0794 |
+| Amherst aligned | 0.1255 | **0.1181** | 0.1204 | 0.1203 |
+
+- MLP beats ridge everywhere but never beats the best tree model (usual result for
+  neural networks on small tabular data). Seed std 0.0003-0.0053, larger than trees
+  (<= 0.001), from random initialization.
+- Lags help the MLP as much as the trees (Davis 15%, Amherst 12%).
+- Learning curves: smooth convergence, no over-fitting; validation loss still flat or
+  slowly falling at the chosen epoch (Davis 151, Amherst 161 of 200) -> slight
+  under-fitting; a bigger network might help (tuning). Validation loss sits BELOW
+  training loss: dropout is active only in training (Geron ch. 10).
+- Amherst validation loss floors ~0.01 (~6x Davis): snow/outage noise no model removes.
+- Lag gain differs a lot by city (LightGBM): Santa Barbara 44%, La Jolla 24%, Davis 18%,
+  Huron 16%, Amherst 11%. Santa Barbara's weather-only model is poor (linear_ghi R2 0.56).
+- Huron is the easiest city (0.0416), easier than Davis.
+- Reproducibility check (Nov 9): clean rebuild in the project .venv reproduced all 48
+  experiments, max difference 1.8e-15.
+
+## Cross-city zero-shot from Davis 6yr (Nov 13-16)
+
+Script: experiments/p2_cross_city.py. Each model fit once per seed on Davis's training
+period (ends Oct 2015, before every target's test period: no shared weather), applied
+unchanged to each target's OWN test period (same rows as same-city). Inputs scaled with
+the Davis scaler; power divided by each city's own capacity. Amherst = aligned sheet.
+
+### MLP failure on Amherst, and the fix (input clipping)
+- Raw inputs: MLP zero-shot on Amherst nRMSE 0.407 (0.371 with lags) = 3.4x its
+  same-city score; every tree model fine.
+- Cause: snow. Surface Albedo in Amherst's test period reaches 67.7 Davis standard
+  deviations (Davis ground never gets snow albedo); 7% of rows outside Davis's range.
+  The 148 rows with albedo beyond Davis's max (6% of rows) cause 91% of the MLP's squared
+  error, with predictions up to 2.0x capacity (impossible).
+- Why trees survive: a tree can only output values seen in training; a value beyond the
+  training max falls in the same leaf as the max. A ReLU network extrapolates linearly.
+- Fix: clip each input to the min/max of the source TRAINING data (training information
+  only). Trees are mathematically unchanged by this (confirmed: all 20 tree/target pairs
+  identical). Same trained models scored both ways (setups cross_city / cross_city_clipped).
+- MLP raw -> clipped: Amherst 0.407 -> 0.136 (lags 0.371 -> 0.122), La Jolla 0.120 ->
+  0.110, Huron 0.079 -> 0.076. So the MLP extrapolated a little everywhere, not only in
+  snow. Ridge improves slightly in Amherst (0.139 -> 0.134). Clipped = headline.
+
+### Zero-shot vs same-city (clipped inputs, mean of 3 seeds)
+| target | best zero-shot | best same-city | ratio | linear_ghi ratio |
+|---|---|---|---|---|
+| Amherst aligned | 0.1166 (LightGBM + lags) | 0.1032 (RF + lags) | 1.13 | 0.99 |
+| La Jolla | 0.0737 (RF + lags) | 0.0574 (LightGBM + lags) | 1.28 | 1.11 |
+| Huron | 0.0586 (LightGBM + lags) | 0.0416 (LightGBM + lags) | 1.41 | 1.16 |
+| Santa Barbara | 0.1170 (LightGBM + lags) | 0.0665 (RF + lags) | 1.76 | 1.06 |
+Full table: results/p2_cross_city_vs_same_city.csv.
+
+- Transfer cost does NOT follow distance or climate: farthest city (Amherst) transfers
+  best relative to its own model; nearby Santa Barbara worst. Amherst's own model is
+  already limited by snow/outage noise, so a local model has less to gain.
+- linear_ghi transfers to Amherst with no loss (ratio 0.99): the core physics, power
+  proportional to sunlight as a fraction of capacity, is the same everywhere.
+- Lags help zero-shot in every city (e.g. Huron LightGBM 0.0790 -> 0.0586): the target's
+  own live meter corrects part of the mismatch. Lags are legitimate in zero-shot: a new
+  site has no training history but does have its meter.
+- Best zero-shot method per target is a tree model + lags in all four cities.
+
+### Why Santa Barbara and La Jolla differ: panel orientation (hypothesis)
+Clear-sky power per unit GHI through the day, relative to each city's own peak:
+| | 10:00 | 12:30 | 15:00 |
+|---|---|---|---|
+| Davis | 0.99 | 0.98 | 0.99 (flat) |
+| Huron | 1.00 | 0.91 | 0.90 |
+| Santa Barbara | 1.00 | 0.85 | 0.65 (falls 35%) |
+| La Jolla | 0.73 | 0.83 | 1.00 (rises 37%) |
+- GHI is sunlight on a FLAT surface; panels are tilted. Pattern is consistent with
+  east-facing panels (or afternoon shading) in Santa Barbara and west-facing (or morning
+  shading) in La Jolla. Cannot confirm without site metadata: present as "consistent with".
+- A Davis model only knows Davis's flat profile -> Santa Barbara transfers worst.
+- Santa Barbara's +30 min "best shift" in 27 of 72 months (mostly Dec-Feb) fits this:
+  east-facing panels peak BEFORE GHI. Irregular, no daylight-saving pattern: an
+  orientation effect, NOT a clock defect like Amherst.
+- Santa Barbara GHI-power correlation also dips every spring/summer (Apr-Aug ~0.6-0.7 vs
+  ~0.85-0.9 in winter), consistent with coastal marine layer ("May gray / June gloom")
+  that satellite irradiance resolves poorly; May 2016 = 0.25 (possible outage).
+  Yearly clear-sky efficiency is flat (0.072), so no panel degradation.
+- Motivation for P5: a few local samples should let a model learn each site's profile.
+
+### Other
+- La Jolla MLP (regression) logged fit time 179,000 s: the laptop slept mid-run;
+  timer kept counting. Result unaffected.

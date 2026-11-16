@@ -6,8 +6,8 @@ One file per topic, so each maps onto a section of the report.
 |---|---|---|
 | blocks_1-7.md | Original running notes: setup, data inspection, EDA, features, splits, metrics, labels, first P2 models | Data, Methods |
 | amherst_timestamp_fix.md | Amherst daylight-saving defect: diagnosis, fix, verification | Data, Discussion |
-| p2_regression.md | Problem 2 results and error analysis | Results: P2 |
-| p1_classification.md | (Block 9) | Results: P1 |
+| p2_regression.md | P2 same-city (5 cities), MLP, error analysis, cross-city zero-shot | Results: P2 |
+| p1_classification.md | P1 baselines, Cloud Type ablation, confusion-matrix analysis | Results: P1 |
 
 Add files as problems start: p3_dimension_reduction.md, p4_semi_supervised.md,
 p5_transfer.md, reproducibility.md.
@@ -37,3 +37,11 @@ One line per decision: date, what, why. Details live in the topic files.
 - Oct 29: Amherst DST defect fixed as a separate sheet (amhst:18:aligned); raw kept;
   both reported, compared on identical test rows.
 - Oct 29: Notes split into topic files in notes/.
+- Nov 9: Clean rebuild verified (48 experiments identical); run_all.sh refuses to run
+  outside the project .venv (a different project's venv had been active).
+- Nov 9: Neural nets trained in two phases: early stopping on val picks epochs, then
+  retrain on train + val. Keras 3.15 / TensorFlow 2.21, deterministic ops.
+- Nov 12: Scope cut after illness: one classical + one deep method per problem; drop
+  TCN/Transformer, SVM, extensive tuning. Report drafted from notes as we go.
+- Nov 13: Cross-city inputs clipped to the source training range (headline); raw also
+  logged. Fixes MLP extrapolation on Amherst snow; trees unchanged.

@@ -1,53 +1,66 @@
-Source: davis_11_16   nRMSE on each target's test period (mean of 3 seeds)
+Source: davis_11_16   nRMSE on each target's test period, clipped inputs (mean of 3 seeds)
 
 linear_ghi    ghi_only        huron_11 0.0873  snt_barb 0.1638  lajolla_ 0.1064  amhst_18 0.1318
-ridge         regression      huron_11 0.0838  snt_barb 0.1549  lajolla_ 0.1080  amhst_18 0.1392
-ridge         regression_lags huron_11 0.0655  snt_barb 0.1226  lajolla_ 0.0799  amhst_18 0.1205
+ridge         regression      huron_11 0.0835  snt_barb 0.1550  lajolla_ 0.1072  amhst_18 0.1338
+ridge         regression_lags huron_11 0.0655  snt_barb 0.1226  lajolla_ 0.0798  amhst_18 0.1200
 random_forest regression      huron_11 0.0773  snt_barb 0.1562  lajolla_ 0.1101  amhst_18 0.1374
 random_forest regression_lags huron_11 0.0621  snt_barb 0.1226  lajolla_ 0.0737  amhst_18 0.1212
 lightgbm      regression      huron_11 0.0790  snt_barb 0.1543  lajolla_ 0.1089  amhst_18 0.1365
 lightgbm      regression_lags huron_11 0.0586  snt_barb 0.1170  lajolla_ 0.0773  amhst_18 0.1166
-mlp           regression      huron_11 0.0787  snt_barb 0.1539  lajolla_ 0.1204  amhst_18 0.4066
-mlp           regression_lags huron_11 0.0650  snt_barb 0.1225  lajolla_ 0.0882  amhst_18 0.3709
+mlp           regression      huron_11 0.0757  snt_barb 0.1539  lajolla_ 0.1102  amhst_18 0.1356
+mlp           regression_lags huron_11 0.0622  snt_barb 0.1224  lajolla_ 0.0803  amhst_18 0.1218
 
-Zero-shot (trained on Davis) vs same-city (trained on the target itself)
+Effect of clipping inputs to the source training range (same models)
+target               method        features            raw  clipped
+amhst_18_20_aligned  mlp           regression       0.4066   0.1356
+amhst_18_20_aligned  mlp           regression_lags  0.3709   0.1218
+lajolla_11_16        mlp           regression       0.1204   0.1102
+lajolla_11_16        mlp           regression_lags  0.0882   0.0803
+amhst_18_20_aligned  ridge         regression       0.1392   0.1338
+huron_11_16          mlp           regression       0.0787   0.0757
+huron_11_16          mlp           regression_lags  0.0650   0.0622
+lajolla_11_16        ridge         regression       0.1080   0.1072
+amhst_18_20_aligned  ridge         regression_lags  0.1205   0.1200
+  (27 of 36 method/target pairs unchanged; trees are always unchanged)
+
+Zero-shot (trained on Davis, clipped inputs) vs same-city (trained on the target)
 ratio = zero-shot / same-city nRMSE; 1.00 = no loss from transferring
 
 target               method        features        zero-shot same-city  ratio
 amhst_18_20_aligned  lightgbm      regression_lags    0.1166    0.1069   1.09
-amhst_18_20_aligned  ridge         regression_lags    0.1205    0.1161   1.04
+amhst_18_20_aligned  ridge         regression_lags    0.1200    0.1161   1.03
 amhst_18_20_aligned  random_forest regression_lags    0.1212    0.1032   1.17
+amhst_18_20_aligned  mlp           regression_lags    0.1218    0.1064   1.15
 amhst_18_20_aligned  linear_ghi    ghi_only           0.1318    0.1331   0.99
+amhst_18_20_aligned  ridge         regression         0.1338    0.1255   1.07
+amhst_18_20_aligned  mlp           regression         0.1356    0.1203   1.13
 amhst_18_20_aligned  lightgbm      regression         0.1365    0.1204   1.13
 amhst_18_20_aligned  random_forest regression         0.1374    0.1181   1.16
-amhst_18_20_aligned  ridge         regression         0.1392    0.1255   1.11
-amhst_18_20_aligned  mlp           regression_lags    0.3709    0.1064   3.49
-amhst_18_20_aligned  mlp           regression         0.4066    0.1203   3.38
 huron_11_16          lightgbm      regression_lags    0.0586    0.0416   1.41
 huron_11_16          random_forest regression_lags    0.0621    0.0436   1.43
-huron_11_16          mlp           regression_lags    0.0650    0.0441   1.47
+huron_11_16          mlp           regression_lags    0.0622    0.0441   1.41
 huron_11_16          ridge         regression_lags    0.0655    0.0507   1.29
+huron_11_16          mlp           regression         0.0757    0.0520   1.46
 huron_11_16          random_forest regression         0.0773    0.0515   1.50
-huron_11_16          mlp           regression         0.0787    0.0520   1.52
 huron_11_16          lightgbm      regression         0.0790    0.0496   1.59
-huron_11_16          ridge         regression         0.0838    0.0587   1.43
+huron_11_16          ridge         regression         0.0835    0.0587   1.42
 huron_11_16          linear_ghi    ghi_only           0.0873    0.0752   1.16
 lajolla_11_16        random_forest regression_lags    0.0737    0.0578   1.28
 lajolla_11_16        lightgbm      regression_lags    0.0773    0.0574   1.35
-lajolla_11_16        ridge         regression_lags    0.0799    0.0663   1.20
-lajolla_11_16        mlp           regression_lags    0.0882    0.0630   1.40
+lajolla_11_16        ridge         regression_lags    0.0798    0.0663   1.20
+lajolla_11_16        mlp           regression_lags    0.0803    0.0621   1.29
 lajolla_11_16        linear_ghi    ghi_only           0.1064    0.0961   1.11
-lajolla_11_16        ridge         regression         0.1080    0.0869   1.24
+lajolla_11_16        ridge         regression         0.1072    0.0869   1.23
 lajolla_11_16        lightgbm      regression         0.1089    0.0760   1.43
 lajolla_11_16        random_forest regression         0.1101    0.0755   1.46
-lajolla_11_16        mlp           regression         0.1204    0.0794   1.52
+lajolla_11_16        mlp           regression         0.1102    0.0794   1.39
 snt_barb_11_16       lightgbm      regression_lags    0.1170    0.0669   1.75
-snt_barb_11_16       mlp           regression_lags    0.1225    0.0726   1.69
+snt_barb_11_16       mlp           regression_lags    0.1224    0.0726   1.69
 snt_barb_11_16       random_forest regression_lags    0.1226    0.0665   1.84
 snt_barb_11_16       ridge         regression_lags    0.1226    0.0955   1.28
 snt_barb_11_16       mlp           regression         0.1539    0.1313   1.17
 snt_barb_11_16       lightgbm      regression         0.1543    0.1190   1.30
-snt_barb_11_16       ridge         regression         0.1549    0.1374   1.13
+snt_barb_11_16       ridge         regression         0.1550    0.1374   1.13
 snt_barb_11_16       random_forest regression         0.1562    0.1234   1.26
 snt_barb_11_16       linear_ghi    ghi_only           0.1638    0.1545   1.06
 
