@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P2 complete).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1 and P2 complete).
 
 ## Where we are
 
@@ -10,7 +10,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P2 complete).
 | Reproducibility (run_all.sh, clean rebuild verified) | Done | README.md (decisions log) |
 | Amherst daylight-saving timestamp fix | Done | amherst_timestamp_fix.md |
 | **P1** classification: logreg, RF, LightGBM, confusion matrices | Done | p1_classification.md |
-| **P1** deep method (MLP classifier) | To do | |
+| **P1** deep method (MLP classifier) | Done | p1_classification.md |
 | **P2** same-city, 5 cities, incl. MLP | Done | p2_regression.md |
 | **P2** cross-city zero-shot from Davis | Done | p2_regression.md |
 | **P2** forecasting variant (LSTM vs persistence) | Done | p2_regression.md |
@@ -26,7 +26,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P2 complete).
 
 | When | What |
 |---|---|
-| Nov 16-23 | ~~P2 forecast~~ done; P1 MLP, P3 |
+| Nov 16-23 | ~~P2 forecast, P1 MLP~~ done; P3 |
 | Nov 24-30 | P4, P5, 3yr vs 6yr ablation |
 | Dec 1-6 | Final rerun, report |
 | Dec 7-8 | Video |
@@ -49,6 +49,9 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P2 complete).
 6. **Forecasting:** with no future weather, trained models beat persistence by 21-24%
    (Davis); LightGBM best, LSTM ties ridge. Knowing current weather is worth another
    ~26%. The first LSTM over-fit; fewer, better inputs fixed it. (p2_regression.md)
+7. **Trees beat neural networks throughout P1 and P2** on this small tabular data; the
+   MLP at best ties (Amherst sky 0.818). The hardest classes (medium regime, partly
+   cloudy) are hardest for EVERY model: a property of the data. (p1, p2 notes)
 
 ## How each block works now
 

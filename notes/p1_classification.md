@@ -69,3 +69,42 @@ Seed std <= 0.004 everywhere; logreg std = 0 (deterministic).
 ### Still to do for P1 (week 2+)
 - SVM and an MLP (Keras) for breadth; tune RF/LightGBM on the validation split.
 - Optional: regime task WITHOUT GHI, so the regime task is not just "bin GHI".
+
+## MLP classifier: the deep method (Nov 16)
+
+Same network as the P2 MLP (128 -> 64 ReLU, 10% dropout, He init, Adam) with a 3-class
+softmax output and cross-entropy. Balanced class weights on BOTH training phases and on
+the validation loss, so early stopping tracks the balanced objective. Two-phase training
+(src/nn.py). Refactor check: logistic regression reproduced its logged results exactly
+(Davis sky 0.764, Amherst regime 0.798), so the existing methods are unchanged.
+
+### Balanced accuracy, all methods (mean of 3 seeds), best first
+| task / features / sheet | 1st | 2nd | 3rd | 4th |
+|---|---|---|---|---|
+| sky / sky / Davis | logreg 0.764 | RF 0.764 | LightGBM 0.760 | MLP 0.750 |
+| sky / sky / Amherst raw | **MLP 0.818** | RF 0.818 | logreg 0.812 | LightGBM 0.791 |
+| sky / sky_no_cloud / Davis | LightGBM 0.657 | RF 0.651 | MLP 0.644 | logreg 0.640 |
+| sky / sky_no_cloud / Amherst raw | LightGBM 0.596 | MLP 0.585 | RF 0.573 | logreg 0.570 |
+| regime / regression / Davis | RF 0.946 | LightGBM 0.946 | MLP 0.934 | logreg 0.930 |
+| regime / regression / Amherst aligned | RF 0.826 | MLP 0.823 | LightGBM 0.820 | logreg 0.798 |
+
+MLP recall per class: Davis sky [overcast .80 / partly .55 / clear .90]; Amherst sky
+[.70/.78/.97]; Davis regime [low .97 / medium .87 / high .96]; Amherst regime [.85/.73/.89].
+
+### Findings
+- The MLP ties for best on Amherst sky (0.818, with RF) and is 2nd on two other
+  configurations; otherwise 3rd-4th. As in P2, the deep method never clearly beats the
+  best tree model on this small tabular data.
+- Seed std 0.003-0.006, a little above the trees (<= 0.004): random initialization.
+- Same overcast/partly trade-off as logistic regression on Davis sky: overcast recall
+  .80 but partly only .55, and the lowest macro-F1 of the four (0.700 vs RF 0.733). The
+  balanced weights push smooth models toward the rare overcast class.
+- Medium is again the hardest regime class (.87 Davis, .73 Amherst), and partly cloudy
+  the hardest sky class without Cloud Type (.34 / .29): both earlier findings hold for
+  every model type, so they are properties of the DATA, not of the method.
+- Over-fitting speed depends on the task. Best epochs: Davis sky 5-10, Davis
+  sky_no_cloud 7-9, every other configuration 21-35. On Davis sky, validation loss
+  bottoms out at ~epoch 10 and then rises while training loss keeps falling (learning
+  curve in figures/p1/). Weather carries limited information about cloud thickness, so
+  the network starts memorizing quickly; early stopping catches it. Not tuned further
+  (scope cut, Nov 12).
