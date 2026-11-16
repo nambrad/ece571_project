@@ -175,3 +175,44 @@ Clear-sky power per unit GHI through the day, relative to each city's own peak:
 ### Other
 - La Jolla MLP (regression) logged fit time 179,000 s: the laptop slept mid-run;
   timer kept counting. Result unaffected.
+
+## Forecasting variant: last 12 steps -> next step (Nov 16)
+
+Script: experiments/p2_forecast.py, windows built in src/sequences.py. A TRUE forecast:
+to predict power at t+1 the model sees the 12 steps up to t (weather + power) plus only
+what is known in advance at t+1 (time of day, day of year, clear-sky values, sun angle).
+No measured weather at t+1. Verified: every window = rows t-12..t-1, target = row t.
+Same splits/scaler/capacity as same-city P2; persistence 0.0836 on Davis matches Block 5,
+confirming identical test rows.
+
+### Results (nRMSE, mean of 3 seeds; skill = 1 - nRMSE / persistence)
+| city | persistence | ridge (window) | LightGBM (window) | LSTM |
+|---|---|---|---|---|
+| Davis 6yr | 0.0836 | 0.0656 (21.5%) | **0.0632 (24.4%)** | 0.0658 +/- 0.0010 (21.2%) |
+| Amherst aligned | 0.1695 | 0.1434 (15.4%) | **0.1389 (18.1%)** | 0.1465 +/- 0.0012 (13.6%) |
+
+- Every trained method beats persistence: 21-24% skill in Davis, 14-18% in Amherst.
+- LightGBM is best in both cities; the LSTM ties ridge in Davis and is the weakest trained
+  model in Amherst. Same pattern as all of P2: trees win on this small tabular data.
+- Knowing the CURRENT weather is worth ~26% error in both cities: best nowcast with lags
+  vs best forecast = Davis 0.0468 vs 0.0632, Amherst 0.1032 vs 0.1389.
+- Amherst has lower skill: snow and outages change output abruptly, which history
+  cannot anticipate.
+
+### LSTM design: chosen on the VALIDATION split (Davis, seed 0), never test
+| version | parameters | best validation nRMSE |
+|---|---|---|
+| all 39 inputs per step, LSTM(64) | 28,737 | 0.0774 (over-fit by epoch 14) |
+| all 39, LSTM(32) + 20% dropout | 10,305 | 0.0988 |
+| **7 key inputs per step, future-known joined after the LSTM** | **6,465** | **0.0655** |
+| same + 20% dropout | 6,465 | 0.0685 |
+- First version over-fit (training loss kept falling, validation rose after epoch 14)
+  and scored WORSE than persistence on test (0.0859 seed 0). Problem was too many
+  redundant inputs per step, not network size; dropout made it worse.
+- Final: 7 per-step inputs (power, GHI, DNI, DHI, clear-sky index, Clearsky GHI,
+  temperature) -> LSTM(32); its output joined with the 8 future-known features ->
+  Dense(32, ReLU) -> 1. Patience 15, max 200 epochs.
+- Final learning curves healthy: train and validation fall together, small gap, stopped
+  at the plateau (Davis epoch 159, Amherst 115). No dropout, so validation sits slightly
+  ABOVE training here (opposite of the dropout MLP).
+- Report point: fewer, better inputs beat a bigger or more regularized network.

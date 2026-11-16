@@ -1,0 +1,58 @@
+# STATUS: start here
+
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P2 complete).
+
+## Where we are
+
+| Part | Status | Notes file |
+|---|---|---|
+| Pipeline (load, features, splits, metrics, logger) | Done | blocks_1-7.md |
+| Reproducibility (run_all.sh, clean rebuild verified) | Done | README.md (decisions log) |
+| Amherst daylight-saving timestamp fix | Done | amherst_timestamp_fix.md |
+| **P1** classification: logreg, RF, LightGBM, confusion matrices | Done | p1_classification.md |
+| **P1** deep method (MLP classifier) | To do | |
+| **P2** same-city, 5 cities, incl. MLP | Done | p2_regression.md |
+| **P2** cross-city zero-shot from Davis | Done | p2_regression.md |
+| **P2** forecasting variant (LSTM vs persistence) | Done | p2_regression.md |
+| **P3** dimension reduction | To do | |
+| **P4** semi-supervised | To do | |
+| **P5** transfer learning | To do | |
+| 3yr vs 6yr ablation | To do | |
+| Final full rerun (run_all.sh) | To do | |
+| Report (8-12 pages) | To do | drafted from these notes |
+| Video (8-12 min) | To do | |
+
+## Plan to the deadline
+
+| When | What |
+|---|---|
+| Nov 16-23 | ~~P2 forecast~~ done; P1 MLP, P3 |
+| Nov 24-30 | P4, P5, 3yr vs 6yr ablation |
+| Dec 1-6 | Final rerun, report |
+| Dec 7-8 | Video |
+| Dec 9 | Submit |
+
+## The headline findings so far (for report and video)
+
+1. **Amherst clock defect:** power logged in daylight-saving time, weather in standard
+   time. Fixing it improves weather-based models 22-23%; persistence (no weather) does
+   not improve, which proves the cause. (amherst_timestamp_fix.md)
+2. **Past power is worth more than model complexity:** adding lags beats switching from
+   linear to trees in every city (11-44% gain). (p2_regression.md)
+3. **Partly cloudy is the hardest condition** in both P1 and P2. (p1, p2 notes)
+4. **Neural nets extrapolate, trees don't:** Amherst snow pushes Surface Albedo to 68
+   standard deviations beyond Davis; the transferred MLP predicts 2x capacity until
+   inputs are clipped to the training range. (p2_regression.md)
+5. **Panel orientation limits transfer:** Santa Barbara's output per unit sunlight falls
+   35% through the day, La Jolla's rises 37%, Davis is flat; Santa Barbara transfers
+   worst. (p2_regression.md)
+6. **Forecasting:** with no future weather, trained models beat persistence by 21-24%
+   (Davis); LightGBM best, LSTM ties ridge. Knowing current weather is worth another
+   ~26%. The first LSTM over-fit; fewer, better inputs fixed it. (p2_regression.md)
+
+## How each block works now
+
+1. I put the script in your folder and tell you the command and how long it takes.
+2. You run it and tell me when it finishes.
+3. I read the results, explain them, and update the notes file AND this page.
+4. You commit and push.

@@ -2,6 +2,8 @@
 
 One file per topic, so each maps onto a section of the report.
 
+**Start with STATUS.md**: one page with what's done, what's next, and where things are.
+
 | File | Covers | Report section |
 |---|---|---|
 | blocks_1-7.md | Original running notes: setup, data inspection, EDA, features, splits, metrics, labels, first P2 models | Data, Methods |

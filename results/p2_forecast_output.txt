@@ -1,0 +1,12 @@
+sheet                method       nRMSE mean ± std   skill     fit
+                                       skill = 1 - nRMSE / persistence nRMSE
+davis_11_16          persistence  0.0836 ± 0.0000    0.0%    0.0s
+davis_11_16          ridge        0.0656 ± 0.0000   21.5%    0.4s
+davis_11_16          lightgbm     0.0632 ± 0.0002   24.4%    3.6s
+davis_11_16          lstm         0.0658 ± 0.0010   21.2%  238.2s
+amhst_18_20_aligned  persistence  0.1695 ± 0.0000    0.0%    0.0s
+amhst_18_20_aligned  ridge        0.1434 ± 0.0000   15.4%    0.4s
+amhst_18_20_aligned  lightgbm     0.1389 ± 0.0008   18.1%    4.1s
+amhst_18_20_aligned  lstm         0.1465 ± 0.0012   13.6%  106.5s
+
+Results logged (setup 'forecast'); results/results.csv rebuilt.
