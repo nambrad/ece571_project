@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1 and P2 complete).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1, P2, P3 complete).
 
 ## Where we are
 
@@ -14,7 +14,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1 and P2 complete)
 | **P2** same-city, 5 cities, incl. MLP | Done | p2_regression.md |
 | **P2** cross-city zero-shot from Davis | Done | p2_regression.md |
 | **P2** forecasting variant (LSTM vs persistence) | Done | p2_regression.md |
-| **P3** dimension reduction | To do | |
+| **P3** dimension reduction | Done | p3_dimension_reduction.md |
 | **P4** semi-supervised | To do | |
 | **P5** transfer learning | To do | |
 | 3yr vs 6yr ablation | To do | |
@@ -26,7 +26,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1 and P2 complete)
 
 | When | What |
 |---|---|
-| Nov 16-23 | ~~P2 forecast, P1 MLP~~ done; P3 |
+| Nov 16-23 | ~~P2 forecast, P1 MLP, P3~~ done (ahead of plan) |
 | Nov 24-30 | P4, P5, 3yr vs 6yr ablation |
 | Dec 1-6 | Final rerun, report |
 | Dec 7-8 | Video |
@@ -52,6 +52,10 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1 and P2 complete)
 7. **Trees beat neural networks throughout P1 and P2** on this small tabular data; the
    MLP at best ties (Amherst sky 0.818). The hardest classes (medium regime, partly
    cloudy) are hardest for EVERY model: a property of the data. (p1, p2 notes)
+8. **Better reconstruction does not mean better prediction (P3):** the autoencoder
+   reconstructs inputs ~10x better than PCA, yet PCA predicts power better. Compression
+   never beats raw features (16 of 25-33 components needed for 90% variance).
+   (p3_dimension_reduction.md)
 
 ## How each block works now
 

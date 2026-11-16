@@ -1,0 +1,31 @@
+
+davis_11_16  task=sky  inputs=25 (sky)  downstream random forest -> balanced acc
+reducer   d  downstream mean ± std  recon MSE    time
+raw      25  0.7635 ± 0.0044           0.0000    1.6s
+pca       2  0.6219 ± 0.0025           1.1794    1.5s
+pca       5  0.6710 ± 0.0015           1.0128    1.6s
+pca      10  0.7341 ± 0.0021           0.5948    1.8s
+kpca      2  0.5905 ± 0.0044           1.2605    4.3s
+kpca      5  0.6672 ± 0.0062           1.1515    4.1s
+kpca     10  0.7182 ± 0.0049           1.0269    5.2s
+ae        2  0.6670 ± 0.0156           0.4273  129.2s
+ae        5  0.7034 ± 0.0068           0.1748  125.8s
+ae       10  0.7409 ± 0.0170           0.0412  130.7s
+PCA: 90% of variance needs d=16, 95% needs d=18 (of 25); d=2/5/10 keep 30%/50%/71%
+2-D map trustworthiness: PCA (d=2) 0.737, Autoencoder (d=2) 0.956, t-SNE 0.997
+
+davis_11_16  task=power  inputs=33 (regression_lags)  downstream LightGBM -> nRMSE
+reducer   d  downstream mean ± std  recon MSE    time
+raw      33  0.0468 ± 0.0002           0.0000    7.7s
+pca       2  0.0719 ± 0.0001           0.9518    4.5s
+pca       5  0.0606 ± 0.0001           0.8015    5.1s
+pca      10  0.0564 ± 0.0005           0.5180    6.0s
+kpca      2  0.0912 ± 0.0014           1.0835    9.5s
+kpca      5  0.0639 ± 0.0008           1.0040    8.9s
+kpca     10  0.0583 ± 0.0010           0.9043   10.7s
+ae        2  0.0883 ± 0.0030           0.3612  166.0s
+ae        5  0.0630 ± 0.0024           0.1641  160.0s
+ae       10  0.0586 ± 0.0011           0.0636  152.4s
+PCA: 90% of variance needs d=16, 95% needs d=20 (of 33); d=2/5/10 keep 41%/58%/74%
+
+Saved figures/p3/ and results/p3_davis_5hr_daily_11_16_summary.csv; results.csv rebuilt.
