@@ -2,7 +2,7 @@
 # Rebuild every result from the raw Excel file, in order.
 # Run from the project root with the virtual environment active:
 #     bash run_all.sh
-# Takes roughly 30-40 minutes on a laptop CPU (the neural networks are the slow part).
+# Takes roughly 3.5-4 hours on a laptop CPU (the neural networks are the slow part).
 # Stops at the first error.
 set -euo pipefail
 export PYTHONIOENCODING=utf-8
@@ -41,6 +41,9 @@ python -m experiments.p1_classification > results/p1_output.txt
 
 echo "== Problem 3: dimension reduction =="
 python -m experiments.p3_reduction > results/p3_output.txt
+
+echo "== Problem 4: semi-supervised =="
+python -m experiments.p4_semi_supervised > results/p4_output.txt
 
 echo "== 5/5 Summary =="
 python -c "from src.metrics import summarize; summarize()"

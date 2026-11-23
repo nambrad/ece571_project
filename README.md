@@ -2,7 +2,7 @@
 
 Five machine-learning problems on one solar dataset: classification (P1), regression
 (P2), dimension reduction (P3), semi-supervised learning (P4), and transfer learning (P5).
-Status: P1 and P2 complete; P3 in progress; P4-P5 to do.
+Status: P1-P3 complete; P4 in progress; P5 to do.
 
 ## Setup
 
@@ -28,7 +28,7 @@ bash run_all.sh
 ```
 
 This loads the Excel file, runs all self-tests, every experiment, and every figure, then
-rebuilds `results/results.csv`. Takes roughly 30-40 minutes on a laptop CPU.
+rebuilds `results/results.csv`. Takes roughly 3.5-4 hours on a laptop CPU (keep it awake).
 
 To check a rerun reproduces earlier numbers:
 
@@ -53,6 +53,7 @@ with its daylight-saving timestamp defect corrected (see "Data notes" below).
 | P2 cross-city zero-shot | `python -m experiments.p2_cross_city` | `results/p2_cross_city_vs_same_city.csv` |
 | P2 forecasting (last 12 steps -> next) | `python -m experiments.p2_forecast` | `figures/p2_*_lstm_forecast_learning_curve.png` |
 | P3 dimension reduction | `python -m experiments.p3_reduction` | `figures/p3/`, `results/p3_*_summary.csv` |
+| P4 semi-supervised | `python -m experiments.p4_semi_supervised` | `figures/p4/`, `results/p4_*_summary.csv` |
 | Data diagnostics | `python -m experiments.p2_diagnose --sheet amhst:18` | alignment-by-month CSV |
 
 Each script's docstring lists its options.
