@@ -11,6 +11,7 @@ One file per topic, so each maps onto a section of the report.
 | p2_regression.md | P2 same-city (5 cities), MLP, error analysis, cross-city zero-shot | Results: P2 |
 | p1_classification.md | P1 baselines, Cloud Type ablation, confusion-matrix analysis | Results: P1 |
 | p3_dimension_reduction.md | P3: PCA, Kernel PCA, autoencoder; downstream, reconstruction, t-SNE | Results: P3 |
+| p4_semi_supervised.md | P4: self-training, unsupervised pretraining, label-efficiency curve | Results: P4 |
 
 Add files as problems start: p3_dimension_reduction.md, p4_semi_supervised.md,
 p5_transfer.md, reproducibility.md.

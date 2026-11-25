@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1, P2, P3 complete).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Wed Nov 25 (P1-P4 complete).
 
 ## Where we are
 
@@ -15,7 +15,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1, P2, P3 complete
 | **P2** cross-city zero-shot from Davis | Done | p2_regression.md |
 | **P2** forecasting variant (LSTM vs persistence) | Done | p2_regression.md |
 | **P3** dimension reduction | Done | p3_dimension_reduction.md |
-| **P4** semi-supervised | To do | |
+| **P4** semi-supervised | Done | p4_semi_supervised.md |
 | **P5** transfer learning | To do | |
 | 3yr vs 6yr ablation | To do | |
 | Final full rerun (run_all.sh) | To do | |
@@ -27,7 +27,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1, P2, P3 complete
 | When | What |
 |---|---|
 | Nov 16-23 | ~~P2 forecast, P1 MLP, P3~~ done (ahead of plan) |
-| Nov 24-30 | P4, P5, 3yr vs 6yr ablation |
+| Nov 24-30 | ~~P4~~ done; P5, 3yr vs 6yr ablation |
 | Dec 1-6 | Final rerun, report |
 | Dec 7-8 | Video |
 | Dec 9 | Submit |
@@ -56,6 +56,11 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 16 (P1, P2, P3 complete
    reconstructs inputs ~10x better than PCA, yet PCA predicts power better. Compression
    never beats raw features (16 of 25-33 components needed for 90% variance).
    (p3_dimension_reduction.md)
+9. **Unlabeled data did not help (P4):** self-training and unsupervised pretraining are
+   slightly worse than supervised at every label fraction. Labels are not the
+   bottleneck: with 2% of labels (385 rows) the forest is only ~10% worse than with all
+   of them. Few labels also made the MLP unstable until weight decay was added.
+   (p4_semi_supervised.md)
 
 ## How each block works now
 
