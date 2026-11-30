@@ -45,6 +45,9 @@ python -m experiments.p3_reduction > results/p3_output.txt
 echo "== Problem 4: semi-supervised =="
 python -m experiments.p4_semi_supervised > results/p4_output.txt
 
+echo "== Problem 5: transfer learning =="
+python -m experiments.p5_transfer > results/p5_output.txt
+
 echo "== 5/5 Summary =="
 python -c "from src.metrics import summarize; summarize()"
 echo

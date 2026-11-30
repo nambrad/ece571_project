@@ -2,7 +2,7 @@
 
 Five machine-learning problems on one solar dataset: classification (P1), regression
 (P2), dimension reduction (P3), semi-supervised learning (P4), and transfer learning (P5).
-Status: P1-P3 complete; P4 in progress; P5 to do.
+Status: P1-P5 complete; report and video in progress.
 
 ## Setup
 
@@ -54,6 +54,7 @@ with its daylight-saving timestamp defect corrected (see "Data notes" below).
 | P2 forecasting (last 12 steps -> next) | `python -m experiments.p2_forecast` | `figures/p2_*_lstm_forecast_learning_curve.png` |
 | P3 dimension reduction | `python -m experiments.p3_reduction` | `figures/p3/`, `results/p3_*_summary.csv` |
 | P4 semi-supervised | `python -m experiments.p4_semi_supervised` | `figures/p4/`, `results/p4_*_summary.csv` |
+| P5 transfer | `python -m experiments.p5_transfer` | `figures/p5/`, `results/p5_*.csv` |
 | Data diagnostics | `python -m experiments.p2_diagnose --sheet amhst:18` | alignment-by-month CSV |
 
 Each script's docstring lists its options.

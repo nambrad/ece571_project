@@ -3,6 +3,7 @@
 One file per topic, so each maps onto a section of the report.
 
 **Start with STATUS.md**: one page with what's done, what's next, and where things are.
+**LEARNING.md** is the study plan (Dec 1-5); your answers go in learning_answers.md.
 
 | File | Covers | Report section |
 |---|---|---|
@@ -12,9 +13,10 @@ One file per topic, so each maps onto a section of the report.
 | p1_classification.md | P1 baselines, Cloud Type ablation, confusion-matrix analysis | Results: P1 |
 | p3_dimension_reduction.md | P3: PCA, Kernel PCA, autoencoder; downstream, reconstruction, t-SNE | Results: P3 |
 | p4_semi_supervised.md | P4: self-training, unsupervised pretraining, label-efficiency curve | Results: P4 |
+| LEARNING.md | Five study sessions: what to read, book pages, questions, quizzes | (all) |
+| learning_answers.md | Your answers to the study questions | Report and video drafts |
 
-Add files as problems start: p3_dimension_reduction.md, p4_semi_supervised.md,
-p5_transfer.md, reproducibility.md.
+Still to add: p5_transfer.md (after the P5 run), reproducibility.md.
 
 ## Decisions log
 
@@ -49,3 +51,7 @@ One line per decision: date, what, why. Details live in the topic files.
   TCN/Transformer, SVM, extensive tuning. Report drafted from notes as we go.
 - Nov 13: Cross-city inputs clipped to the source training range (headline); raw also
   logged. Fixes MLP extrapolation on Amherst snow; trees unchanged.
+- Nov 30: P5 settings (fine-tuning recipe, few-shot network length) chosen on a
+  development target (Huron validation split), never on Amherst.
+- Nov 30: Priority shifts to learning: 5 study sessions Dec 1-5 (LEARNING.md) before
+  the report is written.

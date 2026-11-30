@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Wed Nov 25 (P1-P4 complete).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (P1-P4 complete; P5 running; study plan added).
 
 ## Where we are
 
@@ -16,7 +16,8 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Wed Nov 25 (P1-P4 complete).
 | **P2** forecasting variant (LSTM vs persistence) | Done | p2_regression.md |
 | **P3** dimension reduction | Done | p3_dimension_reduction.md |
 | **P4** semi-supervised | Done | p4_semi_supervised.md |
-| **P5** transfer learning | To do | |
+| **P5** transfer learning | Script ready, your run next | p5_transfer.md (after run) |
+| Study sessions 1-5 | Dec 1-5 | LEARNING.md, learning_answers.md |
 | 3yr vs 6yr ablation | To do | |
 | Final full rerun (run_all.sh) | To do | |
 | Report (8-12 pages) | To do | drafted from these notes |
@@ -27,8 +28,9 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Wed Nov 25 (P1-P4 complete).
 | When | What |
 |---|---|
 | Nov 16-23 | ~~P2 forecast, P1 MLP, P3~~ done (ahead of plan) |
-| Nov 24-30 | ~~P4~~ done; P5, 3yr vs 6yr ablation |
-| Dec 1-6 | Final rerun, report |
+| Nov 24-30 | ~~P4~~ done; P5 |
+| Dec 1-5 | Study sessions 1-5 (LEARNING.md); write each report section right after its session |
+| Dec 6 | Final rerun (overnight), finish report; 3yr vs 6yr ablation only if time |
 | Dec 7-8 | Video |
 | Dec 9 | Submit |
 
