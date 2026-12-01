@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (P1-P4 complete; P5 running; study plan added).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (ALL experiments P1-P5 complete; study sessions next).
 
 ## Where we are
 
@@ -16,7 +16,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (P1-P4 complete; P5 
 | **P2** forecasting variant (LSTM vs persistence) | Done | p2_regression.md |
 | **P3** dimension reduction | Done | p3_dimension_reduction.md |
 | **P4** semi-supervised | Done | p4_semi_supervised.md |
-| **P5** transfer learning | Script ready, your run next | p5_transfer.md (after run) |
+| **P5** transfer learning | Done | p5_transfer.md |
 | Study sessions 1-5 | Dec 1-5 | LEARNING.md, learning_answers.md |
 | 3yr vs 6yr ablation | To do | |
 | Final full rerun (run_all.sh) | To do | |
@@ -28,7 +28,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (P1-P4 complete; P5 
 | When | What |
 |---|---|
 | Nov 16-23 | ~~P2 forecast, P1 MLP, P3~~ done (ahead of plan) |
-| Nov 24-30 | ~~P4~~ done; P5 |
+| Nov 24-30 | ~~P4, P5~~ done |
 | Dec 1-5 | Study sessions 1-5 (LEARNING.md); write each report section right after its session |
 | Dec 6 | Final rerun (overnight), finish report; 3yr vs 6yr ablation only if time |
 | Dec 7-8 | Video |
@@ -63,6 +63,14 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (P1-P4 complete; P5 
    bottleneck: with 2% of labels (385 rows) the forest is only ~10% worse than with all
    of them. Few labels also made the MLP unstable until weight decay was added.
    (p4_semi_supervised.md)
+10. **Transfer helps most when target data is scarcest, but the free baseline is strong
+   (P5):** with 10 Amherst rows, fine-tuning the Davis network beats any model trained
+   on those rows alone by 17% (0.148 vs 0.178) and is 5x more stable; yet the Davis
+   model used unchanged (0.136) is better still, and fine-tuning only wins outright from
+   100 rows. Capacity normalization already aligns the cities (recalibration learns
+   a ~ 1, b ~ 0). Amherst-specific difficulty (snow, cloud) does not transfer: even all
+   8,524 Amherst rows only reach 0.120. Settings were chosen on Huron, never Amherst.
+   (p5_transfer.md)
 
 ## How each block works now
 
