@@ -96,37 +96,79 @@ Write in your own words, short is fine. Then tell me the session is ready to che
 
 ## Session 2: metrics, logging, and Problem 1
 
+*Worked through in chat, Dec 2. Written from your answers plus my corrections. Edit freely.*
+
 **Q1.** A model always predicts "clear". What are its accuracy and balanced accuracy on Davis?
 
-> 
+> About 70% of Davis test rows are clear, so accuracy = 0.70. Recalls: clear 1.0,
+> partly 0, overcast 0; balanced accuracy = mean recall = 1/3 = 0.333. Accuracy makes a
+> useless model look decent; balanced accuracy exposes it. 0.333 is the floor every
+> P1 table starts from (the "majority" method).
 
 **Q2.** Why can two models have the same balanced accuracy but different macro-F1? Use the Davis logistic regression vs random forest overcast numbers.
 
-> 
+> Balanced accuracy averages recall only; macro-F1 also uses precision (F1 = 2PR/(P+R)).
+> Davis sky: both 0.764 balanced accuracy, but logreg predicts overcast for 868 rows when
+> only 535 are truly overcast: precision 446/868 = 0.51 vs RF 343/601 = 0.57. Logreg
+> catches the overcast rows (recall .83) but raises more false alarms, so macro-F1 is
+> 0.713 vs 0.733. Balanced class weights push its linear boundary toward the rare class.
+> Report both metrics.
 
 **Q3.** Which input columns are banned from the sky task, and the evidence for each ban?
 
-> 
+> The label is k = GHI / Clearsky GHI, so:
+> - clearsky_index IS the label's input (the model would read off the thresholds).
+> - GHI with Clearsky GHI lets a model recompute k.
+> - DHI, DNI: DHI + DNI*cos(zenith) rebuilds GHI exactly (EDA: R^2 = 1.0000) and zenith
+>   is allowed, so banning GHI alone is not enough.
+> - Output Power and lags: power follows sunlight (r ~ 0.97 with GHI), and lags show the
+>   sky a moment ago, which persists.
+> Clearsky GHI alone carries no cloud information (pure sun geometry); banning it is a
+> cautious choice. The guard in labels.py raises an error if a sky feature set contains
+> any banned column. What is left asks the real question: can OTHER weather predict the
+> sky?
 
 **Q4.** Why are regime cut points (terciles) computed on the training period only?
 
-> 
+> (1) Leak: test-period power would define the classes. (2) The test shares would be
+> exactly 1/3 each by construction, a balance real use never gives. With training
+> cut points, test shares fall however the future falls (Amherst's summer-heavy test
+> period has more "high"). You cannot define classes from data that does not exist yet.
 
 **Q5.** Why is "medium" the hardest regime class? Why does that hold for EVERY model?
 
-> 
+> Medium has two boundaries (low|medium|high), so it can be confused in both directions;
+> low and high have one neighbor each, and the medium power band is narrow. It is the
+> hardest for logreg, RF, LightGBM and the MLP, four very different learners, so the
+> difficulty is in the DATA (the weather inputs do not separate medium from its
+> neighbors; e.g. hot summer panels turn high-looking weather into medium power), not in
+> any one method. More tuning or a fancier model will not fix it.
 
 **Q6.** What does the Cloud Type ablation measure, and what did it show?
 
-> 
+> It removes the Cloud Type input columns (sky vs sky_no_cloud) and measures the drop.
+> Best balanced accuracy: Davis 0.764 -> 0.657, Amherst 0.818 -> 0.596. Cloud Type carries
+> much of the sky information, which is suspicious: NSRDB's satellite cloud
+> classification also feeds the GHI calculation, so Cloud Type is almost another encoding
+> of the label (not a strict leak, so both numbers are reported). The no-Cloud-Type
+> number is the honest answer to "can ordinary weather predict the sky?". Bigger drop in
+> Amherst: in a cloudier climate Cloud Type is more informative.
 
 **Q7.** What does `class_weight="balanced"` do mathematically?
 
-> 
+> Each row of class c gets weight n / (n_classes x n_c). Example, 100 rows: clear 70 ->
+> 10/21 = 0.48, partly 20 -> 5/3 = 1.67, overcast 10 -> 10/3 = 3.33. Total per class
+> (weight x rows) = 33.3 each: every class counts equally in training, matching
+> balanced accuracy, which counts every class's recall equally.
 
 **Q8.** Why does `runs.jsonl` record the git commit, and what does "-dirty" mean?
 
-> 
+> Every run appends one line to runs.jsonl (append-only: nothing is overwritten), stamped
+> with the commit of the code that produced it. "-dirty" = the code had uncommitted edits,
+> so the exact code is not in git and the number cannot be reproduced from the repository.
+> results.csv is rebuilt from the log keeping only the latest run per experiment and seed,
+> so a rerun after a bug fix replaces the summary while the log keeps the history.
+> Rule: commit BEFORE every run (the final rerun must start from a clean commit).
 
 ## Session 3: Problem 2 (the core task)
 
