@@ -172,37 +172,98 @@ Write in your own words, short is fine. Then tell me the session is ready to che
 
 ## Session 3: Problem 2 (the core task)
 
+*Worked through in chat, Dec 3. Written from your answers plus my corrections. Edit freely.*
+
 **Q1.** Explain the two-phase training recipe and why phase 2 retrains from scratch.
 
-> 
+> One epoch = one pass over the training rows. Too few epochs: under-fitting; too many:
+> the network memorizes the training rows (passes the practice exam, fails the real one).
+> Phase 1: train on the TRAIN split, check validation loss after every epoch, stop when it
+> has not improved for 15 epochs, keep the best epoch (Davis: 151). Phase 2: build a fresh
+> network (same seed) and train on train + validation for exactly that many epochs. The
+> phase-1 network never learned from the validation months (Mar-Oct 2015), the most recent
+> data right before the test period (Oct 2015 on), so it would waste the most relevant
+> data. Phase 1 had to hold them out to decide when to stop; once 151 is known they can be
+> used. Same recipe as every scikit-learn model: fit on train_full, test once.
 
 **Q2.** Why is linear-on-GHI the right baseline for nowcasting but persistence for forecasting?
 
-> 
+> A baseline is the simplest rule that uses only what you have at prediction time.
+> Nowcasting (power at 12:00, knowing 12:00 weather): "more sunlight, more power",
+> power = a*GHI + b. Forecasting (power at 13:00 from 12:00): 13:00 GHI has not happened,
+> so linear-on-GHI is impossible; the simplest rule left is "13:00 will be like now"
+> (persistence). Allowed in a forecast: past weather and power, and "future-known" values
+> that depend only on clock and calendar (time of day, day of year, sun angle, clear-sky
+> values at 13:00). Not allowed: 13:00 weather.
 
 **Q3.** Lags helped more than nonlinearity. What do past power readings know that the satellite weather does not?
 
-> 
+> Davis, from ridge without lags (0.0642): nonlinear (LightGBM) 0.0574 = 11% better;
+> lags (ridge + lags) 0.0519 = 19% better. Same in every city (11-44%). The satellite
+> estimates sunlight for a pixel several km wide and cannot see THIS array: dust/soiling,
+> snow on the panels, a broken panel or tripped inverter, a systematic satellite bias for
+> this spot. These change slowly (days/weeks), so yesterday's and the last hour's power
+> reveal them. That is why lags helped evenly on clear and cloudy rows (-22% / -15% /
+> -16%). Example: dust cuts output 10%; satellite says clear sky; linear-on-GHI predicts
+> too high, the lag model adjusts down. Amherst Oct 2020 snow: linear-on-GHI predicted
+> 20-30 kW, true ~0, RF + lags ~0.
 
 **Q4.** Why did the transferred MLP predict 2x capacity in Amherst, and why are trees immune? Why is clipping inputs to the training range legitimate?
 
-> 
+> Snow: Amherst Surface Albedo reached 67.7 Davis standard deviations above the Davis
+> mean; the 6% of rows beyond the Davis range caused 91% of the MLP's error (nRMSE 0.407,
+> predictions up to 2x capacity). A tree outputs the average of a training leaf, so an
+> albedo beyond the Davis max lands in the highest-albedo leaf: it can never output a
+> value it did not see in training. A ReLU network is made of straight pieces and keeps
+> its last slope beyond the training range. Example: Davis albedo 0.10-0.30, slope +0.15
+> per 0.10, 0.60 at 0.30: at 0.80 the network says 0.60 + 5*0.15 = 1.35 (above capacity);
+> the tree says ~0.60. Clipping each input to the Davis TRAINING min/max uses only source
+> training information (no Amherst data, no test data), and it is the right range: it keeps
+> inputs inside the region the model learned. Amherst MLP 0.407 -> 0.136; trees unchanged.
+> The remaining snow error is fixed by lags, not clipping.
 
 **Q5.** Why does Santa Barbara transfer worst? What evidence supports panel orientation?
 
-> 
+> Transfer cost (Davis model / own model): Amherst 1.13, La Jolla 1.28, Huron 1.41, Santa
+> Barbara 1.76. Distance does not predict it (Amherst is farthest, transfers best). GHI is
+> sunlight on a FLAT surface; panels are tilted. Clear-sky power per unit GHI: Davis flat
+> through the day (0.99 / 0.98 / 0.99); Santa Barbara falls 35% from 10:00 to 15:00;
+> La Jolla rises 37%. Consistent with east-facing panels in Santa Barbara (catch the
+> morning sun head-on) and west-facing in La Jolla, or with shading; no site metadata to
+> confirm, so "consistent with". The Davis model learned "same sunlight, same power at any
+> time", so it predicts Santa Barbara afternoons too high. A Santa Barbara model learns the
+> pattern through the time-of-day features (tod_sin/tod_cos).
 
 **Q6.** What exactly does a forecast window contain, and what is deliberately excluded?
 
-> 
+> To predict power at t: the 12 previous steps t-12..t-1 (weather AND power), plus the
+> future-known features at t (time of day, day of year, sun angle, clear-sky values).
+> Excluded: measured weather at t (GHI, clouds, temperature): that would be nowcasting.
+> Results (skill vs persistence): Davis LightGBM 0.0632 (24%), ridge 21%, LSTM 21%;
+> Amherst LightGBM 0.1389 (18%). Not knowing the current weather costs ~26% (Davis best
+> nowcast with lags 0.0468 vs best forecast 0.0632; Amherst the same).
 
 **Q7.** The first LSTM over-fit. What fixed it, and why was the fix chosen on validation?
 
-> 
+> First LSTM: all 39 inputs per step (28,737 weights). After epoch 14 training loss kept
+> falling while validation rose: it was memorizing the practice exam; on test it was worse
+> than persistence. Dropout and a smaller LSTM made it worse. Fix: 7 key inputs per step
+> (power, GHI, DNI, DHI, clear-sky index, Clearsky GHI, temperature), future-known features
+> joined after the LSTM: 6,465 weights, validation 0.0655. Fewer, better inputs beat a
+> bigger or more regularized network. Chosen on VALIDATION because every test score is
+> true error + luck: if 4 equally good versions score 0.064/0.066/0.067/0.068 on test,
+> picking by test reports 0.064, but on a new year it would score ~0.066. Choosing on
+> validation and testing once keeps that selection luck out of the reported number.
 
 **Q8.** Why do trees beat neural networks on this data?
 
-> 
+> Evidence: the MLP never beat the best tree in any of 5 cities, nor in forecasting (the
+> LSTM tied ridge). Reasons: (1) small tabular data (~19k rows, 30 columns of different
+> meaning): trees build sharp one-column rules ("GHI > 600 and Cloud Type = 3"), networks
+> must assemble them from smooth pieces and need more data; (2) trees ignore useless
+> columns; (3) networks need tuning we did not do (scope cut), visible in their larger
+> seed std (up to 0.005 vs <= 0.001). Known result: Grinsztajn et al., NeurIPS 2022, "Why do
+> tree-based models still outperform deep learning on tabular data?"
 
 ## Session 4: Problems 3 and 4
 
