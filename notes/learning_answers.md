@@ -268,37 +268,70 @@ Write in your own words, short is fine. Then tell me the session is ready to che
 
 ## Session 4: Problems 3 and 4
 
+*Worked through in chat, Dec 3. Written from your answers plus my corrections. Edit freely.*
+
 **Q1.** What does "unsupervised" mean for the reducers, and why fit them on training rows only?
 
-> 
+> Unsupervised = PCA, Kernel PCA and the autoencoder never see power or the sky labels;
+> they only look at the inputs. They are still fit on the training period only, for the
+> same reason as the scaler: statistics of future inputs must not shape how training rows
+> are represented (that would put information about the future into the model).
 
 **Q2.** The autoencoder reconstructs 10x better than PCA but predicts power worse. Why?
 
-> 
+> Power, d = 10: AE rebuilds the inputs with error 0.06 vs PCA 0.52, but predicts power
+> worse (0.0586 vs 0.0564), and PCA is better at every d (d = 2: 0.0719 vs 0.0883). Many
+> inputs move together on a sunny day (GHI, DNI, clear-sky index, lags): one underlying
+> "how sunny" pattern. PCA's first direction is that pattern, which is what predicts
+> power. The AE is scored on rebuilding all 33 columns equally, so it spends some of its
+> 10 slots on wind direction and cloud flags that barely matter for power. A reducer's
+> goal (keep the inputs) is not the task's goal (predict power).
 
 **Q3.** How did we justify d? Why is there no elbow in explained variance?
 
-> 
+> The explained-variance curve rises smoothly with no elbow: d = 10 keeps 74%, and 90%
+> needs 16 of 33 components, so the inputs are not very redundant. The hold-out
+> reconstruction error does have a knee at d = 10-11, so d = 10 is the best of the spec's
+> values (2, 5, 10) for every reducer. Compressing to 10 throws away 26% of the input
+> variation, some of which carried power information, so losing accuracy is expected.
+> Since nothing beats raw (0.0468), the recommendation is not to compress these features.
 
 **Q4.** Why do P4 lags have to be excluded?
 
-> 
+> Lags are past power readings, i.e. labels. The P4 scenario is that power sensors fail;
+> when they do, the lags are missing too. Keeping them would give the "unlabeled" rows
+> label information.
 
 **Q5.** Explain self-training in 3 steps. Why didn't it help here?
 
-> 
+> (1) Train a random forest on the labeled rows. (2) Predict the unlabeled rows and keep
+> those its 300 trees agree on most (lowest spread) as pseudo-labels. (3) Retrain on real
+> labels + pseudo-labels (2 rounds). It did not help (e.g. 2%: 0.0664 vs RF 0.0651)
+> because there was little room: the whole gap from 2% to 100% labels is only
+> 0.0651 - 0.0590 = 0.0061, the most any SSL method could recover. And pseudo-labels are
+> the forest's own guesses: no new information, and their small errors make it slightly
+> worse.
 
 **Q6.** Why did pretraining hurt most with few labels? Connect it to P3.
 
-> 
+> Pretraining starts the MLP from an autoencoder's encoder, trained to rebuild all inputs
+> (P3: that is not what predicts power). Training on labeled rows must move the weights
+> away from that start. With 19,272 rows there are enough examples to override it (50%:
+> -0.0002); with 385 rows there are not, so the network stays close to a start that points
+> the wrong way (2%: -0.0139). Like a map drawn for a different trip: with many directions
+> you redraw it, with few you follow the wrong map.
 
 **Q7.** Why did the network need weight decay with 2% labels?
 
-> 
+> With only 385 rows the plain MLP fit noise with large weights and swung to extreme
+> outputs: up to 16x capacity, nRMSE 0.41-0.52 (worse than predicting the mean). Weight
+> decay (L2 penalty, 1e-3) pushes the weights to stay small, which keeps the fit smooth:
+> nRMSE ~0.08. Outputs were also capped at 0-110% of capacity.
 
 **Q8.** "Labels are not the bottleneck": what number supports this?
 
-> 
+> RF with 2% of labels (385 rows) scores 0.0651; with 100% (19,272 rows) 0.0590: only ~10%
+> worse with 50x fewer labels. Extra labels, real or pseudo, have little left to add.
 
 ## Session 5: Problem 5 and the whole story
 
