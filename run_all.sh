@@ -35,6 +35,7 @@ done
 python -m experiments.p2_compare_aligned > results/p2_amherst_raw_vs_aligned.txt
 python -m experiments.p2_cross_city > results/p2_cross_city_output.txt
 python -m experiments.p2_forecast > results/p2_forecast_output.txt
+python -m experiments.p2_history > results/p2_history_output.txt
 
 echo "== 4/5 Problem 1: classification =="
 python -m experiments.p1_classification > results/p1_output.txt

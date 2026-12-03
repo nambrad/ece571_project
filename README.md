@@ -52,6 +52,7 @@ with its daylight-saving timestamp defect corrected (see "Data notes" below).
 | P2 Amherst raw vs aligned | `python -m experiments.p2_compare_aligned` | `results/p2_amherst_raw_vs_aligned.csv` |
 | P2 cross-city zero-shot | `python -m experiments.p2_cross_city` | `results/p2_cross_city_vs_same_city.csv` |
 | P2 forecasting (last 12 steps -> next) | `python -m experiments.p2_forecast` | `figures/p2_*_lstm_forecast_learning_curve.png` |
+| P2 3-year vs 6-year history | `python -m experiments.p2_history` | `results/p2_history_*.csv`, `figures/p2_history_*.png` |
 | P3 dimension reduction | `python -m experiments.p3_reduction` | `figures/p3/`, `results/p3_*_summary.csv` |
 | P4 semi-supervised | `python -m experiments.p4_semi_supervised` | `figures/p4/`, `results/p4_*_summary.csv` |
 | P5 transfer | `python -m experiments.p5_transfer` | `figures/p5/`, `results/p5_*.csv` |
