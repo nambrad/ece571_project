@@ -14,6 +14,7 @@ One file per topic, so each maps onto a section of the report.
 | p3_dimension_reduction.md | P3: PCA, Kernel PCA, autoencoder; downstream, reconstruction, t-SNE | Results: P3 |
 | p4_semi_supervised.md | P4: self-training, unsupervised pretraining, label-efficiency curve | Results: P4 |
 | p5_transfer.md | P5: Davis -> Amherst with k labels; recalibration, fine-tuning, Huron dev target | Results: P5 |
+| references.md | Every source to cite, with what it is used for | References |
 | LEARNING.md | Five study sessions: what to read, book pages, questions, quizzes | (all) |
 | learning_answers.md | Your answers to the study questions | Report and video drafts |
 

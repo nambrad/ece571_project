@@ -262,8 +262,9 @@ Write in your own words, short is fine. Then tell me the session is ready to che
 > meaning): trees build sharp one-column rules ("GHI > 600 and Cloud Type = 3"), networks
 > must assemble them from smooth pieces and need more data; (2) trees ignore useless
 > columns; (3) networks need tuning we did not do (scope cut), visible in their larger
-> seed std (up to 0.005 vs <= 0.001). Known result: Grinsztajn et al., NeurIPS 2022, "Why do
-> tree-based models still outperform deep learning on tabular data?"
+> seed std (up to 0.005 vs <= 0.001). Known result: Grinsztajn, Oyallon & Varoquaux,
+> NeurIPS 2022, "Why do tree-based models still outperform deep learning on typical
+> tabular data?" (see references.md)
 
 ## Session 4: Problems 3 and 4
 
