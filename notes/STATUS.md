@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (ALL experiments P1-P5 complete; study sessions next).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Thu Dec 3 (all experiments incl. 3yr vs 6yr done; sessions 1-4 done; report outline up).
 
 ## Where we are
 
@@ -18,7 +18,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (ALL experiments P1-
 | **P4** semi-supervised | Done | p4_semi_supervised.md |
 | **P5** transfer learning | Done | p5_transfer.md |
 | Study sessions 1-5 | Dec 1-5 | LEARNING.md, learning_answers.md |
-| 3yr vs 6yr ablation | To do | |
+| 3yr vs 6yr ablation (+ start-year sweep) | Done | p2_regression.md (last section) |
 | Final full rerun (run_all.sh) | To do | |
 | Report (8-12 pages) | To do | drafted from these notes |
 | Video (8-12 min) | To do | |
@@ -30,7 +30,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (ALL experiments P1-
 | Nov 16-23 | ~~P2 forecast, P1 MLP, P3~~ done (ahead of plan) |
 | Nov 24-30 | ~~P4, P5~~ done |
 | Dec 1-5 | Study sessions 1-5 (LEARNING.md); write each report section right after its session |
-| Dec 6 | Final rerun (overnight), finish report; 3yr vs 6yr ablation only if time |
+| Dec 6 | Final rerun (overnight), finish report |
 | Dec 7-8 | Video |
 | Dec 9 | Submit |
 
@@ -71,6 +71,12 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Mon Nov 30 (ALL experiments P1-
    a ~ 1, b ~ 0). Amherst-specific difficulty (snow, cloud) does not transfer: even all
    8,524 Amherst rows only reach 0.120. Settings were chosen on Huron, never Amherst.
    (p5_transfer.md)
+11. **More history helps only if the past resembles the present (3yr vs 6yr):** same end
+   date, same test rows, only the start differs. Trees gain 4-5% in Davis and La Jolla,
+   nothing in Huron, and LOSE 12-13% in Santa Barbara, where every extra older year hurts.
+   Santa Barbara's weather-to-power relationship drifted (GHI-power correlation 0.82 in 2011
+   vs ~0.72 later) while its clear-sky behavior stayed the same: concept drift, consistent
+   with the coastal marine layer. (p2_regression.md, last section)
 
 ## How each block works now
 

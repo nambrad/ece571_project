@@ -216,3 +216,58 @@ confirming identical test rows.
   at the plateau (Davis epoch 159, Amherst 115). No dropout, so validation sits slightly
   ABOVE training here (opposite of the dropout MLP).
 - Report point: fewer, better inputs beat a bigger or more regularized network.
+
+## 3-year vs 6-year history ablation (Dec 3)
+
+Script: experiments/p2_history.py. Laptop run Dec 3, commit 3035642, ~10 min.
+Outputs: results/p2_history_ablation.csv, results/p2_history_start_year.csv,
+figures/p2_history_ablation.png, figures/p2_history_start_year.png.
+
+### Design (the fair version)
+- The 3-year (2014-16) and 6-year (2011-16) sheets hold IDENTICAL rows where they overlap
+  (max difference 1e-14). The 3-year sheet's saved split sets the dates for BOTH models:
+  train to 2016-02-07, val 2016-02-08 .. 2016-05-26, test 2016-05-27 .. 2016-12-31
+  (2,409 rows, checked identical). The models differ ONLY in where training starts
+  (2014 vs 2011): 9,636 vs 21,692 training rows. Same end date, same test rows.
+- Comparing the sheets' own splits would NOT be fair: the 6-year sheet's test starts
+  Oct 2015 and its training ends 7 months earlier (recency would be confounded with length).
+- Each model has its own scaler and capacity; scored in kW, nRMSE with one common capacity
+  per city (3-year training max). Features regression_lags. 3 seeds.
+- Persistence = control (no training): identical for both in every city (confirms same rows).
+- CAUTION: these test rows (May-Dec 2016) differ from the same-city tables (Oct 2015 -
+  Dec 2016), so the numbers are not comparable with them (e.g. Davis 0.036 here vs 0.047).
+
+### Results (nRMSE, mean of 3 seeds; change = 6-year vs 3-year, negative = history helped)
+| city | ridge | random forest | LightGBM |
+|---|---|---|---|
+| Davis | 0.0417 -> 0.0430 (+3.2%) | 0.0383 -> 0.0375 (-2.0%) | 0.0383 -> 0.0363 (**-5.3%**) |
+| Huron | 0.0404 -> 0.0410 (+1.6%) | 0.0358 -> 0.0356 (-0.4%) | 0.0339 -> 0.0338 (-0.4%) |
+| La Jolla | 0.0668 -> 0.0663 (-0.7%) | 0.0584 -> 0.0571 (-2.2%) | 0.0583 -> 0.0560 (-3.9%) |
+| Santa Barbara | 0.0870 -> 0.0905 (+4.1%) | 0.0576 -> 0.0652 (**+13.3%**) | 0.0602 -> 0.0676 (**+12.3%**) |
+
+Start-year sweep, LightGBM (training from Jan 1 of each year to May 26, 2016):
+| city | 2011 (5.4 yr) | 2012 | 2013 | 2014 | 2015 (1.4 yr) |
+|---|---|---|---|---|---|
+| Davis | 0.0363 | 0.0364 | 0.0374 | 0.0377 | 0.0376 |
+| Huron | 0.0338 | 0.0337 | 0.0339 | 0.0338 | 0.0341 |
+| Santa Barbara | 0.0676 | 0.0645 | 0.0637 | **0.0602** | 0.0608 |
+| La Jolla | **0.0560** | 0.0576 | 0.0577 | 0.0582 | 0.0606 |
+
+### Findings
+1. **More history helps only where the past resembles the present.** Trees gain a little
+   in Davis (-5%) and La Jolla (-4%), nothing in Huron (already saturated: 1.4 years is as
+   good as 5.4), and LOSE 12-13% in Santa Barbara.
+2. **Santa Barbara: every extra older year hurts** (0.0602 from 2014 -> 0.0676 from 2011).
+   Concept drift: the weather-to-power relationship changed over time. Evidence: GHI-power
+   correlation 0.82 in 2011 vs 0.70-0.76 in 2012-16; summer months 0.81-0.89 in 2011 vs
+   ~0.6-0.7 later. Clear-sky power per unit GHI is the SAME every year at every hour, so the
+   panels did not change. The 6-year model's extra error sits in summer (Jun-Sep), clear
+   rows, at 10:00-10:30 (nRMSE 0.104 -> 0.129, under-predicting by 4% of capacity): consistent
+   with the coastal morning marine layer, which satellite irradiance resolves poorly
+   (hypothesis; see the "May gray / June gloom" note above).
+3. **Ridge gets slightly worse with more history even in Davis (+3%)** while trees improve:
+   one straight-line fit must average over all years; trees can fit different conditions
+   separately. (Interpretation, not tested.)
+4. Practical lesson for the report: "more data" is not automatically better for time
+   series; recent data is more representative. Ties to P5 (Davis -> Amherst) and the
+   cross-city results: what matters is how similar the training data is to the target.
