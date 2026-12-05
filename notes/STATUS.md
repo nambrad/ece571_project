@@ -1,6 +1,6 @@
 # STATUS: start here
 
-Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Thu Dec 3 (all experiments incl. 3yr vs 6yr done; sessions 1-4 done; report outline up).
+Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Sat Dec 5 (all experiments done; study sessions 1-5 done; report next).
 
 ## Where we are
 
@@ -17,7 +17,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Thu Dec 3 (all experiments incl
 | **P3** dimension reduction | Done | p3_dimension_reduction.md |
 | **P4** semi-supervised | Done | p4_semi_supervised.md |
 | **P5** transfer learning | Done | p5_transfer.md |
-| Study sessions 1-5 | Dec 1-5 | LEARNING.md, learning_answers.md |
+| Study sessions 1-5 | Done | LEARNING.md, learning_answers.md |
 | 3yr vs 6yr ablation (+ start-year sweep) | Done | p2_regression.md (last section) |
 | Final full rerun (run_all.sh) | To do | |
 | Report (8-12 pages) | To do | drafted from these notes |
@@ -35,6 +35,12 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Thu Dec 3 (all experiments incl
 | Dec 9 | Submit |
 
 ## The headline findings so far (for report and video)
+
+**One-sentence story:** what limits prediction here is the information in the data (its
+quality, relevance, similarity to the target), not the choice of model. Four themes:
+A. check the data first (1, 4) - B. information beats complexity (2, 7, 8, 9) -
+C. similarity decides what transfers (5, 10, 11) - D. hard cases are data properties (3, 6).
+Claim / evidence / why for each: learning_answers.md, Session 5 Q4.
 
 1. **Amherst clock defect:** power logged in daylight-saving time, weather in standard
    time. Fixing it improves weather-based models 22-23%; persistence (no weather) does

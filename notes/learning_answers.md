@@ -335,18 +335,98 @@ Write in your own words, short is fine. Then tell me the session is ready to che
 
 ## Session 5: Problem 5 and the whole story
 
+*Worked through in chat, Dec 4-5. Written from your answers plus my corrections. Edit freely.*
+
 **Q1.** Why must settings be chosen on Huron, not Amherst? What would go wrong otherwise?
 
-> 
+> Fine-tuning needs settings (steps, learning rate, all layers or only the last). With
+> k = 10 there is no Amherst validation data, and the Amherst test set is off-limits:
+> picking the best of 5 settings by Amherst test score builds luck into the reported
+> Amherst number (Session 3: version A scores 0.064 by luck, true 0.066). So Huron played
+> the "new plant": k Huron rows, each setting scored on Huron's VALIDATION split, best one
+> used unchanged on Amherst, whose test is used once. Limitation: the choice did not fully
+> carry over. On Huron, fine-tuning with 10 rows beat no fine-tuning (0.053 vs 0.067); on
+> Amherst it did not (0.148 vs 0.136). Fine-tuning nudges the network toward the 10 rows:
+> Huron's are clean and Davis-like; Amherst's may include snow, outages, cloud bursts, so the
+> nudge follows noise. A development target should resemble the real target (a snowy,
+> cloudy site; none in the data).
 
 **Q2.** Why did recalibration learn a ~ 1 and b ~ 0? What does that say about normalization?
 
-> 
+> Recalibration fits Amherst power = a x (Davis prediction) + b on the k rows. From 50 rows
+> on: a = 0.99 / 1.03 / 1.02, b ~ -0.01, i.e. "keep the Davis prediction as it is". Each
+> city's power is divided by its own capacity (training-period max: Davis ~263 kW, Amherst
+> ~132 kW), so both are on the same 0-to-1 "fraction of peak" scale and Davis predictions
+> already land on Amherst's scale. So recalibration cannot beat zero-shot; at k = 10 its two
+> numbers over-fit 10 noisy rows (a = 0.81) and make it worse. Same reason linear-on-GHI
+> transferred to Amherst with no loss in P2 (ratio 0.99): "fraction of capacity follows
+> sunlight" is shared physics.
 
 **Q3.** What transferred from Davis to Amherst, and what did not?
 
-> 
+> Transferred: how power follows sunlight, in capacity units. With 10 rows the fine-tuned
+> Davis network (0.148) beats every model trained on those rows alone (best 0.178) by 17%
+> and is ~5x more stable across seeds; at k = 100 it beats both baselines (0.133). Did not
+> transfer: Amherst-specific effects. Every method has nearly the same error by sky type
+> (overcast ~0.09, partly/clear ~0.15), and even all 8,524 Amherst rows only reach 0.120
+> vs Davis 0.057 (same features). The remaining error comes from things no input records
+> (snow on the panels, outages); Davis has no snow, so Davis knowledge cannot remove it.
+> Only new inputs (snow depth, maintenance logs) could. With 1,000 local rows, local wins
+> (ridge 0.127 vs fine-tune 0.129).
 
-**Q4.** For each headline finding in STATUS.md: one sentence of claim, one of evidence, one of why. This becomes the Discussion section and the video's core.
+**Q4.** For each headline finding in STATUS.md: one sentence of claim, one of evidence, one of why.
 
-> 
+> Draft material for the Discussion; rewrite in your own words. Grouped into 4 themes.
+> One-sentence summary: what limits prediction here is the information in the data (its
+> quality, relevance, similarity to the target), not the choice of model.
+>
+> **A. Check the data first**
+> 1. Claim: Amherst power and weather were logged on different clocks. Evidence: best
+>    alignment shift -60 min in exactly the DST months; fixing it improved weather models
+>    22-23% while persistence did not move. Why: persistence uses no weather, so it is the
+>    control; only re-pairing power with weather explains the gain.
+> 4. Claim: neural networks extrapolate, trees do not. Evidence: Amherst snow albedo 68 sd
+>    beyond Davis; MLP 0.407 (up to 2x capacity) -> 0.136 after clipping; trees unchanged.
+>    Why: a tree outputs averages of training leaves; a ReLU network continues straight
+>    lines beyond the training range.
+>
+> **B. Information beats complexity**
+> 2. Claim: past power is worth more than model complexity. Evidence: Davis, from ridge
+>    0.0642: nonlinear 0.0574 (11%), lags 0.0519 (19%); 11-44% in every city. Why: lags
+>    carry array-specific facts (dust, snow, bias) the satellite cannot see.
+> 7. Claim: trees beat networks throughout. Evidence: MLP never beat the best tree in 5
+>    cities, P1, or forecasting. Why: small tabular data with sharp one-column rules;
+>    networks need more data and tuning (Grinsztajn et al. 2022).
+> 8. Claim: compression never helped, and reconstruction is not prediction. Evidence: best
+>    compressed 0.0564 vs raw 0.0468; AE rebuilds inputs 9x better than PCA but predicts
+>    power worse. Why: inputs are not redundant (90% variance needs 16 of 33); a reducer
+>    keeps the inputs, not what predicts power.
+> 9. Claim: unlabeled data did not help. Evidence: RF with 2% labels 0.0651 vs all 0.0590;
+>    SSL gains <= 0. Why: labels are not the bottleneck (max possible gain 0.006); pseudo-
+>    labels add no new information; pretraining starts from an input-rebuilding solution.
+>
+> **C. Similarity decides what transfers**
+> 5. Claim: panel orientation limits transfer more than distance. Evidence: transfer cost
+>    Santa Barbara 1.76 (nearby) vs Amherst 1.13 (farthest); SB output per unit sunlight
+>    falls 35% through the day, Davis flat. Why: GHI is sunlight on a flat surface, panels
+>    are tilted; a Davis model learned "same sunlight, same power at any hour".
+> 10. Claim: transfer helps most when target data is scarcest, but a well-normalized source
+>    model is a strong free baseline. Evidence: k = 10 fine-tune 0.148 vs few-shot 0.178,
+>    but zero-shot 0.136; fine-tuning wins outright only at k = 100. Why: capacity
+>    normalization already aligns cities; 10 noisy rows mislead more than they teach.
+> 11. Claim: more history helps only if the past resembles the present. Evidence: same end
+>    date and test rows: Davis -5%, La Jolla -4%, Huron 0%, Santa Barbara +12-13%; every
+>    older SB year hurts. Why: SB's weather-to-power relationship drifted (correlation 0.82
+>    in 2011 vs ~0.72 later) while its clear-sky behavior did not.
+>    Common thread of C: the model learned from data unlike what it predicts, and no input
+>    column records the difference (panel direction, drift, snow).
+>
+> **D. Hard cases are properties of the data**
+> 3. Claim: partly cloudy is the hardest condition. Evidence: Davis 19% of rows, 47% of
+>    squared error; lowest sky recall in P1 without Cloud Type (0.30-0.48). Why: broken
+>    cloud changes output within minutes and satellite GHI (km-scale) cannot place the gaps.
+>    Medium regime and partly cloudy are hardest for EVERY model: a data property.
+> 6. Claim: not knowing the current weather costs ~26%. Evidence: Davis best nowcast 0.0468
+>    vs best forecast 0.0632 (Amherst the same); trained forecasts still beat persistence by
+>    21-24%. Why: current sunlight is the strongest single input; history only partly
+>    replaces it.
