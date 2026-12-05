@@ -14,6 +14,14 @@ Add an entry whenever a source is used. Format: what it is, where we use it.
    on medium-sized tabular data, tree ensembles beat deep models; networks are hurt by
    uninformative features and struggle to learn irregular (non-smooth) functions.
 
-To add when the report is written: the dataset source (NSRDB satellite weather), the
-"paper" the course spec asks us to compare against (ask the instructor which one),
-scikit-learn, LightGBM, Keras/TensorFlow.
+3. E. Sauter, M. Mughal, Z. Zhang, "Evaluation of Machine Learning Methods on Large-Scale
+   Spatiotemporal Data for Photovoltaic Power Prediction", *Energies* 16(13), 4908, 2023.
+   doi:10.3390/en16134908. https://www.mdpi.com/1996-1073/16/13/4908
+   THE paper of the spec's Analysis criterion (confirmed with the instructor, Dec 5); source of
+   the dataset. Used for: Background, Data (array sizes), Discussion (paper_comparison.md).
+
+4. M. Sengupta et al., "The National Solar Radiation Data Base (NSRDB)", Renewable and
+   Sustainable Energy Reviews 89, 51-60, 2018. Weather data source (NREL, 30 min, 4 km).
+
+5. Software: scikit-learn (Pedregosa et al., JMLR 12, 2011), LightGBM (Ke et al., NIPS 2017),
+   Keras (Chollet et al., 2015), TensorFlow (Abadi et al., OSDI 2016). All in report/main.tex.

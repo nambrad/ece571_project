@@ -18,6 +18,8 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Sat Dec 5 (all experiments done
 | **P4** semi-supervised | Done | p4_semi_supervised.md |
 | **P5** transfer learning | Done | p5_transfer.md |
 | Study sessions 1-5 | Done | LEARNING.md, learning_answers.md |
+| Comparison with the source paper (Sauter et al. 2023) | Done (GRU result pending) | paper_comparison.md |
+| Report skeleton (LaTeX, Overleaf) | Done; prose to write | report/main.tex |
 | 3yr vs 6yr ablation (+ start-year sweep) | Done | p2_regression.md (last section) |
 | Final full rerun (run_all.sh) | To do | |
 | Report (8-12 pages) | To do | drafted from these notes |

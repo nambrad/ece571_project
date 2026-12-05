@@ -14,7 +14,9 @@ Methods
   lstm         deep (Geron ch. 15): LSTM(32) reads the window of 7 key inputs per step
                (src/sequences.RNN_STEP); its summary is joined with the 8 future-known
                features at the target step -> Dense(32, ReLU) -> 1
-  gru          same with a GRU layer (optional, not in the default list)
+  gru          same with a GRU layer instead of the LSTM (added Dec 5: the GRU was the best
+               model in Sauter et al. 2023, the paper this dataset comes from). It reuses
+               the LSTM's validation-chosen design; it was not tuned separately.
 Networks use the two-phase recipe in src/nn.py (early stopping on val, retrain on
 train + val), patience 15, at most 200 epochs.
 
@@ -95,7 +97,7 @@ def gru(d, seed):
 
 METHODS = {"persistence": persistence, "ridge": ridge, "lightgbm": lightgbm,
            "lstm": lstm, "gru": gru}
-DEFAULT = ["persistence", "ridge", "lightgbm", "lstm"]
+DEFAULT = ["persistence", "ridge", "lightgbm", "lstm", "gru"]
 
 
 def run(sheets, methods):
