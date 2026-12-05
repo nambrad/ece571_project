@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\caption{P2 same-city nowcasting: test nRMSE (mean $\pm$ std, 3 seeds). Amherst = timestamp-aligned sheet. Best per city in bold.}
+\label{tab:p2same}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method & Davis & Huron & Santa Barbara & La Jolla & Amherst \\
+\midrule
+\multicolumn{6}{l}{\textit{With lags (\texttt{regression\_lags})}} \\
+Persistence & 0.0836\,$\pm$\,0.0000 & 0.1027\,$\pm$\,0.0000 & 0.1513\,$\pm$\,0.0000 & 0.0963\,$\pm$\,0.0000 & 0.1695\,$\pm$\,0.0000 \\
+Linear on GHI & 0.0654\,$\pm$\,0.0000 & 0.0752\,$\pm$\,0.0000 & 0.1545\,$\pm$\,0.0000 & 0.0961\,$\pm$\,0.0000 & 0.1331\,$\pm$\,0.0000 \\
+Ridge & 0.0519\,$\pm$\,0.0000 & 0.0507\,$\pm$\,0.0000 & 0.0955\,$\pm$\,0.0000 & 0.0663\,$\pm$\,0.0000 & 0.1161\,$\pm$\,0.0000 \\
+Random forest & 0.0488\,$\pm$\,0.0001 & 0.0436\,$\pm$\,0.0001 & \textbf{0.0665\,$\pm$\,0.0002} & 0.0578\,$\pm$\,0.0001 & \textbf{0.1032\,$\pm$\,0.0002} \\
+LightGBM & \textbf{0.0468\,$\pm$\,0.0002} & \textbf{0.0416\,$\pm$\,0.0000} & 0.0669\,$\pm$\,0.0001 & \textbf{0.0574\,$\pm$\,0.0000} & 0.1069\,$\pm$\,0.0003 \\
+MLP & 0.0502\,$\pm$\,0.0005 & 0.0441\,$\pm$\,0.0010 & 0.0726\,$\pm$\,0.0030 & 0.0621\,$\pm$\,0.0041 & 0.1064\,$\pm$\,0.0010 \\
+RMSE of the best (kW) & 12.31\,$\pm$\,0.04 & 3.20\,$\pm$\,0.00 & 5.10\,$\pm$\,0.01 & 4.15\,$\pm$\,0.00 & 13.63\,$\pm$\,0.02 \\
+\midrule
+\multicolumn{6}{l}{\textit{Without lags (\texttt{regression})}} \\
+Ridge & 0.0642\,$\pm$\,0.0000 & 0.0587\,$\pm$\,0.0000 & 0.1374\,$\pm$\,0.0000 & 0.0869\,$\pm$\,0.0000 & 0.1255\,$\pm$\,0.0000 \\
+Random forest & 0.0590\,$\pm$\,0.0002 & 0.0515\,$\pm$\,0.0000 & 0.1234\,$\pm$\,0.0010 & \textbf{0.0755\,$\pm$\,0.0001} & \textbf{0.1181\,$\pm$\,0.0001} \\
+LightGBM & \textbf{0.0574\,$\pm$\,0.0004} & \textbf{0.0496\,$\pm$\,0.0003} & \textbf{0.1190\,$\pm$\,0.0004} & 0.0760\,$\pm$\,0.0001 & 0.1204\,$\pm$\,0.0002 \\
+MLP & 0.0593\,$\pm$\,0.0003 & 0.0520\,$\pm$\,0.0031 & 0.1313\,$\pm$\,0.0015 & 0.0794\,$\pm$\,0.0019 & 0.1203\,$\pm$\,0.0009 \\
+RMSE of the best (kW) & 15.08\,$\pm$\,0.10 & 3.82\,$\pm$\,0.02 & 9.12\,$\pm$\,0.03 & 5.46\,$\pm$\,0.00 & 15.59\,$\pm$\,0.01 \\
+\bottomrule
+\end{tabular}}
+\end{table}

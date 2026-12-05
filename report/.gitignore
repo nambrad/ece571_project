@@ -1,0 +1,9 @@
+# LaTeX build files (Overleaf compiles the report; nothing here needs committing but sources)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
+report_overleaf.zip

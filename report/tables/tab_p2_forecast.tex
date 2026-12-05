@@ -1,0 +1,14 @@
+\begin{table}[!htbp]
+\centering
+\caption{P2 forecasting (last 12 steps $\rightarrow$ next step): test nRMSE (mean $\pm$ std, 3 seeds); in brackets, skill = 1 $-$ nRMSE / persistence.}
+\label{tab:p2forecast}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+City & Persistence & Ridge & LightGBM & LSTM \\
+\midrule
+Davis & 0.0836\,$\pm$\,0.0000 & 0.0656\,$\pm$\,0.0000 (21\%) & 0.0632\,$\pm$\,0.0002 (24\%) & 0.0658\,$\pm$\,0.0010 (21\%) \\
+Amherst & 0.1695\,$\pm$\,0.0000 & 0.1434\,$\pm$\,0.0000 (15\%) & 0.1389\,$\pm$\,0.0008 (18\%) & 0.1465\,$\pm$\,0.0012 (14\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}

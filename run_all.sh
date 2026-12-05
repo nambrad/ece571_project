@@ -51,5 +51,6 @@ python -m experiments.p5_transfer > results/p5_output.txt
 
 echo "== 5/5 Summary =="
 python -c "from src.metrics import summarize; summarize()"
+python report/make_tables.py   # report tables from the new results
 echo
 echo "Done. results/results.csv rebuilt; figures in figures/."

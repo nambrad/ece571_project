@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\caption{P4 on Davis (power, no lags): test nRMSE with a fraction of training labels (mean $\pm$ std, 3 seeds; the labeled rows change with the seed). Best per row in bold.}
+\label{tab:p4}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrccccc}
+\toprule
+Labels & $n$ & Random forest & RF + self-training & MLP & MLP + pretraining & LightGBM \\
+\midrule
+2\% & 385 & \textbf{0.0651\,$\pm$\,0.0011} & 0.0664\,$\pm$\,0.0005 & 0.0713\,$\pm$\,0.0086 & 0.0852\,$\pm$\,0.0198 & 0.0669\,$\pm$\,0.0023 \\
+5\% & 963 & 0.0641\,$\pm$\,0.0011 & 0.0655\,$\pm$\,0.0012 & 0.0649\,$\pm$\,0.0025 & 0.0740\,$\pm$\,0.0072 & \textbf{0.0638\,$\pm$\,0.0012} \\
+10\% & 1,927 & 0.0627\,$\pm$\,0.0009 & 0.0635\,$\pm$\,0.0008 & \textbf{0.0619\,$\pm$\,0.0008} & 0.0672\,$\pm$\,0.0069 & 0.0621\,$\pm$\,0.0016 \\
+30\% & 5,782 & 0.0611\,$\pm$\,0.0008 & 0.0619\,$\pm$\,0.0007 & \textbf{0.0584\,$\pm$\,0.0006} & 0.0600\,$\pm$\,0.0012 & 0.0597\,$\pm$\,0.0008 \\
+50\% & 9,636 & 0.0601\,$\pm$\,0.0007 & 0.0606\,$\pm$\,0.0006 & \textbf{0.0580\,$\pm$\,0.0006} & 0.0582\,$\pm$\,0.0007 & 0.0590\,$\pm$\,0.0003 \\
+100\% & 19,272 & 0.0590\,$\pm$\,0.0002 & 0.0590\,$\pm$\,0.0002 & 0.0592\,$\pm$\,0.0008 & 0.0592\,$\pm$\,0.0003 & \textbf{0.0574\,$\pm$\,0.0004} \\
+\bottomrule
+\end{tabular}}
+\end{table}

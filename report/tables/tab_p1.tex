@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{P1: balanced accuracy on the test period (mean $\pm$ std, 3 seeds). Floor = 0.333. Best per column in bold.}
+\label{tab:p1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{4}{c}{Sky condition} & \multicolumn{2}{c}{Generation regime} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Method & Davis & Davis, no Cloud Type & Amherst & Amherst, no Cloud Type & Davis & Amherst \\
+\midrule
+Majority class & 0.333\,$\pm$\,0.000 & 0.333\,$\pm$\,0.000 & 0.333\,$\pm$\,0.000 & 0.333\,$\pm$\,0.000 & 0.333\,$\pm$\,0.000 & 0.333\,$\pm$\,0.000 \\
+Logistic regression & \textbf{0.764\,$\pm$\,0.000} & 0.640\,$\pm$\,0.000 & 0.812\,$\pm$\,0.000 & 0.570\,$\pm$\,0.000 & 0.930\,$\pm$\,0.000 & 0.798\,$\pm$\,0.000 \\
+Random forest & 0.764\,$\pm$\,0.004 & 0.651\,$\pm$\,0.004 & 0.818\,$\pm$\,0.002 & 0.573\,$\pm$\,0.004 & \textbf{0.946\,$\pm$\,0.001} & \textbf{0.826\,$\pm$\,0.000} \\
+LightGBM & 0.760\,$\pm$\,0.003 & \textbf{0.657\,$\pm$\,0.004} & 0.791\,$\pm$\,0.004 & \textbf{0.596\,$\pm$\,0.003} & 0.946\,$\pm$\,0.001 & 0.820\,$\pm$\,0.001 \\
+MLP & 0.750\,$\pm$\,0.006 & 0.644\,$\pm$\,0.006 & \textbf{0.818\,$\pm$\,0.006} & 0.585\,$\pm$\,0.006 & 0.934\,$\pm$\,0.003 & 0.823\,$\pm$\,0.003 \\
+\bottomrule
+\end{tabular}}
+\end{table}

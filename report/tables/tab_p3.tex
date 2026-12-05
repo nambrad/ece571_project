@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{P3 on Davis: a fixed downstream model (random forest for sky, LightGBM for power) on compressed inputs. Mean $\pm$ std, 3 seeds. Reconstruction MSE on test inputs (standardized units).}
+\label{tab:p3}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Reducer & $d$ & Sky: balanced acc.\ ($\uparrow$) & Power: nRMSE ($\downarrow$) & Reconstruction MSE, sky / power \\
+\midrule
+Raw (no compression) & 25 / 33 & 0.764\,$\pm$\,0.004 & 0.0468\,$\pm$\,0.0002 & -- \\
+\addlinespace
+PCA & 2 & 0.622\,$\pm$\,0.002 & 0.0719\,$\pm$\,0.0001 & 1.18 / 0.95 \\
+ & 5 & 0.671\,$\pm$\,0.001 & 0.0606\,$\pm$\,0.0001 & 1.01 / 0.80 \\
+ & 10 & 0.734\,$\pm$\,0.002 & 0.0564\,$\pm$\,0.0005 & 0.59 / 0.52 \\
+\addlinespace
+Kernel PCA (RBF) & 2 & 0.590\,$\pm$\,0.004 & 0.0912\,$\pm$\,0.0014 & 1.26 / 1.08 \\
+ & 5 & 0.667\,$\pm$\,0.006 & 0.0639\,$\pm$\,0.0008 & 1.15 / 1.00 \\
+ & 10 & 0.718\,$\pm$\,0.005 & 0.0583\,$\pm$\,0.0010 & 1.03 / 0.90 \\
+\addlinespace
+Autoencoder & 2 & 0.667\,$\pm$\,0.016 & 0.0883\,$\pm$\,0.0030 & 0.43 / 0.36 \\
+ & 5 & 0.703\,$\pm$\,0.007 & 0.0630\,$\pm$\,0.0024 & 0.17 / 0.16 \\
+ & 10 & 0.741\,$\pm$\,0.017 & 0.0586\,$\pm$\,0.0011 & 0.04 / 0.06 \\
+\bottomrule
+\end{tabular}}
+\end{table}
