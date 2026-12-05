@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering
-\caption{P4 on Davis (power, no lags): test nRMSE with a fraction of training labels (mean $\pm$ std, 3 seeds; the labeled rows change with the seed). Best per row in bold.}
+\caption{P4 on Davis (power, no lags): test nRMSE with a fraction of training labels (mean $\pm$ std, 3 seeds; the labeled rows change with the seed). Best per row in bold. Curve summary (the spec's AUC) = mean nRMSE over 10--50\% labels by the trapezoid rule; lower = better.}
 \label{tab:p4}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrccccc}
@@ -13,6 +13,8 @@ Labels & $n$ & Random forest & RF + self-training & MLP & MLP + pretraining & Li
 30\% & 5,782 & 0.0611\,$\pm$\,0.0008 & 0.0619\,$\pm$\,0.0007 & \textbf{0.0584\,$\pm$\,0.0006} & 0.0600\,$\pm$\,0.0012 & 0.0597\,$\pm$\,0.0008 \\
 50\% & 9,636 & 0.0601\,$\pm$\,0.0007 & 0.0606\,$\pm$\,0.0006 & \textbf{0.0580\,$\pm$\,0.0006} & 0.0582\,$\pm$\,0.0007 & 0.0590\,$\pm$\,0.0003 \\
 100\% & 19,272 & 0.0590\,$\pm$\,0.0002 & 0.0590\,$\pm$\,0.0002 & 0.0592\,$\pm$\,0.0008 & 0.0592\,$\pm$\,0.0003 & \textbf{0.0574\,$\pm$\,0.0004} \\
+\midrule
+Curve summary, 10--50\% & & 0.0613 & 0.0620 & \textbf{0.0592} & 0.0614 & 0.0602 \\
 \bottomrule
 \end{tabular}}
 \end{table}

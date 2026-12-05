@@ -216,6 +216,9 @@ confirming identical test rows.
   at the plateau (Davis epoch 159, Amherst 115). No dropout, so validation sits slightly
   ABOVE training here (opposite of the dropout MLP).
 - Report point: fewer, better inputs beat a bigger or more regularized network.
+- GRU added Dec 5 (the source paper's best model; same design as the LSTM, not tuned
+  separately): Davis 0.0649 +/- 0.0017 (22% skill), Amherst 0.1449 +/- 0.0010 (15%). Beats the
+  LSTM in both cities, ties ridge, LightGBM still best.
 
 ## 3-year vs 6-year history ablation (Dec 3)
 

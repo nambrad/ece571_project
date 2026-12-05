@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the ablations (mean of 3 seeds; Amherst alignment: seed 0, same test rows). $^{\ast}$ = the change made the result worse.}
+\label{tab:ablations}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllccr}
+\toprule
+Ablation & Problem, model & Metric & Before & After & Change \\
+\midrule
+Power lags (past output) & P2 Davis, LightGBM & nRMSE & 0.0574 (without) & 0.0468 (with) & $-$18\% \\
+Daylight-saving alignment & P2 Amherst, LightGBM (no lags) & nRMSE & 0.1566 (raw) & 0.1204 (aligned) & $-$23\% \\
+Input clipping (cross-city) & P2 Davis$\rightarrow$Amherst, MLP + lags & nRMSE & 0.3709 (raw) & 0.1218 (clipped) & $-$67\% \\
+Training history 3 $\rightarrow$ 6 years & P2 Davis, LightGBM + lags & nRMSE & 0.0383 (3 yr) & 0.0363 (6 yr) & $-$5\% \\
+Training history 3 $\rightarrow$ 6 years & P2 Santa Barbara, LightGBM + lags & nRMSE & 0.0602 (3 yr) & 0.0676 (6 yr) & +12\%$^{\ast}$ \\
+Cloud Type input & P1 Davis sky, random forest & bal.\ acc. & 0.6514 (without) & 0.7635 (with) & +17\% \\
+Compression (best: PCA, $d$=10) & P3 Davis power, LightGBM & nRMSE & 0.0468 (raw) & 0.0564 (compressed) & +20\%$^{\ast}$ \\
+Unlabeled data (self-training) & P4 Davis, 2\% labels, RF & nRMSE & 0.0651 (without) & 0.0664 (with) & +2\%$^{\ast}$ \\
+Fine-tuning on $k$ = 100 target rows & P5 Davis$\rightarrow$Amherst, MLP & nRMSE & 0.1355 (zero-shot) & 0.1326 (fine-tuned) & $-$2\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

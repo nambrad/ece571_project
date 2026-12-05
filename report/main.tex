@@ -34,8 +34,8 @@
 % Working title: change freely.
 \title{Predicting Photovoltaic Power from Satellite Weather:\\
 Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
-\author{Your Name \\ ECE 571, Fall 2026}
-\date{December 2026}
+\author{Nate Ambrad \\ ECE 571, Fall 2026}
+\date{9 December 2026}
 
 \begin{document}
 \maketitle
@@ -52,7 +52,7 @@ Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
 
 \prompt{The data in one sentence (5 U.S. sites, 30-min readings, satellite weather plus measured output) and the five problems, one per paradigm: classification (P1), regression (P2), dimension reduction (P3), semi-supervised learning (P4), transfer learning (P5), each with a classical and a deep method.}
 
-\prompt{Preview the most interesting finding (suggestion: the Amherst clock defect) and the contributions. Cite the paper the spec asks you to compare against once your instructor names it.}
+\prompt{Preview the most interesting finding (suggestion: the Amherst clock defect) and the contributions. The dataset comes from Sauter et al.~\cite{sauter}; say what this project adds (chronological evaluation, the clock defect, cross-city failure analysis, P1 and P3--P5).}
 
 % ════════════════════════════════════════════════════════════════════════
 \section{Data}
@@ -61,7 +61,10 @@ Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
 \subsection{Sheets and columns}
 \input{tables/tab_data}
 
-\prompt{Describe Table~\ref{tab:data}: 9 sheets, 4 sites with 3- and 6-year versions, Amherst 2018--2020 only; 11 readings per day, 10:00--15:00 (the data has 15:00, not 14:30 as the spec says); 1,096 days $\times$ 11 = 12,056 rows, no missing days. Target: Output Power (kW). Inputs: irradiance (GHI, DHI, DNI), clear-sky values, sun angle, weather, Cloud Type (satellite weather, NSRDB~\cite{nsrdb}).}
+\prompt{Describe Table~\ref{tab:data}: 9 sheets, 4 sites with 3- and 6-year versions, Amherst 2018--2020 only; 11 readings per day, 10:00--15:00 (the data has 15:00, not 14:30 as the spec says); 1,096 days $\times$ 11 = 12,056 rows, no missing days. Target: Output Power (kW). Inputs: irradiance (GHI, DHI, DNI), clear-sky values, sun angle, weather, Cloud Type (satellite weather from NREL, 30-min, 4-km grid, i.e.\ the NSRDB~\cite{nsrdb}); power from the arrays (Sauter et al.~\cite{sauter} give the array sizes: Amherst 155~kW, Davis 143.2, Huron 53.8, Santa Barbara 42.5, La Jolla 41.7~kW).}
+% Note: the training-period maximum power (Table 1, our ``capacity'') exceeds these sizes for the
+% California sites by 1.4-1.8x; the paper converts 15-min data to ``kW per 30 min'', which may explain
+% it. Our normalization uses the training maximum, so nRMSE is relative to it, not to the array size.
 
 \subsection{Exploratory findings that shaped the design}
 
@@ -168,7 +171,7 @@ Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
 \subsubsection{Forecasting}
 \input{tables/tab_p2_forecast}
 
-\prompt{What a forecast window contains (12 past steps of weather and power, plus future-known clock and sun values) and what it excludes (weather at the target time). Table~\ref{tab:p2forecast}: every trained model beats persistence (21--24\% skill in Davis); LightGBM best. Not knowing the current weather costs about 26\% (Davis best nowcast 0.0468 vs best forecast 0.0632). The first LSTM over-fit; 7 inputs per step fixed it, chosen on validation.}
+\prompt{What a forecast window contains (12 past steps of weather and power, plus future-known clock and sun values) and what it excludes (weather at the target time). Table~\ref{tab:p2forecast}: every trained model beats persistence (21--24\% skill in Davis); LightGBM best. Not knowing the current weather costs about 26\% (Davis best nowcast 0.0468 vs best forecast 0.0632). The first LSTM over-fit; 7 inputs per step fixed it, chosen on validation. The GRU (the best model in~\cite{sauter}) reuses the LSTM design and beats the LSTM in both cities (Davis 0.0649 vs 0.0658, Amherst 0.1449 vs 0.1465), but LightGBM stays best.}
 
 \FloatBarrier
 \subsubsection{Three versus six years of history}
@@ -239,6 +242,12 @@ Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
 
 \prompt{Table~\ref{tab:p5} and Fig.~\ref{fig:p5}: at $k$ = 10 fine-tuning beats every few-shot model by 17\% but not zero-shot (negative transfer, reported honestly); it beats both at $k$ = 100; local data wins at $k$ = 1,000. Recalibration learns $a \approx 1$, $b \approx 0$: capacity normalization already aligns the cities. What transferred (power vs sunlight in capacity units) and what did not (snow, outages: even all Amherst data only reaches 0.120). The Huron choice did not fully carry over at $k$ = 10.}
 
+\FloatBarrier
+\subsection{Ablation summary}
+\input{tables/tab_ablations}
+
+\prompt{One or two sentences pointing at Table~\ref{tab:ablations}: every design choice tested by switching it off, on the same test rows. The three that hurt (marked $^\ast$) are themselves findings: more history in Santa Barbara, compression, unlabeled data.}
+
 % ════════════════════════════════════════════════════════════════════════
 \section{Discussion}
 \label{sec:discussion}
@@ -258,7 +267,8 @@ Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
 \prompt{Partly cloudy and the medium regime are hardest for every model; not knowing the current weather costs about 26\%.}
 
 \paragraph{Comparison with prior work.}\mbox{}
-\prompt{Compare with the paper your instructor names (the spec's Analysis criterion).}
+\input{tables/tab_paper}
+\prompt{Sauter et al.~\cite{sauter} evaluated 15 regressors on this dataset with a 70/30 split that was random for all but the LSTM/GRU, weather inputs only, and $R^2$/RMSE (Table~\ref{tab:paper}). Points: (1) on a stricter chronological test, our weather-only $R^2$ is close to theirs in Davis, Huron and La Jolla, but much lower in Santa Barbara (0.736 vs 0.849) and raw Amherst (0.723 vs 0.818): a random split lets a model see the same days' neighbors, which hides drift (Santa Barbara) and data flaws (Amherst) (hypothesis); (2) they did not report the Amherst clock defect; after the fix, weather-only Amherst reaches 0.840, above their 0.818; (3) adding power lags beats their best in every city; (4) their cross-city failures (large negative $R^2$, e.g.\ SVR) match the extrapolation failure we found and fixed by clipping; (5) they found 3- vs 6-year results similar, we find it depends on the city (Santa Barbara worse); (6) their best model overall was the GRU; ours also beats our LSTM (as in their study) but not the tree models (Table~\ref{tab:p2forecast}).}
 
 % ════════════════════════════════════════════════════════════════════════
 \section{Limitations}
@@ -281,14 +291,13 @@ Classification, Regression, Representation, and Transfer Across Five U.S. Sites}
 \begin{thebibliography}{9}
 \bibitem{geron} A.~G{\'e}ron, \emph{Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow}, 2nd~ed. O'Reilly, 2019.
 \bibitem{grinsztajn} L.~Grinsztajn, E.~Oyallon, and G.~Varoquaux, ``Why do tree-based models still outperform deep learning on typical tabular data?'' in \emph{Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track}, 2022. arXiv:2207.08815.
-% Check: the weather columns match NSRDB (Cloud Type, Clearsky GHI, Surface Albedo, ...);
-% confirm with your instructor that NSRDB is the source.
+% Sauter et al. (Sec. 2): weather from NREL at 30 min over a 4-km region = the NSRDB product.
 \bibitem{nsrdb} M.~Sengupta, Y.~Xie, A.~Lopez, A.~Habte, G.~Maclaurin, and J.~Shelby, ``The National Solar Radiation Data Base (NSRDB),'' \emph{Renewable and Sustainable Energy Reviews}, vol.~89, pp.~51--60, 2018.
 \bibitem{sklearn} F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
 \bibitem{lightgbm} G.~Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems (NIPS)}, 2017.
 \bibitem{keras} F.~Chollet \emph{et al.}, ``Keras,'' \url{https://keras.io}, 2015.
 \bibitem{tensorflow} M.~Abadi \emph{et al.}, ``TensorFlow: A system for large-scale machine learning,'' in \emph{12th USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, 2016.
-% Add: the paper named by your instructor.
+\bibitem{sauter} E.~Sauter, M.~Mughal, and Z.~Zhang, ``Evaluation of machine learning methods on large-scale spatiotemporal data for photovoltaic power prediction,'' \emph{Energies}, vol.~16, no.~13, art.~4908, 2023. doi:10.3390/en16134908.
 \end{thebibliography}
 
 \end{document}

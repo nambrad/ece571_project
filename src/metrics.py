@@ -97,7 +97,8 @@ def _git_commit() -> str:
         changed = subprocess.run(
             ["git", "status", "--porcelain", "--", ".", ":(exclude)results",
              ":(exclude)figures", ":(exclude)notes", ":(exclude)notes.md",
-             ":(exclude)README.md", ":(exclude)data"],
+             ":(exclude)README.md", ":(exclude)data",
+             ":(exclude)report"],
             capture_output=True, text=True).stdout.strip()
         return h + ("-dirty" if changed else "")
     except Exception:

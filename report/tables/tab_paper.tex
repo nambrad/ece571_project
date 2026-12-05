@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{Best same-city test $R^2$. Sauter et al.: weather inputs, random 70/30 split (sequential for LSTM/GRU only). This project: chronological split (test = last 20\% of days, never seen in training). Different test sets, so the comparison is indicative.}
+\label{tab:paper}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+& Sauter et al.~\cite{sauter} & \multicolumn{2}{c}{This project} \\
+\cmidrule(lr){3-4}
+Sheet & weather only, random split & weather only & + power lags \\
+\midrule
+Davis (6 yr) & 0.963 (Kernel ridge) & 0.953 (LightGBM) & 0.969 (LightGBM) \\
+Huron (6 yr) & 0.949 (Kernel ridge) & 0.945 (LightGBM) & 0.962 (LightGBM) \\
+Santa Barbara (6 yr) & 0.849 (Bagging / RF) & 0.736 (LightGBM) & 0.918 (Random forest) \\
+La Jolla (6 yr) & 0.860 (Ensemble bagging) & 0.859 (Random forest) & 0.919 (LightGBM) \\
+Amherst, raw (3 yr) & 0.818 (Ensemble bagging) & 0.723 (Random forest) & 0.826 (Random forest) \\
+Amherst, aligned (3 yr) & -- & 0.840 (Random forest) & 0.878 (Random forest) \\
+\bottomrule
+\end{tabular}}
+\end{table}

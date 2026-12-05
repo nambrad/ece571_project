@@ -60,7 +60,9 @@ before the report is final.
    trees were immune.
 6. 3 vs 6 years: they found little difference; we show it depends on the city (Davis -5%,
    Santa Barbara +12% worse) once the test rows and end date are held fixed.
-7. Their best overall model was the GRU: our GRU forecasting result (Dec 5 run) goes here.
+7. Their best overall model was the GRU. Ours (forecasting, same design as our LSTM, Dec 5 run)
+   beats our LSTM in both cities (Davis 0.0649 vs 0.0658; Amherst 0.1449 vs 0.1465), agreeing
+   with them on GRU > LSTM, but LightGBM stays best (0.0632 / 0.1389).
 
 ## Open observation (not for the report unless checked)
 Our "capacity" (training-period max power) exceeds their array sizes for the California
