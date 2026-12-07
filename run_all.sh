@@ -2,7 +2,7 @@
 # Rebuild every result from the raw Excel file, in order.
 # Run from the project root with the virtual environment active:
 #     bash run_all.sh
-# Takes roughly 3.5-4 hours on a laptop CPU (the neural networks are the slow part).
+# Takes about 6 hours on a laptop CPU (measured Dec 6; the neural networks are the slow part).
 # Stops at the first error.
 set -euo pipefail
 export PYTHONIOENCODING=utf-8

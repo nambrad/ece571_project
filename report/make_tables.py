@@ -91,6 +91,7 @@ def t_amherst():
              "lightgbm_regression_lags": "LightGBM + lags", "ridge_regression_lags": "Ridge + lags",
              "random_forest_regression": "Random forest", "lightgbm_regression": "LightGBM",
              "ridge_regression": "Ridge", "linear_ghi_ghi_only": "Linear on GHI",
+             "mlp_regression_lags": "MLP + lags", "mlp_regression": "MLP",
              "persistence_lag1_none": "Persistence (control)"}
     rows = [f"{names.get(r.model, r.model)} & {r.nrmse_raw:.4f} & {r.nrmse_aligned:.4f} & "
             f"{signed(100 * r.improvement, '+.0f')}\\% \\\\" for r in a.itertuples()]

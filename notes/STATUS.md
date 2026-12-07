@@ -21,7 +21,7 @@ Deadline: **Wed Dec 9, 11:59 PM.** Last updated: Sat Dec 5 (all experiments done
 | Comparison with the source paper (Sauter et al. 2023) | Done (incl. GRU) | paper_comparison.md |
 | Report skeleton (LaTeX, Overleaf) | Done; prose to write | report/main.tex |
 | 3yr vs 6yr ablation (+ start-year sweep) | Done | p2_regression.md (last section) |
-| Final full rerun (run_all.sh) | To do | |
+| Final full rerun (run_all.sh) | Done Dec 6-7: ~6 h, commit 89e08b1; all 1,541 values identical to before (max diff 1e-14); +2 rows (MLP on raw Amherst) | results/run_all_log.txt |
 | Report (8-12 pages) | To do | drafted from these notes |
 | Video (8-12 min) | To do | |
 

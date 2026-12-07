@@ -3,52 +3,439 @@ davis_11_16          persistence_lag1  none            0.0836 ± 0.0000   0.0s
 davis_11_16          linear_ghi        ghi_only        0.0654 ± 0.0000   0.0s
 davis_11_16          ridge             regression      0.0642 ± 0.0000   0.0s
 davis_11_16          ridge             regression_lags 0.0519 ± 0.0000   0.0s
-davis_11_16          random_forest     regression      0.0590 ± 0.0002  29.9s
-davis_11_16          random_forest     regression_lags 0.0488 ± 0.0001  23.1s
+davis_11_16          random_forest     regression      0.0590 ± 0.0002  29.4s
+davis_11_16          random_forest     regression_lags 0.0488 ± 0.0001  36.2s
 davis_11_16          lightgbm          regression      0.0574 ± 0.0004   6.7s
-davis_11_16          lightgbm          regression_lags 0.0468 ± 0.0002   6.8s
+davis_11_16          lightgbm          regression_lags 0.0468 ± 0.0002   7.0s
+davis_11_16          mlp               regression      0.0593 ± 0.0003  93.3s
+davis_11_16          mlp               regression_lags 0.0502 ± 0.0005 102.5s
 amhst_18_20          persistence_lag1  none            0.1631 ± 0.0000   0.0s
 amhst_18_20          linear_ghi        ghi_only        0.1710 ± 0.0000   0.0s
 amhst_18_20          ridge             regression      0.1615 ± 0.0000   0.0s
 amhst_18_20          ridge             regression_lags 0.1314 ± 0.0000   0.0s
-amhst_18_20          random_forest     regression      0.1536 ± 0.0004  15.1s
-amhst_18_20          random_forest     regression_lags 0.1218 ± 0.0002  17.4s
-amhst_18_20          lightgbm          regression      0.1572 ± 0.0007   5.8s
-amhst_18_20          lightgbm          regression_lags 0.1242 ± 0.0007   5.5s
+amhst_18_20          random_forest     regression      0.1536 ± 0.0004  14.4s
+amhst_18_20          random_forest     regression_lags 0.1218 ± 0.0002  17.6s
+amhst_18_20          lightgbm          regression      0.1572 ± 0.0007   5.3s
+amhst_18_20          lightgbm          regression_lags 0.1242 ± 0.0007   5.8s
+amhst_18_20          mlp               regression      0.1545 ± 0.0027  64.7s
+amhst_18_20          mlp               regression_lags 0.1249 ± 0.0006 121.0s
 amhst_18_20_aligned  persistence_lag1  none            0.1695 ± 0.0000   0.0s
 amhst_18_20_aligned  linear_ghi        ghi_only        0.1331 ± 0.0000   0.0s
 amhst_18_20_aligned  ridge             regression      0.1255 ± 0.0000   0.0s
 amhst_18_20_aligned  ridge             regression_lags 0.1161 ± 0.0000   0.0s
-amhst_18_20_aligned  random_forest     regression      0.1181 ± 0.0001  12.9s
-amhst_18_20_aligned  random_forest     regression_lags 0.1032 ± 0.0002  14.6s
-amhst_18_20_aligned  lightgbm          regression      0.1204 ± 0.0002   5.8s
-amhst_18_20_aligned  lightgbm          regression_lags 0.1069 ± 0.0003   5.9s
+amhst_18_20_aligned  random_forest     regression      0.1181 ± 0.0001  12.8s
+amhst_18_20_aligned  random_forest     regression_lags 0.1032 ± 0.0002  14.2s
+amhst_18_20_aligned  lightgbm          regression      0.1204 ± 0.0002   6.0s
+amhst_18_20_aligned  lightgbm          regression_lags 0.1069 ± 0.0003   6.0s
+amhst_18_20_aligned  mlp               regression      0.1203 ± 0.0009  53.3s
+amhst_18_20_aligned  mlp               regression_lags 0.1064 ± 0.0010 111.2s
+huron_11_16          persistence_lag1  none            0.1027 ± 0.0000   0.0s
+huron_11_16          linear_ghi        ghi_only        0.0752 ± 0.0000   0.0s
+huron_11_16          ridge             regression      0.0587 ± 0.0000   0.0s
+huron_11_16          ridge             regression_lags 0.0507 ± 0.0000   0.0s
+huron_11_16          random_forest     regression      0.0515 ± 0.0000  28.4s
+huron_11_16          random_forest     regression_lags 0.0436 ± 0.0001  34.4s
+huron_11_16          lightgbm          regression      0.0496 ± 0.0003   5.8s
+huron_11_16          lightgbm          regression_lags 0.0416 ± 0.0000   6.8s
+huron_11_16          mlp               regression      0.0520 ± 0.0031 155.4s
+huron_11_16          mlp               regression_lags 0.0441 ± 0.0010 168.2s
+snt_barb_11_16       persistence_lag1  none            0.1513 ± 0.0000   0.0s
+snt_barb_11_16       linear_ghi        ghi_only        0.1545 ± 0.0000   0.0s
+snt_barb_11_16       ridge             regression      0.1374 ± 0.0000   0.0s
+snt_barb_11_16       ridge             regression_lags 0.0955 ± 0.0000   0.0s
+snt_barb_11_16       random_forest     regression      0.1234 ± 0.0010  29.9s
+snt_barb_11_16       random_forest     regression_lags 0.0665 ± 0.0002  35.4s
+snt_barb_11_16       lightgbm          regression      0.1190 ± 0.0004   6.6s
+snt_barb_11_16       lightgbm          regression_lags 0.0669 ± 0.0001   6.5s
+snt_barb_11_16       mlp               regression      0.1313 ± 0.0015 133.8s
+snt_barb_11_16       mlp               regression_lags 0.0726 ± 0.0030 126.1s
+lajolla_11_16        persistence_lag1  none            0.0963 ± 0.0000   0.0s
+lajolla_11_16        linear_ghi        ghi_only        0.0961 ± 0.0000   0.0s
+lajolla_11_16        ridge             regression      0.0869 ± 0.0000   0.0s
+lajolla_11_16        ridge             regression_lags 0.0663 ± 0.0000   0.0s
+lajolla_11_16        random_forest     regression      0.0755 ± 0.0001  30.2s
+lajolla_11_16        random_forest     regression_lags 0.0578 ± 0.0001  35.9s
+lajolla_11_16        lightgbm          regression      0.0760 ± 0.0001   6.9s
+lajolla_11_16        lightgbm          regression_lags 0.0574 ± 0.0000   6.6s
+lajolla_11_16        mlp               regression      0.0794 ± 0.0019 124.5s
+lajolla_11_16        mlp               regression_lags 0.0621 ± 0.0041 169.3s
 
 === results/results.csv ===
 
+[P1 / regime]  best first; all columns in results/results.csv
+method           features        data                n      balanced_acc          macro_f1
+random_forest    regression      davis_11_16         3   0.9457 ± 0.0010   0.9456 ± 0.0010
+lightgbm         regression      davis_11_16         3   0.9457 ± 0.0006   0.9460 ± 0.0007
+mlp              regression      davis_11_16         3   0.9339 ± 0.0026   0.9347 ± 0.0021
+logreg           regression      davis_11_16         3   0.9298 ± 0.0000   0.9322 ± 0.0000
+random_forest    regression      amhst_18_20_aligned 3   0.8259 ± 0.0003   0.8255 ± 0.0003
+mlp              regression      amhst_18_20_aligned 3   0.8231 ± 0.0034   0.8232 ± 0.0033
+lightgbm         regression      amhst_18_20_aligned 3   0.8204 ± 0.0012   0.8201 ± 0.0009
+logreg           regression      amhst_18_20_aligned 3   0.7981 ± 0.0000   0.8016 ± 0.0000
+majority         regression      davis_11_16         3   0.3333 ± 0.0000   0.1399 ± 0.0000
+majority         regression      amhst_18_20_aligned 3   0.3333 ± 0.0000   0.1821 ± 0.0000
+
+[P1 / sky]  best first; all columns in results/results.csv
+method           features        data                n      balanced_acc          macro_f1
+mlp              sky             amhst_18_20         3   0.8179 ± 0.0062   0.8182 ± 0.0058
+random_forest    sky             amhst_18_20         3   0.8176 ± 0.0022   0.8157 ± 0.0023
+logreg           sky             amhst_18_20         3   0.8120 ± 0.0000   0.8102 ± 0.0000
+lightgbm         sky             amhst_18_20         3   0.7913 ± 0.0037   0.7934 ± 0.0038
+logreg           sky             davis_11_16         3   0.7639 ± 0.0000   0.7128 ± 0.0000
+random_forest    sky             davis_11_16         3   0.7635 ± 0.0044   0.7334 ± 0.0039
+lightgbm         sky             davis_11_16         3   0.7599 ± 0.0029   0.7351 ± 0.0027
+mlp              sky             davis_11_16         3   0.7498 ± 0.0056   0.7003 ± 0.0074
+lightgbm         sky_no_cloud    davis_11_16         3   0.6571 ± 0.0039   0.6199 ± 0.0031
+random_forest    sky_no_cloud    davis_11_16         3   0.6514 ± 0.0041   0.6237 ± 0.0031
+mlp              sky_no_cloud    davis_11_16         3   0.6437 ± 0.0059   0.5555 ± 0.0146
+logreg           sky_no_cloud    davis_11_16         3   0.6395 ± 0.0000   0.5455 ± 0.0000
+lightgbm         sky_no_cloud    amhst_18_20         3   0.5955 ± 0.0028   0.6039 ± 0.0026
+mlp              sky_no_cloud    amhst_18_20         3   0.5846 ± 0.0061   0.5816 ± 0.0076
+random_forest    sky_no_cloud    amhst_18_20         3   0.5729 ± 0.0040   0.5774 ± 0.0045
+logreg           sky_no_cloud    amhst_18_20         3   0.5699 ± 0.0000   0.5733 ± 0.0000
+majority         sky_no_cloud    davis_11_16         3   0.3333 ± 0.0000   0.2754 ± 0.0000
+majority         sky_no_cloud    amhst_18_20         3   0.3333 ± 0.0000   0.2158 ± 0.0000
+majority         sky             davis_11_16         3   0.3333 ± 0.0000   0.2754 ± 0.0000
+majority         sky             amhst_18_20         3   0.3333 ± 0.0000   0.2158 ± 0.0000
+
+[P2 / cross_city]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags davis_11>huron_11_1 3   0.0586 ± 0.0005   3.4000 ± 0.0326
+random_forest    regression_lags davis_11>huron_11_1 3   0.0621 ± 0.0001   3.5203 ± 0.0073
+mlp              regression_lags davis_11>huron_11_1 3   0.0650 ± 0.0009   3.8980 ± 0.0803
+ridge            regression_lags davis_11>huron_11_1 3   0.0655 ± 0.0000   3.7939 ± 0.0000
+random_forest    regression_lags davis_11>lajolla_11 3   0.0737 ± 0.0001   4.0450 ± 0.0048
+lightgbm         regression_lags davis_11>lajolla_11 3   0.0773 ± 0.0006   4.3252 ± 0.0447
+random_forest    regression      davis_11>huron_11_1 3   0.0773 ± 0.0002   4.7141 ± 0.0060
+mlp              regression      davis_11>huron_11_1 3   0.0787 ± 0.0023   4.8635 ± 0.1843
+lightgbm         regression      davis_11>huron_11_1 3   0.0790 ± 0.0008   4.8930 ± 0.0653
+ridge            regression_lags davis_11>lajolla_11 3   0.0799 ± 0.0000   4.4573 ± 0.0000
+ridge            regression      davis_11>huron_11_1 3   0.0838 ± 0.0000   5.1365 ± 0.0000
+linear_ghi       ghi_only        davis_11>huron_11_1 3   0.0873 ± 0.0000   5.4019 ± 0.0000
+mlp              regression_lags davis_11>lajolla_11 3   0.0882 ± 0.0099   4.9067 ± 0.5140
+linear_ghi       ghi_only        davis_11>lajolla_11 3   0.1064 ± 0.0000   6.1347 ± 0.0000
+ridge            regression      davis_11>lajolla_11 3   0.1080 ± 0.0000   6.1450 ± 0.0000
+lightgbm         regression      davis_11>lajolla_11 3   0.1089 ± 0.0011   6.2033 ± 0.0886
+random_forest    regression      davis_11>lajolla_11 3   0.1101 ± 0.0000   6.2538 ± 0.0069
+lightgbm         regression_lags davis_11>amhst_18_2 3   0.1166 ± 0.0002  10.4712 ± 0.0222
+lightgbm         regression_lags davis_11>snt_barb_1 3   0.1170 ± 0.0001   6.3579 ± 0.0262
+mlp              regression      davis_11>lajolla_11 3   0.1204 ± 0.0146   6.8933 ± 0.7183
+ridge            regression_lags davis_11>amhst_18_2 3   0.1205 ± 0.0000  11.0765 ± 0.0000
+random_forest    regression_lags davis_11>amhst_18_2 3   0.1212 ± 0.0000  10.8227 ± 0.0103
+mlp              regression_lags davis_11>snt_barb_1 3   0.1225 ± 0.0012   6.8683 ± 0.0670
+random_forest    regression_lags davis_11>snt_barb_1 3   0.1226 ± 0.0004   6.5384 ± 0.0092
+ridge            regression_lags davis_11>snt_barb_1 3   0.1226 ± 0.0000   6.7564 ± 0.0000
+linear_ghi       ghi_only        davis_11>amhst_18_2 3   0.1318 ± 0.0000  11.8393 ± 0.0000
+lightgbm         regression      davis_11>amhst_18_2 3   0.1365 ± 0.0005  12.5493 ± 0.0634
+random_forest    regression      davis_11>amhst_18_2 3   0.1374 ± 0.0001  12.8009 ± 0.0121
+ridge            regression      davis_11>amhst_18_2 3   0.1392 ± 0.0000  12.8615 ± 0.0000
+mlp              regression      davis_11>snt_barb_1 3   0.1539 ± 0.0018   9.1498 ± 0.1705
+lightgbm         regression      davis_11>snt_barb_1 3   0.1543 ± 0.0016   8.9220 ± 0.1048
+ridge            regression      davis_11>snt_barb_1 3   0.1549 ± 0.0000   8.8660 ± 0.0000
+random_forest    regression      davis_11>snt_barb_1 3   0.1562 ± 0.0003   8.8936 ± 0.0203
+linear_ghi       ghi_only        davis_11>snt_barb_1 3   0.1638 ± 0.0000   9.3940 ± 0.0000
+mlp              regression_lags davis_11>amhst_18_2 3   0.3709 ± 0.1097  21.8940 ± 3.9349
+mlp              regression      davis_11>amhst_18_2 3   0.4066 ± 0.0426  24.0739 ± 1.6965
+
+[P2 / cross_city_clipped]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags davis_11>huron_11_1 3   0.0586 ± 0.0005   3.4000 ± 0.0326
+random_forest    regression_lags davis_11>huron_11_1 3   0.0621 ± 0.0001   3.5203 ± 0.0073
+mlp              regression_lags davis_11>huron_11_1 3   0.0622 ± 0.0008   3.6893 ± 0.0802
+ridge            regression_lags davis_11>huron_11_1 3   0.0655 ± 0.0000   3.7909 ± 0.0000
+random_forest    regression_lags davis_11>lajolla_11 3   0.0737 ± 0.0001   4.0450 ± 0.0048
+mlp              regression      davis_11>huron_11_1 3   0.0757 ± 0.0010   4.6450 ± 0.0657
+lightgbm         regression_lags davis_11>lajolla_11 3   0.0773 ± 0.0006   4.3252 ± 0.0447
+random_forest    regression      davis_11>huron_11_1 3   0.0773 ± 0.0002   4.7141 ± 0.0060
+lightgbm         regression      davis_11>huron_11_1 3   0.0790 ± 0.0008   4.8930 ± 0.0653
+ridge            regression_lags davis_11>lajolla_11 3   0.0798 ± 0.0000   4.4524 ± 0.0000
+mlp              regression_lags davis_11>lajolla_11 3   0.0803 ± 0.0034   4.5341 ± 0.1472
+ridge            regression      davis_11>huron_11_1 3   0.0835 ± 0.0000   5.1115 ± 0.0000
+linear_ghi       ghi_only        davis_11>huron_11_1 3   0.0873 ± 0.0000   5.4019 ± 0.0000
+linear_ghi       ghi_only        davis_11>lajolla_11 3   0.1064 ± 0.0000   6.1347 ± 0.0000
+ridge            regression      davis_11>lajolla_11 3   0.1072 ± 0.0000   6.0934 ± 0.0000
+lightgbm         regression      davis_11>lajolla_11 3   0.1089 ± 0.0011   6.2033 ± 0.0886
+random_forest    regression      davis_11>lajolla_11 3   0.1101 ± 0.0000   6.2538 ± 0.0069
+mlp              regression      davis_11>lajolla_11 3   0.1102 ± 0.0047   6.3461 ± 0.2756
+lightgbm         regression_lags davis_11>amhst_18_2 3   0.1166 ± 0.0002  10.4712 ± 0.0222
+lightgbm         regression_lags davis_11>snt_barb_1 3   0.1170 ± 0.0001   6.3579 ± 0.0262
+ridge            regression_lags davis_11>amhst_18_2 3   0.1200 ± 0.0000  11.0160 ± 0.0000
+random_forest    regression_lags davis_11>amhst_18_2 3   0.1212 ± 0.0000  10.8227 ± 0.0103
+mlp              regression_lags davis_11>amhst_18_2 3   0.1218 ± 0.0020  11.0801 ± 0.2003
+mlp              regression_lags davis_11>snt_barb_1 3   0.1224 ± 0.0011   6.8639 ± 0.0686
+random_forest    regression_lags davis_11>snt_barb_1 3   0.1226 ± 0.0004   6.5384 ± 0.0092
+ridge            regression_lags davis_11>snt_barb_1 3   0.1226 ± 0.0000   6.7588 ± 0.0000
+linear_ghi       ghi_only        davis_11>amhst_18_2 3   0.1318 ± 0.0000  11.8393 ± 0.0000
+ridge            regression      davis_11>amhst_18_2 3   0.1338 ± 0.0000  12.3449 ± 0.0000
+mlp              regression      davis_11>amhst_18_2 3   0.1356 ± 0.0013  12.4570 ± 0.2355
+lightgbm         regression      davis_11>amhst_18_2 3   0.1365 ± 0.0005  12.5493 ± 0.0634
+random_forest    regression      davis_11>amhst_18_2 3   0.1374 ± 0.0001  12.8009 ± 0.0121
+mlp              regression      davis_11>snt_barb_1 3   0.1539 ± 0.0018   9.1494 ± 0.1738
+lightgbm         regression      davis_11>snt_barb_1 3   0.1543 ± 0.0016   8.9220 ± 0.1048
+ridge            regression      davis_11>snt_barb_1 3   0.1550 ± 0.0000   8.8711 ± 0.0000
+random_forest    regression      davis_11>snt_barb_1 3   0.1562 ± 0.0003   8.8936 ± 0.0203
+linear_ghi       ghi_only        davis_11>snt_barb_1 3   0.1638 ± 0.0000   9.3940 ± 0.0000
+
+[P2 / forecast]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         window12        davis_11_16         3   0.0632 ± 0.0002   9.1691 ± 0.0268
+gru              window12        davis_11_16         3   0.0649 ± 0.0017   9.8818 ± 0.3186
+ridge            window12        davis_11_16         3   0.0656 ± 0.0000  10.0697 ± 0.0000
+lstm             window12        davis_11_16         3   0.0658 ± 0.0010  10.0697 ± 0.3622
+persistence      window12        davis_11_16         3   0.0836 ± 0.0000  15.0400 ± 0.0000
+lightgbm         window12        amhst_18_20_aligned 3   0.1389 ± 0.0008  12.5863 ± 0.1037
+ridge            window12        amhst_18_20_aligned 3   0.1434 ± 0.0000  12.7927 ± 0.0000
+gru              window12        amhst_18_20_aligned 3   0.1449 ± 0.0010  12.9963 ± 0.1854
+lstm             window12        amhst_18_20_aligned 3   0.1465 ± 0.0012  13.1804 ± 0.3097
+persistence      window12        amhst_18_20_aligned 3   0.1695 ± 0.0000  14.4330 ± 0.0000
+
+[P2 / history_3yr]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_14_16         3   0.0339 ± 0.0001   1.4327 ± 0.0058
+random_forest    regression_lags huron_14_16         3   0.0358 ± 0.0000   1.4348 ± 0.0015
+random_forest    regression_lags davis_14_16         3   0.0383 ± 0.0001   4.5195 ± 0.0095
+lightgbm         regression_lags davis_14_16         3   0.0383 ± 0.0002   4.8309 ± 0.0510
+ridge            regression_lags huron_14_16         3   0.0404 ± 0.0000   1.8496 ± 0.0000
+ridge            regression_lags davis_14_16         3   0.0417 ± 0.0000   5.7827 ± 0.0000
+random_forest    regression_lags snt_barb_14_16      3   0.0576 ± 0.0001   2.1544 ± 0.0051
+lightgbm         regression_lags lajolla_14_16       3   0.0583 ± 0.0002   2.9063 ± 0.0063
+random_forest    regression_lags lajolla_14_16       3   0.0584 ± 0.0000   2.8478 ± 0.0053
+lightgbm         regression_lags snt_barb_14_16      3   0.0602 ± 0.0005   2.4629 ± 0.0288
+ridge            regression_lags lajolla_14_16       3   0.0668 ± 0.0000   3.4214 ± 0.0000
+persistence_lag1 none            davis_14_16         3   0.0739 ± 0.0000  13.3221 ± 0.0000
+ridge            regression_lags snt_barb_14_16      3   0.0870 ± 0.0000   4.4373 ± 0.0000
+persistence_lag1 none            huron_14_16         3   0.0924 ± 0.0000   4.6311 ± 0.0000
+persistence_lag1 none            lajolla_14_16       3   0.0953 ± 0.0000   4.9194 ± 0.0000
+persistence_lag1 none            snt_barb_14_16      3   0.1457 ± 0.0000   6.8164 ± 0.0000
+
+[P2 / history_6yr]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11>huron_14_1 3   0.0338 ± 0.0000   1.4163 ± 0.0067
+random_forest    regression_lags huron_11>huron_14_1 3   0.0356 ± 0.0001   1.4175 ± 0.0032
+lightgbm         regression_lags davis_11>davis_14_1 3   0.0363 ± 0.0002   4.5587 ± 0.0441
+random_forest    regression_lags davis_11>davis_14_1 3   0.0375 ± 0.0001   4.3491 ± 0.0061
+ridge            regression_lags huron_11>huron_14_1 3   0.0410 ± 0.0000   1.9243 ± 0.0000
+ridge            regression_lags davis_11>davis_14_1 3   0.0430 ± 0.0000   6.1509 ± 0.0000
+lightgbm         regression_lags lajolla_>lajolla_14 3   0.0560 ± 0.0001   2.7854 ± 0.0150
+random_forest    regression_lags lajolla_>lajolla_14 3   0.0571 ± 0.0001   2.8051 ± 0.0037
+random_forest    regression_lags snt_barb>snt_barb_1 3   0.0652 ± 0.0003   2.3026 ± 0.0035
+ridge            regression_lags lajolla_>lajolla_14 3   0.0663 ± 0.0000   3.4136 ± 0.0000
+lightgbm         regression_lags snt_barb>snt_barb_1 3   0.0676 ± 0.0006   2.6163 ± 0.0073
+persistence_lag1 none            davis_11>davis_14_1 3   0.0739 ± 0.0000  13.3221 ± 0.0000
+ridge            regression_lags snt_barb>snt_barb_1 3   0.0905 ± 0.0000   4.9511 ± 0.0000
+persistence_lag1 none            huron_11>huron_14_1 3   0.0924 ± 0.0000   4.6311 ± 0.0000
+persistence_lag1 none            lajolla_>lajolla_14 3   0.0953 ± 0.0000   4.9194 ± 0.0000
+persistence_lag1 none            snt_barb>snt_barb_1 3   0.1457 ± 0.0000   6.8164 ± 0.0000
+
+[P2 / history_from_2011]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11>huron_14_1 3   0.0338 ± 0.0000   1.4163 ± 0.0067
+lightgbm         regression_lags davis_11>davis_14_1 3   0.0363 ± 0.0002   4.5587 ± 0.0441
+lightgbm         regression_lags lajolla_>lajolla_14 3   0.0560 ± 0.0001   2.7854 ± 0.0150
+lightgbm         regression_lags snt_barb>snt_barb_1 3   0.0676 ± 0.0006   2.6163 ± 0.0073
+
+[P2 / history_from_2012]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11>huron_14_1 3   0.0337 ± 0.0003   1.4091 ± 0.0125
+lightgbm         regression_lags davis_11>davis_14_1 3   0.0364 ± 0.0002   4.6527 ± 0.0255
+lightgbm         regression_lags lajolla_>lajolla_14 3   0.0576 ± 0.0000   2.8811 ± 0.0064
+lightgbm         regression_lags snt_barb>snt_barb_1 3   0.0645 ± 0.0006   2.5072 ± 0.0236
+
+[P2 / history_from_2013]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11>huron_14_1 3   0.0339 ± 0.0003   1.4156 ± 0.0057
+lightgbm         regression_lags davis_11>davis_14_1 3   0.0374 ± 0.0000   4.7706 ± 0.0145
+lightgbm         regression_lags lajolla_>lajolla_14 3   0.0577 ± 0.0002   2.8993 ± 0.0078
+lightgbm         regression_lags snt_barb>snt_barb_1 3   0.0637 ± 0.0008   2.5137 ± 0.0360
+
+[P2 / history_from_2014]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11>huron_14_1 3   0.0338 ± 0.0002   1.4282 ± 0.0071
+lightgbm         regression_lags davis_11>davis_14_1 3   0.0377 ± 0.0002   4.7943 ± 0.0224
+lightgbm         regression_lags lajolla_>lajolla_14 3   0.0582 ± 0.0002   2.8954 ± 0.0120
+lightgbm         regression_lags snt_barb>snt_barb_1 3   0.0602 ± 0.0006   2.4699 ± 0.0474
+
+[P2 / history_from_2015]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11>huron_14_1 3   0.0341 ± 0.0003   1.4647 ± 0.0091
+lightgbm         regression_lags davis_11>davis_14_1 3   0.0376 ± 0.0002   4.9113 ± 0.0523
+lightgbm         regression_lags lajolla_>lajolla_14 3   0.0606 ± 0.0004   3.0892 ± 0.0341
+lightgbm         regression_lags snt_barb>snt_barb_1 3   0.0608 ± 0.0003   2.5197 ± 0.0416
+
 [P2 / same_city]  best first; all columns in results/results.csv
 method           features        data                n             nrmse            mae_kw
+lightgbm         regression_lags huron_11_16         3   0.0416 ± 0.0000   1.7636 ± 0.0065
+random_forest    regression_lags huron_11_16         3   0.0436 ± 0.0001   1.7406 ± 0.0042
+mlp              regression_lags huron_11_16         3   0.0441 ± 0.0010   1.9837 ± 0.0867
 lightgbm         regression_lags davis_11_16         3   0.0468 ± 0.0002   6.4403 ± 0.0235
 random_forest    regression_lags davis_11_16         3   0.0488 ± 0.0001   6.2941 ± 0.0101
+lightgbm         regression      huron_11_16         3   0.0496 ± 0.0003   2.2234 ± 0.0149
+mlp              regression_lags davis_11_16         3   0.0502 ± 0.0005   7.9140 ± 0.3370
+ridge            regression_lags huron_11_16         3   0.0507 ± 0.0000   2.3574 ± 0.0000
+random_forest    regression      huron_11_16         3   0.0515 ± 0.0000   2.2348 ± 0.0026
 ridge            regression_lags davis_11_16         3   0.0519 ± 0.0000   7.7507 ± 0.0000
+mlp              regression      huron_11_16         3   0.0520 ± 0.0031   2.3794 ± 0.1176
 lightgbm         regression      davis_11_16         3   0.0574 ± 0.0004   8.2918 ± 0.0746
+lightgbm         regression_lags lajolla_11_16       3   0.0574 ± 0.0000   2.8002 ± 0.0078
+random_forest    regression_lags lajolla_11_16       3   0.0578 ± 0.0001   2.7989 ± 0.0009
+ridge            regression      huron_11_16         3   0.0587 ± 0.0000   2.7400 ± 0.0000
 random_forest    regression      davis_11_16         3   0.0590 ± 0.0002   7.9753 ± 0.0192
+mlp              regression      davis_11_16         3   0.0593 ± 0.0003   9.5255 ± 0.0464
+mlp              regression_lags lajolla_11_16       3   0.0621 ± 0.0041   3.0696 ± 0.1644
 ridge            regression      davis_11_16         3   0.0642 ± 0.0000   9.9135 ± 0.0000
 linear_ghi       ghi_only        davis_11_16         3   0.0654 ± 0.0000  10.6360 ± 0.0000
+ridge            regression_lags lajolla_11_16       3   0.0663 ± 0.0000   3.3799 ± 0.0000
+random_forest    regression_lags snt_barb_11_16      3   0.0665 ± 0.0002   2.4456 ± 0.0039
+lightgbm         regression_lags snt_barb_11_16      3   0.0669 ± 0.0001   2.6870 ± 0.0125
+mlp              regression_lags snt_barb_11_16      3   0.0726 ± 0.0030   3.3770 ± 0.2285
+linear_ghi       ghi_only        huron_11_16         3   0.0752 ± 0.0000   4.6264 ± 0.0000
+random_forest    regression      lajolla_11_16       3   0.0755 ± 0.0001   3.7163 ± 0.0044
+lightgbm         regression      lajolla_11_16       3   0.0760 ± 0.0001   3.7704 ± 0.0063
+mlp              regression      lajolla_11_16       3   0.0794 ± 0.0019   4.0332 ± 0.0618
 persistence_lag1 none            davis_11_16         3   0.0836 ± 0.0000  15.0400 ± 0.0000
+ridge            regression      lajolla_11_16       3   0.0869 ± 0.0000   4.5355 ± 0.0000
+ridge            regression_lags snt_barb_11_16      3   0.0955 ± 0.0000   5.4385 ± 0.0000
+linear_ghi       ghi_only        lajolla_11_16       3   0.0961 ± 0.0000   5.6296 ± 0.0000
+persistence_lag1 none            lajolla_11_16       3   0.0963 ± 0.0000   4.9289 ± 0.0000
+persistence_lag1 none            huron_11_16         3   0.1027 ± 0.0000   5.1040 ± 0.0000
 random_forest    regression_lags amhst_18_20_aligned 3   0.1032 ± 0.0002   8.7679 ± 0.0348
+mlp              regression_lags amhst_18_20_aligned 3   0.1064 ± 0.0010   9.2558 ± 0.0950
 lightgbm         regression_lags amhst_18_20_aligned 3   0.1069 ± 0.0003   9.1290 ± 0.0108
 ridge            regression_lags amhst_18_20_aligned 3   0.1161 ± 0.0000  10.4363 ± 0.0000
 random_forest    regression      amhst_18_20_aligned 3   0.1181 ± 0.0001   9.8508 ± 0.0350
+lightgbm         regression      snt_barb_11_16      3   0.1190 ± 0.0004   5.6672 ± 0.0229
+mlp              regression      amhst_18_20_aligned 3   0.1203 ± 0.0009  10.6092 ± 0.1897
 lightgbm         regression      amhst_18_20_aligned 3   0.1204 ± 0.0002  10.1341 ± 0.0306
 random_forest    regression_lags amhst_18_20         3   0.1218 ± 0.0002  10.5770 ± 0.0384
+random_forest    regression      snt_barb_11_16      3   0.1234 ± 0.0010   5.8323 ± 0.0481
 lightgbm         regression_lags amhst_18_20         3   0.1242 ± 0.0007  10.9505 ± 0.0045
+mlp              regression_lags amhst_18_20         3   0.1249 ± 0.0006  11.3463 ± 0.1901
 ridge            regression      amhst_18_20_aligned 3   0.1255 ± 0.0000  11.3802 ± 0.0000
+mlp              regression      snt_barb_11_16      3   0.1313 ± 0.0015   6.7884 ± 0.2570
 ridge            regression_lags amhst_18_20         3   0.1314 ± 0.0000  11.7553 ± 0.0000
 linear_ghi       ghi_only        amhst_18_20_aligned 3   0.1331 ± 0.0000  11.9513 ± 0.0000
+ridge            regression      snt_barb_11_16      3   0.1374 ± 0.0000   8.2617 ± 0.0000
+persistence_lag1 none            snt_barb_11_16      3   0.1513 ± 0.0000   7.1271 ± 0.0000
 random_forest    regression      amhst_18_20         3   0.1536 ± 0.0004  13.6142 ± 0.0189
+mlp              regression      amhst_18_20         3   0.1545 ± 0.0027  14.2182 ± 0.1122
+linear_ghi       ghi_only        snt_barb_11_16      3   0.1545 ± 0.0000   9.2870 ± 0.0000
 lightgbm         regression      amhst_18_20         3   0.1572 ± 0.0007  14.0318 ± 0.0397
 ridge            regression      amhst_18_20         3   0.1615 ± 0.0000  14.9850 ± 0.0000
 persistence_lag1 none            amhst_18_20         3   0.1631 ± 0.0000  13.9436 ± 0.0000
 persistence_lag1 none            amhst_18_20_aligned 3   0.1695 ± 0.0000  14.4330 ± 0.0000
 linear_ghi       ghi_only        amhst_18_20         3   0.1710 ± 0.0000  15.8570 ± 0.0000
+
+[P3 / power]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+raw              regression_lags davis_11_16         3   0.0468 ± 0.0002   6.4403 ± 0.0235
+pca_d10          regression_lags davis_11_16         3   0.0564 ± 0.0005   8.9663 ± 0.0865
+kpca_d10         regression_lags davis_11_16         3   0.0583 ± 0.0010   9.4254 ± 0.1878
+ae_d10           regression_lags davis_11_16         3   0.0586 ± 0.0011   9.6426 ± 0.3240
+pca_d5           regression_lags davis_11_16         3   0.0606 ± 0.0001   9.6761 ± 0.0420
+ae_d5            regression_lags davis_11_16         3   0.0630 ± 0.0024  10.6491 ± 0.5266
+kpca_d5          regression_lags davis_11_16         3   0.0639 ± 0.0008  10.6059 ± 0.1539
+pca_d2           regression_lags davis_11_16         3   0.0719 ± 0.0001  13.4488 ± 0.0186
+ae_d2            regression_lags davis_11_16         3   0.0883 ± 0.0030  15.0487 ± 0.5929
+kpca_d2          regression_lags davis_11_16         3   0.0912 ± 0.0014  17.4887 ± 0.2228
+
+[P3 / sky]  best first; all columns in results/results.csv
+method           features        data                n      balanced_acc          macro_f1
+raw              sky             davis_11_16         3   0.7635 ± 0.0044   0.7334 ± 0.0039
+ae_d10           sky             davis_11_16         3   0.7409 ± 0.0170   0.7157 ± 0.0143
+pca_d10          sky             davis_11_16         3   0.7341 ± 0.0021   0.7118 ± 0.0018
+kpca_d10         sky             davis_11_16         3   0.7182 ± 0.0049   0.6821 ± 0.0088
+ae_d5            sky             davis_11_16         3   0.7034 ± 0.0068   0.6831 ± 0.0073
+pca_d5           sky             davis_11_16         3   0.6710 ± 0.0015   0.6373 ± 0.0013
+kpca_d5          sky             davis_11_16         3   0.6672 ± 0.0062   0.6331 ± 0.0081
+ae_d2            sky             davis_11_16         3   0.6670 ± 0.0156   0.6472 ± 0.0153
+pca_d2           sky             davis_11_16         3   0.6219 ± 0.0025   0.5708 ± 0.0021
+kpca_d2          sky             davis_11_16         3   0.5905 ± 0.0044   0.5375 ± 0.0032
+
+[P4 / power_002pct]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+rf               regression      davis_11_16         3   0.0651 ± 0.0011   9.5668 ± 0.1635
+rf_self_train    regression      davis_11_16         3   0.0664 ± 0.0005   9.8260 ± 0.2706
+lightgbm         regression      davis_11_16         3   0.0669 ± 0.0023  10.1265 ± 0.9407
+mlp              regression      davis_11_16         3   0.0713 ± 0.0086  11.6583 ± 2.1022
+mlp_pretrain     regression      davis_11_16         3   0.0852 ± 0.0198  14.0905 ± 4.3122
+
+[P4 / power_005pct]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression      davis_11_16         3   0.0638 ± 0.0012   9.1243 ± 0.3373
+rf               regression      davis_11_16         3   0.0641 ± 0.0011   8.8692 ± 0.2272
+mlp              regression      davis_11_16         3   0.0649 ± 0.0025  10.0613 ± 0.4848
+rf_self_train    regression      davis_11_16         3   0.0655 ± 0.0012   9.0667 ± 0.1912
+mlp_pretrain     regression      davis_11_16         3   0.0740 ± 0.0072  12.4378 ± 1.3199
+
+[P4 / power_010pct]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+mlp              regression      davis_11_16         3   0.0619 ± 0.0008   9.4259 ± 0.2412
+lightgbm         regression      davis_11_16         3   0.0621 ± 0.0016   9.0472 ± 0.2944
+rf               regression      davis_11_16         3   0.0627 ± 0.0009   8.6341 ± 0.0201
+rf_self_train    regression      davis_11_16         3   0.0635 ± 0.0008   8.6912 ± 0.0772
+mlp_pretrain     regression      davis_11_16         3   0.0672 ± 0.0069  11.0103 ± 1.7119
+
+[P4 / power_030pct]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+mlp              regression      davis_11_16         3   0.0584 ± 0.0006   8.5816 ± 0.1019
+lightgbm         regression      davis_11_16         3   0.0597 ± 0.0008   8.5905 ± 0.1547
+mlp_pretrain     regression      davis_11_16         3   0.0600 ± 0.0012   9.0984 ± 0.5163
+rf               regression      davis_11_16         3   0.0611 ± 0.0008   8.2076 ± 0.0993
+rf_self_train    regression      davis_11_16         3   0.0619 ± 0.0007   8.3023 ± 0.0770
+
+[P4 / power_050pct]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+mlp              regression      davis_11_16         3   0.0580 ± 0.0006   8.4838 ± 0.2200
+mlp_pretrain     regression      davis_11_16         3   0.0582 ± 0.0007   8.6665 ± 0.2134
+lightgbm         regression      davis_11_16         3   0.0590 ± 0.0003   8.5542 ± 0.1038
+rf               regression      davis_11_16         3   0.0601 ± 0.0007   8.0903 ± 0.1298
+rf_self_train    regression      davis_11_16         3   0.0606 ± 0.0006   8.1438 ± 0.0726
+
+[P4 / power_100pct]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+lightgbm         regression      davis_11_16         3   0.0574 ± 0.0004   8.2918 ± 0.0746
+rf               regression      davis_11_16         3   0.0590 ± 0.0002   7.9849 ± 0.0259
+rf_self_train    regression      davis_11_16         3   0.0590 ± 0.0002   7.9849 ± 0.0259
+mlp_pretrain     regression      davis_11_16         3   0.0592 ± 0.0003   9.0254 ± 0.2696
+mlp              regression      davis_11_16         3   0.0592 ± 0.0008   9.0328 ± 0.3310
+
+[P5 / k0010]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+transfer_finetun regression      davis_11>amhst_18_2 3   0.1479 ± 0.0094  15.0231 ± 2.0050
+target_linear_gh regression      amhst_18_20_aligned 3   0.1782 ± 0.0385  18.7993 ± 5.3508
+transfer_recal   regression      davis_11>amhst_18_2 3   0.1873 ± 0.0447  19.9369 ± 5.9182
+target_mlp       regression      amhst_18_20_aligned 3   0.2188 ± 0.0500  23.3624 ± 5.9741
+target_ridge     regression      amhst_18_20_aligned 3   0.2421 ± 0.0498  25.3665 ± 5.8078
+
+[P5 / k0050]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+target_linear_gh regression      amhst_18_20_aligned 3   0.1328 ± 0.0004  11.9833 ± 0.0702
+transfer_finetun regression      davis_11>amhst_18_2 3   0.1361 ± 0.0068  12.5093 ± 0.8525
+transfer_recal   regression      davis_11>amhst_18_2 3   0.1374 ± 0.0013  12.7539 ± 0.2446
+target_mlp       regression      amhst_18_20_aligned 3   0.1760 ± 0.0255  17.0100 ± 3.3717
+target_ridge     regression      amhst_18_20_aligned 3   0.1773 ± 0.0269  17.1523 ± 3.0396
+
+[P5 / k0100]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+transfer_finetun regression      davis_11>amhst_18_2 3   0.1326 ± 0.0040  12.0661 ± 0.4721
+target_linear_gh regression      amhst_18_20_aligned 3   0.1365 ± 0.0032  12.5460 ± 0.6843
+transfer_recal   regression      davis_11>amhst_18_2 3   0.1405 ± 0.0055  13.1803 ± 0.9052
+target_ridge     regression      amhst_18_20_aligned 3   0.1497 ± 0.0051  14.1879 ± 0.6173
+target_mlp       regression      amhst_18_20_aligned 3   0.1668 ± 0.0146  15.9840 ± 1.8561
+
+[P5 / k1000]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+target_ridge     regression      amhst_18_20_aligned 3   0.1267 ± 0.0025  11.4987 ± 0.4685
+target_mlp       regression      amhst_18_20_aligned 3   0.1282 ± 0.0032  11.0596 ± 0.6384
+transfer_finetun regression      davis_11>amhst_18_2 3   0.1292 ± 0.0009  11.6787 ± 0.1314
+target_linear_gh regression      amhst_18_20_aligned 3   0.1337 ± 0.0018  12.0222 ± 0.1810
+transfer_recal   regression      davis_11>amhst_18_2 3   0.1379 ± 0.0013  12.7185 ± 0.1462
+
+[P5 / target_all]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+target_all_lgbm  regression      amhst_18_20_aligned 3   0.1199 ± 0.0011  10.0293 ± 0.0276
+
+[P5 / zero_shot]  best first; all columns in results/results.csv
+method           features        data                n             nrmse            mae_kw
+zero_shot_mlp    regression      davis_11>amhst_18_2 3   0.1355 ± 0.0013  12.4428 ± 0.2410
+zero_shot_lgbm   regression      davis_11>amhst_18_2 3   0.1365 ± 0.0005  12.5493 ± 0.0634

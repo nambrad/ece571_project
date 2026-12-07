@@ -1,7 +1,7 @@
 source davis_11_16: 19272 rows | target amhst_18_20_aligned: 8524 training rows available, 2091 test rows
 nRMSE on the target test period, mean of 3 seeds
 
-Davis models trained (2.0 min)
+Davis models trained (6.7 min)
 Settings chosen on the development target (huron_11_16, validation split; mean nRMSE of 3 seeds):
   k=10    finetune      -> all_1e-4_100   (all_1e-4_100 0.0531  all_1e-4_30 0.0557  head_1e-3_300 0.0634  head_1e-3_100 0.0641  none 0.0666)
   k=10    few_shot_mlp  -> 30000          (30000 0.0796  10000 0.0798  3000 0.1492  1000 0.3333  300 0.3894)
@@ -12,9 +12,9 @@ Settings chosen on the development target (huron_11_16, validation split; mean n
   k=1000  finetune      -> all_1e-4_100   (all_1e-4_100 0.0466  head_1e-3_100 0.0519  all_1e-4_30 0.0526  head_1e-3_300 0.0546  none 0.0666)
   k=1000  few_shot_mlp  -> 30000          (30000 0.0395  10000 0.0398  3000 0.0466  1000 0.1045  300 0.1661)
 
-  seed 0 done (2.1 min)
-  seed 1 done (2.2 min)
-  seed 2 done (2.1 min)
+  seed 0 done (2.4 min)
+  seed 1 done (2.5 min)
+  seed 2 done (2.6 min)
 
 Zero-shot (no target labels): LightGBM 0.1365, MLP 0.1355
 Ceiling (LightGBM on all 8524 target rows): 0.1199
