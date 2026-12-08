@@ -3,9 +3,11 @@
 Five machine-learning problems on one solar dataset: classification (P1), regression
 (P2), dimension reduction (P3), semi-supervised learning (P4), and transfer learning (P5).
 
+The report is `report/ECE571___Project_Report.pdf` (LaTeX source in `report/`).
+
 ## Setup
 
-Tested on Windows 11 with Git Bash and Python 3 (see `requirements.txt` for exact
+Tested on Windows 11 with Git Bash and Python 3.13 (see `requirements.txt` for exact
 package versions).
 
 ```bash
@@ -26,8 +28,8 @@ data/raw/Further Consolidated Data, HnL.xlsx
 bash run_all.sh
 ```
 
-This loads the Excel file, runs all self-tests, every experiment, and every figure, then
-rebuilds `results/results.csv`. Takes about 6 hours on a laptop CPU (keep it awake).
+This loads the Excel file, runs all self-tests, every experiment, and every figure,
+rebuilds `results/results.csv`, and regenerates the report's tables and figures. Takes about 6 hours on a laptop CPU (keep it awake).
 
 To check a rerun reproduces earlier numbers:
 
@@ -56,21 +58,29 @@ with its daylight-saving timestamp defect corrected (see "Data notes" below).
 | P4 semi-supervised | `python -m experiments.p4_semi_supervised` | `figures/p4/`, `results/p4_*_summary.csv` |
 | P5 transfer | `python -m experiments.p5_transfer` | `figures/p5/`, `results/p5_*.csv` |
 | Data diagnostics | `python -m experiments.p2_diagnose --sheet amhst:18` | alignment-by-month CSV |
+| Report tables | `python report/make_tables.py` | `report/tables/*.tex` |
+| Report figures | `python report/fig_clearsky.py`, `python report/fig_results.py` | `report/figures/` |
 
 Each script's docstring lists its options.
 
 ## Repository layout
 
 ```
+inspect_data.py load every sheet and cache it (first step of run_all.sh)
+eda.py          exploratory data analysis and its figures
+run_all.sh      rebuilds every result, figure, and report table
 src/            shared library code
   features.py     feature engineering, feature sets, Amherst timestamp correction
   splits.py       chronological splits, train-only scaling, seeds
   labels.py       P1 labels (sky condition, generation regime) and leak guard
   metrics.py      metrics, confusion matrices, results logger
+  nn.py           Keras network setup and two-phase training
+  sequences.py    sliding windows for the forecasting models
 experiments/    one script per experiment; each logs to results/runs.jsonl
 data/splits/    saved train/val/test indices (committed)
 results/        runs.jsonl (every run), results.csv (mean +/- std over 3 seeds)
 figures/        all plots
+report/         the report: PDF, LaTeX source, tables, figures, and the scripts that make them
 notes/          working notes and decisions log, one file per topic
 ```
 
