@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\centering
-\caption{P2 forecasting (last 12 steps $\rightarrow$ next step): test nRMSE (mean $\pm$ std, 3 seeds); in brackets, skill = 1 $-$ nRMSE / persistence. Best per city in bold.}
+\centering\small
+\caption{P2 forecasting test nRMSE, predicting the next step from the last 12 steps. The skill in brackets is 1 $-$ (model nRMSE / persistence nRMSE). The best result for each city is in bold.}
 \label{tab:p2forecast}
-\resizebox{\linewidth}{!}{%
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 City & Persistence & Ridge & LightGBM & LSTM & GRU \\

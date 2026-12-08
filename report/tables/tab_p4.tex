@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\centering
-\caption{P4 on Davis (power, no lags): test nRMSE with a fraction of training labels (mean $\pm$ std, 3 seeds; the labeled rows change with the seed). Best per row in bold. Curve summary (the spec's AUC) = mean nRMSE over 10--50\% labels by the trapezoid rule; lower = better.}
+\centering\small
+\caption{P4 at Davis (power, no lags): test nRMSE when only a fraction of the training rows keep their labels. The labeled rows change with the seed. The best result in each row is in bold. The curve summary (the area under the curve, AUC, in the project specification) is the mean nRMSE over 10--50\% labels by the trapezoid rule, so lower is better.}
 \label{tab:p4}
-\resizebox{\linewidth}{!}{%
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{lrccccc}
 \toprule
 Labels & $n$ & Random forest & RF + self-training & MLP & MLP + pretraining & LightGBM \\

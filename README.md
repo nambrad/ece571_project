@@ -2,7 +2,6 @@
 
 Five machine-learning problems on one solar dataset: classification (P1), regression
 (P2), dimension reduction (P3), semi-supervised learning (P4), and transfer learning (P5).
-Status: P1-P5 complete; report and video in progress.
 
 ## Setup
 
@@ -28,7 +27,7 @@ bash run_all.sh
 ```
 
 This loads the Excel file, runs all self-tests, every experiment, and every figure, then
-rebuilds `results/results.csv`. Takes roughly 3.5-4 hours on a laptop CPU (keep it awake).
+rebuilds `results/results.csv`. Takes about 6 hours on a laptop CPU (keep it awake).
 
 To check a rerun reproduces earlier numbers:
 

@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\centering
-\caption{Summary of the ablations (mean of 3 seeds; Amherst alignment: seed 0, same test rows). $^{\ast}$ = the change made the result worse.}
+\centering\small
+\caption{Summary of the ablations. Values are the mean of 3 seeds, except the Amherst alignment, which uses seed 0. An asterisk marks a change that made the result worse.}
 \label{tab:ablations}
-\resizebox{\linewidth}{!}{%
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{lllccr}
 \toprule
 Ablation & Problem, model & Metric & Before & After & Change \\

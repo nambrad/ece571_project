@@ -20,7 +20,7 @@ SLOTS_PER_DAY = 11  # 10:00 to 15:00 every 30 min (verified in EDA)
 
 # Corrected copies of a sheet, each with its own slug, so experiments can run on
 # either version. Amherst: the power meter records local clock time (EDT in summer)
-# while the NSRDB weather uses standard time all year (Block 8 diagnosis).
+# while the NSRDB weather uses standard time all year (see notes/amherst_timestamp_fix.md).
 DERIVED_SHEETS = {"amhst_5hr_daily_18_20_aligned": "amhst_5hr_daily_18_20"}
 DST_ZONE = ZoneInfo("America/New_York")
 DST_SHIFT_SLOTS = 2  # 60 minutes

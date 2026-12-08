@@ -62,7 +62,7 @@ def label_mask(n, frac, rng):
     return keep
 
 
-# ── Classical ───────────────────────────────────────────────────────────
+# Classical
 def rf(L, U, d, seed):
     m = RandomForestRegressor(random_state=seed, **RF_PARAMS).fit(*L)
     return m.predict(d["X_test"]), {}
@@ -96,7 +96,7 @@ def lightgbm(L, U, d, seed):
     return m.fit(*L).predict(d["X_test"]), {}
 
 
-# ── Deep ────────────────────────────────────────────────────────────────
+# Deep
 def _regressor(n, encoder_weights=None, l2=1e-3):
     """64 -> 32 ReLU regressor with L2 weight decay (Geron ch. 11). Without it the network
     was unstable with few labels: at 2% (385 rows) it predicted up to 16x capacity and
@@ -154,7 +154,7 @@ def _mlp(L, Lv, d, seed, encoder_weights=None):
     return pred, {"best_epoch": info["best_epoch"], "batch_size": batch, "l2": 1e-3}
 
 
-# ── Runner ──────────────────────────────────────────────────────────────
+# Runner
 def main(slug, fractions):
     FIG.mkdir(parents=True, exist_ok=True)
     d = prepare_same_city(slug, FEATURES)

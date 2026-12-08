@@ -1,4 +1,4 @@
-"""Block 1: load every sheet, cache to parquet, print a per-sheet summary.
+"""Load every sheet, cache to parquet, print a per-sheet summary.
 
 Run from the project root:  python inspect_data.py
 Expects the Excel file at data/raw/Further Consolidated Data, HnL.xlsx

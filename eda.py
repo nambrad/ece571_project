@@ -1,4 +1,4 @@
-"""Block 2: exploratory data analysis.
+"""Exploratory data analysis.
 
 Saves 6 figures to figures/ and prints the key numbers to the terminal.
 Run from the project root:  python eda.py | tee results/eda_output.txt
@@ -38,7 +38,7 @@ def save(fig, name):
     print(f"  -> saved figures/{name}\n")
 
 
-# ── 0. Temporal structure ───────────────────────────────────────────────
+# 0. Temporal structure
 print("=== 0. Temporal structure (reference sheet) ===")
 ts = to_datetime(davis)
 print("Sorted chronologically:", ts.is_monotonic_increasing)
@@ -47,7 +47,7 @@ print("Time-of-day slots:     ", sorted(set(zip(davis.Hour, davis.Minute))))
 rows_per_day = ts.dt.date.value_counts()
 print("Days by number of rows:", rows_per_day.value_counts().sort_index().to_dict(), "\n")
 
-# ── 1. Output Power scale per sheet ─────────────────────────────────────
+# 1. Output Power scale per sheet
 print("=== 1. Output Power distribution by sheet ===")
 names = list(data)
 fig, ax = plt.subplots(figsize=(12, 5))
@@ -58,7 +58,7 @@ ax.set_ylabel("Output Power (kW)")
 ax.set_title("Output Power distribution by sheet (outliers hidden)")
 save(fig, "eda_1_power_by_sheet.png")
 
-# ── 2. Time series: one summer week + daily mean over all years ─────────
+# 2. Time series: one summer week + daily mean over all years
 print("=== 2. Time series (reference sheet) ===")
 d = davis.assign(ts=ts)
 y0 = d.ts.dt.year.min()
@@ -73,7 +73,7 @@ axes[1].set_title("Daily mean Output Power, all years (seasonality and trend)")
 axes[1].set_ylabel("kW")
 save(fig, "eda_2_timeseries_davis.png")
 
-# ── 3. Cloud Type frequencies ───────────────────────────────────────────
+# 3. Cloud Type frequencies
 print("=== 3. Cloud Type frequency (% of rows per sheet) ===")
 cloud = (pd.DataFrame({n: df["Cloud Type"].value_counts(normalize=True)
                        for n, df in data.items()})
@@ -90,7 +90,7 @@ fig.colorbar(im, label="fraction of rows")
 ax.set_title("Cloud Type frequency by sheet")
 save(fig, "eda_3_cloud_types.png")
 
-# ── 4. Correlations (reference sheet) ───────────────────────────────────
+# 4. Correlations (reference sheet)
 print("=== 4. Correlation with Output Power (reference sheet, sorted by |r|) ===")
 corr = davis.select_dtypes("number").corr()
 print(corr["Output Power"].drop("Output Power")
@@ -105,7 +105,7 @@ fig.colorbar(im, label="Pearson r")
 ax.set_title(f"Feature correlations: {davis_name}")
 save(fig, "eda_4_correlations_davis.png")
 
-# ── 5. Leakage check: can DHI, DNI, zenith rebuild GHI? ─────────────────
+# 5. Leakage check: can DHI, DNI, zenith rebuild GHI?
 print("=== 5. Leakage check: GHI vs DHI + DNI*cos(zenith) ===")
 for n, df in data.items():
     rebuilt = df["DHI"] + df["DNI"] * np.cos(np.radians(df["Solar Zenith Angle"]))
@@ -124,7 +124,7 @@ ax.set_title("Can GHI be rebuilt from other columns?")
 ax.legend()
 save(fig, "eda_5_ghi_leakage.png")
 
-# ── 6. Clear-sky index and Problem 1 class balance ──────────────────────
+# 6. Clear-sky index and Problem 1 class balance
 print("=== 6. Clear-sky index k = GHI / Clearsky GHI: class shares ===")
 for n, df in data.items():
     k = (df["GHI"] / df["Clearsky GHI"].replace(0, np.nan)).dropna()

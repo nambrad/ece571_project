@@ -1,9 +1,9 @@
 # References for the report
 
-Add an entry whenever a source is used. Format: what it is, where we use it.
+Every source cited in the report, with what it is used for.
 
 1. A. Geron, *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow*, 2nd ed.,
-   O'Reilly, 2019. Course textbook; page references in LEARNING.md. Used for: chronological
+   O'Reilly, 2019. Course textbook. Used for: chronological
    test sets, scaling, metrics, ridge, random forests, gradient boosting, MLPs, early
    stopping, dropout, He initialization, reusing pretrained layers, PCA/KPCA, autoencoders.
 

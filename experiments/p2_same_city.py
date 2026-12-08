@@ -25,7 +25,7 @@ PROBLEM, SETUP = "P2", "same_city"
 PRED_DIR = Path("results/predictions")
 
 
-# ── Methods ─────────────────────────────────────────────────────────────
+# Methods
 # Each returns (normalized test predictions, params to log, feature-set label to log).
 def persistence_lag1(d, seed):
     """Reference only: 'power 30 min ago'. A FORECAST baseline (no training), included
@@ -102,7 +102,7 @@ METHODS = {
 }
 
 
-# ── Runner ──────────────────────────────────────────────────────────────
+# Runner
 def save_predictions(d, method, fs_label, pred):
     PRED_DIR.mkdir(parents=True, exist_ok=True)
     idx = d["idx_test"]

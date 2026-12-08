@@ -21,13 +21,13 @@ from sklearn.preprocessing import StandardScaler
 from src.features import (FEATURE_SETS, LAGS, SLOTS_PER_DAY, TARGET,
                           available_sheets, build_features, load_sheet)
 
-SPLIT_DIR = Path("data/splits")   # committed to git: these ARE your reproducible splits
+SPLIT_DIR = Path("data/splits")   # committed to git so every run uses the same splits
 SEEDS = [0, 1, 2]
 TRAIN_FRAC = 0.8                  # first 80% of days = training period, last 20% = test
 VAL_FRAC = 0.1                    # last 10% of all days, carved from the END of training
 
 
-# ── Seeds ───────────────────────────────────────────────────────────────
+# Seeds
 def set_seed(seed: int) -> None:
     """Seed Python and NumPy. Keras is seeded too, but only if a neural-network method
     has already imported it: importing TensorFlow here would slow every scikit-learn
@@ -39,7 +39,7 @@ def set_seed(seed: int) -> None:
         sys.modules["keras"].utils.set_random_seed(seed)
 
 
-# ── Sheet lookup ────────────────────────────────────────────────────────
+# Sheet lookup
 def find_slug(city: str, start_year: int, aligned: bool = False) -> str:
     """find_slug('davis', 11) -> 'davis_5hr_daily_11_16'. Amherst is 'amhst'.
     aligned=True picks the timestamp-corrected copy (Amherst only)."""
@@ -60,7 +60,7 @@ def sheet_from_arg(arg: str) -> str:
     return find_slug(parts[0], int(parts[1]), aligned=len(parts) == 3)
 
 
-# ── Chronological split, saved to disk ──────────────────────────────────
+# Chronological split, saved to disk
 def _make_split_spec(df) -> dict:
     """Split at whole-day boundaries so every part starts at 10:00."""
     n = len(df)
@@ -95,14 +95,14 @@ def get_split(slug: str, df) -> dict:
         spec = json.loads(path.read_text())
         if spec["n_rows"] != len(df) or spec["train_frac"] != TRAIN_FRAC or spec["val_frac"] != VAL_FRAC:
             raise ValueError(f"{path} no longer matches the data or settings. "
-                             "Delete it deliberately if you really mean to re-split.")
+                             "Delete it deliberately to re-split.")
     else:
         spec = _make_split_spec(df)
         path.write_text(json.dumps(spec, indent=2))
     return {k: np.arange(a, b) for k, (a, b) in spec["ranges"].items()}
 
 
-# ── Scaling helpers ─────────────────────────────────────────────────────
+# Scaling helpers
 def _raw_features(df, idx, cols, capacity):
     """Feature matrix with power lags divided by capacity (same units as the target)."""
     X = df.iloc[idx][cols].astype(float)
@@ -127,7 +127,7 @@ def _xy(df, idx, cols, x_scaler, capacity, drop_interpolated=False):
     return X, y, idx
 
 
-# ── Public: ready-to-train arrays ───────────────────────────────────────
+# Public: ready-to-train arrays
 def prepare_same_city(slug: str, feature_set: str) -> dict:
     """Train and test inside one sheet.
 
@@ -174,7 +174,7 @@ def prepare_cross_city(source_slug: str, target_slug: str, feature_set: str) -> 
     return out
 
 
-# ── Self-test ───────────────────────────────────────────────────────────
+# Self-test
 if __name__ == "__main__":
     print("Available sheets:", list(available_sheets()), "\n")
 

@@ -35,7 +35,7 @@ PRED_DIR = Path("results/predictions")
 TASK_FEATURES = {"sky": ["sky", "sky_no_cloud"], "regime": ["regression"]}
 
 
-# ── Methods ─────────────────────────────────────────────────────────────
+# Methods
 # class_weight="balanced" weights each class by 1 / its frequency, so the rare
 # classes (overcast is 5-11% of rows) count as much as the common one during
 # training. That matches the metric: balanced accuracy = mean of per-class recall.
@@ -110,7 +110,7 @@ METHODS = {"majority": majority, "logreg": logreg,
 NEEDS_SPLIT = {"mlp"}
 
 
-# ── Runner ──────────────────────────────────────────────────────────────
+# Runner
 def run_one(slug, task, fs, methods):
     d = prepare_classification(slug, task, fs)
     d["feature_set"] = fs

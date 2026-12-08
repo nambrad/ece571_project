@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\centering
-\caption{P2 cross-city: Davis models applied unchanged to each target's test period (inputs clipped to the Davis training range; with lags), against the target's own best model. Ratio = zero-shot / same-city nRMSE.}
+\centering\small
+\caption{P2 cross-city transfer from Davis (with lags, inputs clipped to the Davis training range). The ratio is the zero-shot nRMSE divided by the target's own best nRMSE.}
 \label{tab:p2cross}
-\resizebox{\linewidth}{!}{%
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{lllcc}
 \toprule
 Target & Best zero-shot from Davis & Best same-city & Ratio & Linear-on-GHI ratio \\

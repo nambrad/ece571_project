@@ -31,7 +31,7 @@ SUMMARY_PATH = RESULTS_DIR / "results.csv"   # derived: mean ± std over seeds
 KEY_COLS = ["problem", "setup", "method", "feature_set", "train_on", "test_on"]
 
 
-# ── Metrics ─────────────────────────────────────────────────────────────
+# Metrics
 def regression_metrics(y_true, y_pred, capacity: float) -> dict:
     """y_true and y_pred are NORMALIZED (fraction of capacity, as returned by src.splits).
 
@@ -88,7 +88,7 @@ def save_confusion_matrix(y_true, y_pred, labels, title: str, path) -> None:
     fig.savefig(path, dpi=150)
 
 
-# ── Logging ─────────────────────────────────────────────────────────────
+# Logging
 def _git_commit() -> str:
     """Short hash of the code that produced a result; '-dirty' if code had uncommitted edits."""
     try:
@@ -177,7 +177,7 @@ def _print_summary(summary):
                   f"{int(r['n_seeds'])}  {vals}")
 
 
-# ── Self-test ───────────────────────────────────────────────────────────
+# Self-test
 if __name__ == "__main__":
     # 1. Metric math on hand-checkable numbers
     m = regression_metrics([0, 0.5, 1.0], [0, 0.5, 0.5], capacity=100)

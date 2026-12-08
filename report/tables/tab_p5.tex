@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\centering
-\caption{P5, Davis $\rightarrow$ Amherst with $k$ labeled Amherst rows: test nRMSE (mean $\pm$ std, 3 seeds). Zero-shot (no Amherst labels): LightGBM 0.1365\,$\pm$\,0.0005, MLP 0.1355\,$\pm$\,0.0013. Ceiling (LightGBM on all 8,524 Amherst training rows): 0.1199\,$\pm$\,0.0011. Gain = baseline nRMSE $-$ transfer nRMSE (positive = transfer helped).}
+\centering\small
+\caption{P5 test nRMSE for transfer from Davis to Amherst with $k$ labeled Amherst rows. With no Amherst labels (zero-shot), LightGBM scores 0.1365\,$\pm$\,0.0005 and the MLP 0.1355\,$\pm$\,0.0013. LightGBM trained on all 8,524 Amherst training rows scores 0.1199\,$\pm$\,0.0011. The gain is the baseline nRMSE minus the transfer nRMSE, so a positive gain means transfer helped.}
 \label{tab:p5}
-\resizebox{\linewidth}{!}{%
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{rccccccc}
 \toprule
 & \multicolumn{3}{c}{Few-shot (target rows only)} & \multicolumn{2}{c}{Transfer from Davis} & \multicolumn{2}{c}{Gain of best transfer} \\

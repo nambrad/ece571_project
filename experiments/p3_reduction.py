@@ -45,7 +45,7 @@ TASKS = {"sky": "sky", "power": "regression_lags"}   # task -> feature set
 SKY_COLORS = {"overcast": "#4c6a92", "partly": "#d9a441", "clear": "#7fb77e"}
 
 
-# ── Reducers: each returns (Z_train_full, Z_test, reconstruction MSE on test, info) ──
+# Reducers: each returns (Z_train_full, Z_test, reconstruction MSE on test, info)
 def reduce_pca(d, dim, seed):
     p = PCA(n_components=dim).fit(d["X_train_full"])
     rec = p.inverse_transform(p.transform(d["X_test"]))
@@ -90,7 +90,7 @@ def reduce_ae(d, dim, seed):
 REDUCERS = {"pca": reduce_pca, "kpca": reduce_kpca, "ae": reduce_ae}
 
 
-# ── Downstream models ───────────────────────────────────────────────────
+# Downstream models
 def downstream(task, d, Z_tr, Z_te, seed):
     if task == "sky":
         clf = RandomForestClassifier(n_estimators=300, min_samples_leaf=2,
@@ -105,7 +105,7 @@ def downstream(task, d, Z_tr, Z_te, seed):
     return regression_metrics(d["y_test"], reg.predict(Z_te), d["capacity"])
 
 
-# ── Figures ─────────────────────────────────────────────────────────────
+# Figures
 def fig_variance_and_reconstruction(task, d, rows, slug):
     """Left: PCA cumulative explained variance. Right: hold-out reconstruction MSE vs d
     (PCA at every d; KPCA and AE at 2/5/10, seed-0)."""
@@ -195,7 +195,7 @@ def fig_embeddings(d, slug, n=3000, seed=0):
     return out
 
 
-# ── Runner ──────────────────────────────────────────────────────────────
+# Runner
 def main(slug):
     FIG.mkdir(parents=True, exist_ok=True)
     short = slug.replace("_5hr_daily", "")

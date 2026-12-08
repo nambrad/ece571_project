@@ -15,7 +15,7 @@ import pandas as pd
 from src.features import FEATURE_SETS, TARGET, available_sheets
 from src.splits import prepare_same_city
 
-# ── Sky condition ───────────────────────────────────────────────────────
+# Sky condition
 # Spec: Overcast k < 0.4, Partly cloudy 0.4-0.85, Clear 0.85-1.0.
 # k > 1 never occurs in this data (EDA), but if it did it would count as clear.
 SKY_LABELS = ["overcast", "partly", "clear"]
@@ -25,7 +25,7 @@ SKY_BINS = [-np.inf, 0.4, 0.85, np.inf]
 SKY_FORBIDDEN = {"GHI", "DHI", "DNI", "Clearsky GHI", "clearsky_index", TARGET,
                  "power_lag1", "power_lag2", "power_lag11"}
 
-# ── Generation regime ───────────────────────────────────────────────────
+# Generation regime
 REGIME_LABELS = ["low", "medium", "high"]
 
 
@@ -50,7 +50,7 @@ def regime_label(power, thresholds) -> np.ndarray:
                   labels=REGIME_LABELS).astype(str)
 
 
-# ── Ready-to-train arrays ───────────────────────────────────────────────
+# Ready-to-train arrays
 def prepare_classification(slug: str, task: str, feature_set: str) -> dict:
     """Same splits, scaling, and row indices as Problem 2, with class labels as y.
 
@@ -83,7 +83,7 @@ def prepare_classification(slug: str, task: str, feature_set: str) -> dict:
     return d
 
 
-# ── Self-test ───────────────────────────────────────────────────────────
+# Self-test
 if __name__ == "__main__":
     pd.set_option("display.width", 200)
 

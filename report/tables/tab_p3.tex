@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\centering
-\caption{P3 on Davis: a fixed downstream model (random forest for sky, LightGBM for power) on compressed inputs. Mean $\pm$ std, 3 seeds. Reconstruction MSE on test inputs (standardized units).}
+\centering\small
+\caption{P3 at Davis. A fixed downstream model (random forest for sky, LightGBM for power) is trained on the compressed inputs. Reconstruction MSE is measured on the standardized test inputs.}
 \label{tab:p3}
-\resizebox{\linewidth}{!}{%
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{llccc}
 \toprule
 Reducer & $d$ & Sky: balanced acc.\ ($\uparrow$) & Power: nRMSE ($\downarrow$) & Reconstruction MSE, sky / power \\

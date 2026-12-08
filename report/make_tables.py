@@ -57,9 +57,10 @@ def table(name, colspec, header, rows, caption, label, resize=True, notes=None):
     tab = (f"\\begin{{tabular}}{{{colspec}}}\n\\toprule\n{header} \\\\\n\\midrule\n"
            f"{body}\n\\bottomrule\n\\end{{tabular}}")
     if resize:
-        tab = f"\\resizebox{{\\linewidth}}{{!}}{{%\n{tab}}}"
+        # shrink only if wider than the text; never enlarge a narrow table
+        tab = f"\\resizebox{{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}}{{!}}{{%\n{tab}}}"
     note = f"\n\\par\\smallskip{{\\footnotesize {notes}}}" if notes else ""
-    tex = (f"\\begin{{table}}[!htbp]\n\\centering\n\\caption{{{caption}}}\n\\label{{{label}}}\n"
+    tex = (f"\\begin{{table}}[!htbp]\n\\centering\\small\n\\caption{{{caption}}}\n\\label{{{label}}}\n"
            f"{tab}{note}\n\\end{{table}}\n")
     (OUT / f"{name}.tex").write_text(tex)
     print(f"wrote {OUT / name}.tex")
@@ -70,7 +71,7 @@ def bold_min(values):
     return [pm(m, s, bold=(m == best)) for m, s in values]
 
 
-# ── Data: the nine sheets ───────────────────────────────────────────────
+# Data: the nine sheets
 def t_data():
     s = pd.read_csv("data/processed/sheet_summary.csv")
     rows = []
@@ -79,12 +80,12 @@ def t_data():
         cap = f"{capacity(r.file):.1f}"
         rows.append(f"{city} & {r.years} & {r.rows:,} & {cap} \\\\")
     table("tab_data", "llrr", "City & Years & Rows & Capacity (kW)", rows,
-          "The nine sheets. 11 readings per day (10:00--15:00, every 30 min); 22 columns. "
-          "Capacity = highest power in each sheet's training period.",
+          "The nine sheets, each with 22 columns. Capacity is the highest power in each "
+          "sheet's training period.",
           "tab:data", resize=False)
 
 
-# ── Data: Amherst raw vs aligned ────────────────────────────────────────
+# Data: Amherst raw vs aligned
 def t_amherst():
     a = pd.read_csv(RES / "p2_amherst_raw_vs_aligned.csv")
     names = {"random_forest_regression_lags": "Random forest + lags",
@@ -96,11 +97,12 @@ def t_amherst():
     rows = [f"{names.get(r.model, r.model)} & {r.nrmse_raw:.4f} & {r.nrmse_aligned:.4f} & "
             f"{signed(100 * r.improvement, '+.0f')}\\% \\\\" for r in a.itertuples()]
     table("tab_amherst", "lrrr", "Model & Raw & Aligned & Improvement", rows,
-          f"Amherst before and after the daylight-saving alignment, on the same "
-          f"{int(a.n_rows.iloc[0]):,} test rows (nRMSE, seed 0).", "tab:amherst", resize=False)
+          f"Amherst test nRMSE before and after the daylight-saving alignment, scored on the "
+          f"same {int(a.n_rows.iloc[0]):,} test rows (seed 0). nRMSE is the RMSE divided by "
+          "capacity (Section~\\ref{sec:methods}).", "tab:amherst", resize=False)
 
 
-# ── P1 ──────────────────────────────────────────────────────────────────
+# P1
 def t_p1():
     cols = [("sky", "sky", "davis_5hr_daily_11_16"), ("sky", "sky_no_cloud", "davis_5hr_daily_11_16"),
             ("sky", "sky", "amhst_5hr_daily_18_20"), ("sky", "sky_no_cloud", "amhst_5hr_daily_18_20"),
@@ -112,15 +114,24 @@ def t_p1():
     rows = [f"{METHOD[m]} & " + " & ".join(
         pm(v[0], v[1], 3, bold=(v[0] == best[j])) for j, v in enumerate(vals[m])) + " \\\\"
         for m in methods]
+    # Second block: macro-F1 (also penalizes false alarms; see Section 3)
+    f1 = {m: [get("P1", t, m, fs, sl, metric="macro_f1") for t, fs, sl in cols] for m in methods}
+    best_f1 = [max(f1[m][j][0] for m in methods) for j in range(len(cols))]
+    rows.append(f"\\midrule\n\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\textit{{Macro-F1}}}} \\\\")
+    rows += [f"{METHOD[m]} & " + " & ".join(
+        pm(v[0], v[1], 3, bold=(v[0] == best_f1[j])) for j, v in enumerate(f1[m])) + " \\\\"
+        for m in methods]
+    rows.insert(0, f"\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\textit{{Balanced accuracy}}}} \\\\")
     header = ("& \\multicolumn{4}{c}{Sky condition} & \\multicolumn{2}{c}{Generation regime} \\\\\n"
               "\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}\n"
               "Method & Davis & Davis, no Cloud Type & Amherst & Amherst, no Cloud Type & Davis & Amherst")
     table("tab_p1", "lcccccc", header, rows,
-          "P1: balanced accuracy on the test period (mean $\\pm$ std, 3 seeds). "
-          "Floor = 0.333. Best per column in bold.", "tab:p1")
+          "P1 balanced accuracy and macro-F1 on the test period. Always predicting the "
+          "majority class gives a balanced accuracy of 0.333. The best score in each column "
+          "is in bold.", "tab:p1")
 
 
-# ── P2 same-city ────────────────────────────────────────────────────────
+# P2 same-city
 def t_p2_same():
     cities = list(SAME)
     rows = []
@@ -144,14 +155,20 @@ def t_p2_same():
             best_kw.append(get("P2", "same_city", m_best, dict(ms)[m_best], SAME[c], metric="rmse_kw"))
         rows.append("RMSE of the best (kW) & " + " & ".join(
             f"{m:.2f}\\,$\\pm$\\,{s:.2f}" for m, s in best_kw) + " \\\\")
+        best_mae = [get("P2", "same_city", [m for m, _ in ms if vals[m][j][0] == best[j]][0],
+                        dict(ms)[[m for m, _ in ms if vals[m][j][0] == best[j]][0]], SAME[c],
+                        metric="mae_kw") for j, c in enumerate(cities)]
+        rows.append("MAE of the best (kW) & " + " & ".join(
+            f"{m:.2f}\\,$\\pm$\\,{s:.2f}" for m, s in best_mae) + " \\\\")
         rows.append("\\midrule")
     rows.pop()
     table("tab_p2_same", "l" + "c" * len(cities), "Method & " + " & ".join(cities), rows,
-          "P2 same-city nowcasting: test nRMSE (mean $\\pm$ std, 3 seeds). "
-          "Amherst = timestamp-aligned sheet. Best per city in bold.", "tab:p2same")
+          "P2 same-city nowcasting test nRMSE, with RMSE and MAE in kW for the best model. "
+          "Amherst uses the timestamp-aligned sheet. "
+          "The best result for each city is in bold.", "tab:p2same")
 
 
-# ── P2 cross-city ───────────────────────────────────────────────────────
+# P2 cross-city
 def t_p2_cross():
     src = "davis_5hr_daily_11_16"
     rows = []
@@ -169,12 +186,12 @@ def t_p2_cross():
                     f"{zs[bz][0] / sc[bs][0]:.2f} & {lin:.2f} \\\\")
     table("tab_p2_cross", "lllcc",
           "Target & Best zero-shot from Davis & Best same-city & Ratio & Linear-on-GHI ratio", rows,
-          "P2 cross-city: Davis models applied unchanged to each target's test period "
-          "(inputs clipped to the Davis training range; with lags), against the target's own "
-          "best model. Ratio = zero-shot / same-city nRMSE.", "tab:p2cross")
+          "P2 cross-city transfer from Davis (with lags, inputs clipped to the Davis training "
+          "range). The ratio is the zero-shot nRMSE divided by the target's own best nRMSE.",
+          "tab:p2cross")
 
 
-# ── P2 forecasting ──────────────────────────────────────────────────────
+# P2 forecasting
 def t_p2_forecast():
     ms = [m for m in ["persistence", "ridge", "lightgbm", "lstm", "gru"]
           if ((R.setup == "forecast") & (R.method == m)).any()]
@@ -191,12 +208,12 @@ def t_p2_forecast():
             cells.append(pm(*vals[m], bold=(vals[m][0] == best)) + skill)
         rows.append(f"{c} & " + " & ".join(cells) + " \\\\")
     table("tab_p2_forecast", "l" + "c" * len(ms), "City & " + " & ".join(names[m] for m in ms), rows,
-          "P2 forecasting (last 12 steps $\\rightarrow$ next step): test nRMSE "
-          "(mean $\\pm$ std, 3 seeds); in brackets, skill = 1 $-$ nRMSE / persistence. "
-          "Best per city in bold.", "tab:p2forecast")
+          "P2 forecasting test nRMSE, predicting the next step from the last 12 steps. "
+          "The skill in brackets is 1 $-$ (model nRMSE / persistence nRMSE). The best result "
+          "for each city is in bold.", "tab:p2forecast")
 
 
-# ── P2 3-year vs 6-year ─────────────────────────────────────────────────
+# P2 3-year vs 6-year
 def t_p2_history():
     h = pd.read_csv(RES / "p2_history_ablation.csv")
     rows = []
@@ -210,13 +227,12 @@ def t_p2_history():
     rows.pop()
     table("tab_p2_history", "llccr",
           "City & Method & 3 years (2014--16) & 6 years (2011--16) & Change", rows,
-          "3-year vs 6-year history: same end date (May 26, 2016) and the same test rows "
-          "(May 27 -- Dec 31, 2016); only the training start differs. Test nRMSE (mean $\\pm$ "
-          "std, 3 seeds), with lags. Negative change = more history helped. These test rows "
-          "differ from Table~\\ref{tab:p2same}.", "tab:p2history", resize=False)
+          "Test nRMSE with 3 and 6 years of history (with lags), on the same test rows "
+          "(May 27 to December 31, 2016), which differ from those in Table~\\ref{tab:p2same}. "
+          "A negative change means more history helps.", "tab:p2history", resize=False)
 
 
-# ── P3 ──────────────────────────────────────────────────────────────────
+# P3
 def t_p3():
     p = pd.read_csv(RES / "p3_davis_5hr_daily_11_16_summary.csv")
     name = {"raw": "Raw (no compression)", "pca": "PCA", "kpca": "Kernel PCA (RBF)", "ae": "Autoencoder"}
@@ -237,12 +253,12 @@ def t_p3():
     table("tab_p3", "llccc",
           "Reducer & $d$ & Sky: balanced acc.\\ ($\\uparrow$) & Power: nRMSE ($\\downarrow$) & "
           "Reconstruction MSE, sky / power", rows,
-          "P3 on Davis: a fixed downstream model (random forest for sky, LightGBM for power) "
-          "on compressed inputs. Mean $\\pm$ std, 3 seeds. Reconstruction MSE on test inputs "
-          "(standardized units).", "tab:p3")
+          "P3 at Davis. A fixed downstream model (random forest for sky, LightGBM for power) "
+          "is trained on the compressed inputs. Reconstruction MSE is measured on the "
+          "standardized test inputs.", "tab:p3")
 
 
-# ── P4 ──────────────────────────────────────────────────────────────────
+# P4
 def t_p4():
     p = pd.read_csv(RES / "p4_davis_5hr_daily_11_16_summary.csv")
     ms = ["rf", "rf_self_train", "mlp", "mlp_pretrain", "lightgbm"]
@@ -263,14 +279,14 @@ def t_p4():
         f"\\textbf{{{auc[m]:.4f}}}" if auc[m] == best else f"{auc[m]:.4f}" for m in ms) + " \\\\")
     table("tab_p4", "lrccccc",
           "Labels & $n$ & Random forest & RF + self-training & MLP & MLP + pretraining & LightGBM",
-          rows, "P4 on Davis (power, no lags): test nRMSE with a fraction of training labels "
-          "(mean $\\pm$ std, 3 seeds; the labeled rows change with the seed). Best per row in bold. "
-          "Curve summary (the spec's AUC) = mean nRMSE over 10--50\\% labels by the trapezoid rule; "
-          "lower = better.",
+          rows, "P4 at Davis (power, no lags): test nRMSE when only a fraction of the training "
+          "rows keep their labels. The labeled rows change with the seed. The best result in each "
+          "row is in bold. The curve summary (the area under the curve, AUC, in the project specification) is the mean nRMSE over "
+          "10--50\\% labels by the trapezoid rule, so lower is better.",
           "tab:p4")
 
 
-# ── P5 ──────────────────────────────────────────────────────────────────
+# P5
 def t_p5():
     s = pd.read_csv(RES / "p5_summary.csv")
     g = pd.read_csv(RES / "p5_gain_table.csv").set_index("k")
@@ -289,16 +305,16 @@ def t_p5():
               "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}\n"
               "$k$ & Linear on GHI & Ridge & MLP & Recalibration & Fine-tuning & vs few-shot & vs zero-shot")
     table("tab_p5", "rccccccc", header, rows,
-          "P5, Davis $\\rightarrow$ Amherst with $k$ labeled Amherst rows: test nRMSE "
-          f"(mean $\\pm$ std, 3 seeds). Zero-shot (no Amherst labels): LightGBM "
-          f"{pm(z.loc['zero_shot_lgbm', 'mean'], z.loc['zero_shot_lgbm', 'std'])}, MLP "
-          f"{pm(z.loc['zero_shot_mlp', 'mean'], z.loc['zero_shot_mlp', 'std'])}. Ceiling "
-          f"(LightGBM on all {int(ceil.k):,} Amherst training rows): "
-          f"{pm(ceil['mean'], ceil['std'])}. Gain = baseline nRMSE $-$ transfer nRMSE "
-          "(positive = transfer helped).", "tab:p5")
+          "P5 test nRMSE for transfer from Davis to Amherst with $k$ labeled Amherst rows. "
+          f"With no Amherst labels (zero-shot), LightGBM scores "
+          f"{pm(z.loc['zero_shot_lgbm', 'mean'], z.loc['zero_shot_lgbm', 'std'])} and the MLP "
+          f"{pm(z.loc['zero_shot_mlp', 'mean'], z.loc['zero_shot_mlp', 'std'])}. LightGBM "
+          f"trained on all {int(ceil.k):,} Amherst training rows scores "
+          f"{pm(ceil['mean'], ceil['std'])}. The gain is the baseline nRMSE minus the transfer "
+          "nRMSE, so a positive gain means transfer helped.", "tab:p5")
 
 
-# ── Ablation summary (one row per ablation, from the logged runs) ───────
+# Ablation summary (one row per ablation, from the logged runs)
 def t_ablations():
     D, A, AR = SAME["Davis"], SAME["Amherst"], "amhst_5hr_daily_18_20"
     h = pd.read_csv(RES / "p2_history_ablation.csv").set_index(["city", "method"])
@@ -345,11 +361,12 @@ def t_ablations():
                     f"{signed(change, '+.0f')}\\%{'' if better else '$^{\\ast}$'} \\\\")
     table("tab_ablations", "lllccr",
           "Ablation & Problem, model & Metric & Before & After & Change", rows,
-          "Summary of the ablations (mean of 3 seeds; Amherst alignment: seed 0, same test rows). "
-          "$^{\\ast}$ = the change made the result worse.", "tab:ablations")
+          "Summary of the ablations. Values are the mean of 3 seeds, except the Amherst "
+          "alignment, which uses seed 0. An asterisk marks a change that made the result worse.",
+          "tab:ablations")
 
 
-# ── Comparison with Sauter et al. (2023), the paper this dataset comes from ──
+# Comparison with Sauter et al. (2023), the paper this dataset comes from
 # Their best same-city R^2 (6-year sheets: their Table 3; Amherst has 3 years only: their
 # Table 1). Their inputs were the weather columns only (no past power), and their 70/30 split
 # was RANDOM for all models except the LSTM/GRU (their Sec. 2.3). Their RMSE units are not
@@ -379,9 +396,8 @@ def t_paper():
               "\\cmidrule(lr){3-4}\n"
               "Sheet & weather only, random split & weather only & + power lags")
     table("tab_paper", "llll", header, rows,
-          "Best same-city test $R^2$. Sauter et al.: weather inputs, random 70/30 split (sequential "
-          "for LSTM/GRU only). This project: chronological split (test = last 20\\% of days, "
-          "never seen in training). Different test sets, so the comparison is indicative.",
+          "Best same-city test $R^2$ compared with Sauter et al. The test sets differ (a mostly "
+          "random split there, a chronological split here), so the comparison is only indicative.",
           "tab:paper")
 
 

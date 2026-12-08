@@ -2,9 +2,6 @@
 
 One file per topic, so each maps onto a section of the report.
 
-**Start with STATUS.md**: one page with what's done, what's next, and where things are.
-**LEARNING.md** is the study plan (Dec 1-5); your answers go in learning_answers.md.
-
 | File | Covers | Report section |
 |---|---|---|
 | blocks_1-7.md | Original running notes: setup, data inspection, EDA, features, splits, metrics, labels, first P2 models | Data, Methods |
@@ -16,10 +13,6 @@ One file per topic, so each maps onto a section of the report.
 | p5_transfer.md | P5: Davis -> Amherst with k labels; recalibration, fine-tuning, Huron dev target | Results: P5 |
 | paper_comparison.md | Sauter et al. 2023 (source paper): what they did, comparison table, points | Discussion |
 | references.md | Every source to cite, with what it is used for | References |
-| LEARNING.md | Five study sessions: what to read, book pages, questions, quizzes | (all) |
-| learning_answers.md | Your answers to the study questions | Report and video drafts |
-
-Still to add: reproducibility.md (with the final rerun).
 
 ## Decisions log
 
@@ -51,10 +44,9 @@ One line per decision: date, what, why. Details live in the topic files.
 - Nov 9: Neural nets trained in two phases: early stopping on val picks epochs, then
   retrain on train + val. Keras 3.15 / TensorFlow 2.21, deterministic ops.
 - Nov 12: Scope cut after illness: one classical + one deep method per problem; drop
-  TCN/Transformer, SVM, extensive tuning. Report drafted from notes as we go.
+  TCN/Transformer, SVM, extensive tuning. Report drafted from these notes.
 - Nov 13: Cross-city inputs clipped to the source training range (headline); raw also
   logged. Fixes MLP extrapolation on Amherst snow; trees unchanged.
 - Nov 30: P5 settings (fine-tuning recipe, few-shot network length) chosen on a
   development target (Huron validation split), never on Amherst.
-- Nov 30: Priority shifts to learning: 5 study sessions Dec 1-5 (LEARNING.md) before
-  the report is written.
+- Nov 30: Dec 1-5 set aside to review every method and script before writing the report.
