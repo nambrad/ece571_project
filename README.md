@@ -4,6 +4,8 @@ Five machine-learning problems on one solar dataset: classification (P1), regres
 (P2), dimension reduction (P3), semi-supervised learning (P4), and transfer learning (P5).
 
 The report is `report/ECE571___Project_Report.pdf` (LaTeX source in `report/`).
+The presentation video is at https://www.youtube.com/watch?v=QJusd43eEBU, and its slides are
+`report/presentation.pptx`.
 
 ## Setup
 
